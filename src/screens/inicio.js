@@ -7,6 +7,7 @@ const ZONAS = [
   { href: '#minerales', icono: 'gema', titulo: 'Minerales 3D', texto: 'Mira por dentro de las piedras', c: '#d754c9' },
   { href: '#cristales', icono: 'cristales', titulo: 'Taller de cristales', texto: 'Hazlos crecer y descubre maclas', c: '#af90e5' },
   { href: '#origen', icono: 'volcan', titulo: '¿Cómo nacen?', texto: 'Magma, montañas y cuevas', c: '#dd7f6e' },
+  { href: '#tiempo', icono: 'reloj', titulo: 'Línea del tiempo', texto: '4.567 millones de años en capas', c: '#c9a8d8' },
   { href: '#yacimientos', icono: 'pico', titulo: 'Yacimientos', texto: 'Busca minas y sus tesoros', c: '#d9b36a' },
   { href: '#excursiones', icono: 'mapa', titulo: 'Excursiones', texto: 'Qué minerales hay cerca de ti', c: '#7fc98f' },
   { href: '#juegos', icono: 'mando', titulo: 'Juegos', texto: 'Construye átomos y gana gemas', c: '#b9d754' },

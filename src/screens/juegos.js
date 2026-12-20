@@ -1,5 +1,5 @@
 import { icono } from '../ui/iconos.js';
-import { h, plural, el, del, sonar, chispa, hablar, sumarGemas, confeti, barajar, azar } from '../ui/ayudantes.js';
+import { h, plural, el, del, sonar, chispa, sumarGemas, confeti, barajar, azar } from '../ui/ayudantes.js';
 import { ELEMENTOS, porZ, capas, CATEGORIAS } from '../data/elementos.js';
 import { MINERALES } from '../data/minerales.js';
 import { Visor } from '../three/visor.js';
@@ -119,6 +119,9 @@ function juegoAtomo(raiz) {
 // ---------------- Súper quiz ----------------
 const POPULARES = [1, 2, 6, 7, 8, 10, 11, 13, 16, 17, 20, 26, 29, 47, 79, 80, 82];
 const FIJAS = [
+  { q: 'En una pila de capas de roca, ¿dónde están las más antiguas?', opciones: ['Abajo', 'Arriba', 'En medio'], ok: 0 },
+  { q: 'Si la historia de la Tierra fuera un día, ¿cuándo llegaríamos los humanos?', opciones: ['En el último segundo', 'A mediodía', 'Por la mañana'], ok: 0 },
+  { q: '¿Qué pasó en el Mediterráneo hace casi 6 millones de años?', opciones: ['Se secó casi entero', 'Se congeló', 'Se volvió rojo'], ok: 0 },
   { q: '¿Cómo se llama el mineral que contiene el metal que buscamos?', opciones: ['Mena', 'Ganga', 'Arena'], ok: 0 },
   { q: '¿Dónde se queda el oro en un río?', opciones: ['Donde el agua va despacio', 'Flotando arriba', 'En las nubes'], ok: 0 },
   { q: 'Si el barro se aprieta y se calienta un poco, ¿en qué se convierte?', opciones: ['En pizarra', 'En cristal', 'En hielo'], ok: 0 },
@@ -171,10 +174,8 @@ function juegoQuiz(raiz) {
     const ops = barajar(pr.opciones.map((t, k) => ({ t, ok: k === pr.ok })));
     caja.innerHTML = `
       <div class="puntos">${lista.map((_, k) => `<span class="${k < i ? 'hecho' : k === i ? 'actual' : ''}"></span>`).join('')}</div>
-      <h2 class="pregunta">${pr.q} <button class="boton-voz" aria-label="Escuchar">🔊</button></h2>
+      <h2 class="pregunta">${pr.q}</h2>
       <div class="opciones grandes"></div>`;
-    caja.querySelector('.boton-voz').onclick = () => hablar(pr.q, { forzar: true });
-    hablar(pr.q);
     let fallado = false;
     const zona = caja.querySelector('.opciones');
     ops.forEach((o) => {
@@ -265,7 +266,6 @@ function juegoCaza(raiz) {
     anterior = objetivo;
     fallos = 0;
     p.querySelector('.mision').innerHTML = `<h2>Ronda ${ronda + 1}/${RONDAS}: ¡Encuentra ${el(objetivo).split(' ')[0]} <span style="color:${objetivo.color}">${objetivo.nombre}</span>!</h2><p class="nota">Su símbolo es <b>${objetivo.simbolo}</b></p>`;
-    hablar(`¡Encuentra ${el(objetivo)}!`);
   }
   siguiente();
 }

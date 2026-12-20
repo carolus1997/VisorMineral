@@ -3,9 +3,10 @@ import { porSimbolo } from '../data/elementos.js';
 import { gema } from '../three/formas.js';
 import { FICHAS, sistemaPorId, zonaPorId } from '../data/geologia.js';
 import { YACIMIENTOS } from '../data/yacimientos.js';
+import { PERIODOS } from '../data/tiempo.js';
 import { foto } from '../ui/fotos.js';
 import { Visor } from '../three/visor.js';
-import { h, sonar, chispa, hablar, estado, coleccionar, sumarGemas, confeti, barajar } from '../ui/ayudantes.js';
+import { h, sonar, chispa, estado, coleccionar, sumarGemas, confeti, barajar } from '../ui/ayudantes.js';
 import { abrirElemento } from '../ui/fichaElemento.js';
 
 export function pantallaMinerales(raiz) {
@@ -49,7 +50,7 @@ export function pantallaMineral(raiz, id) {
       <div class="mineral-info">
         <a href="#minerales" class="volver">← Minerales</a>
         <h1 class="titulo-neon con-gema">${gema(m)} ${m.nombre}</h1>
-        <p class="apodo">${m.apodo} <button class="boton-voz" aria-label="Escuchar">🔊</button></p>
+        <p class="apodo">${m.apodo}</p>
         <p>${m.intro}</p>
         <div class="pestanas" role="tablist">
           <button class="chip" role="tab" data-p="atomos">⚛️ Átomos</button>
@@ -84,6 +85,7 @@ export function pantallaMineral(raiz, id) {
             ${ficha.macla ? `<a class="boton peq" style="--c:#af90e5" href="#cristales-maclas-${ficha.macla}">👯 Ver su macla</a>` : ''}
             ${YACIMIENTOS.filter((y) => y.minerales.includes(m.id)).map((y) => `<a class="boton peq" style="--c:${y.c}" href="#yacimientos-tipos-${y.id}">⛏️ ${y.nombre}</a>`).join('')}
           </div>
+          ${PERIODOS.filter((x) => x.minerales.includes(m.id)).map((x) => `<a class="chip enlace" style="--c:${x.c}" href="#tiempo-${x.id}">🕰️ En España nació en el ${x.nombre}</a>`).join(' ')}
           <p>🌡️ ${zonaPorId[ficha.zona].temp} · ⬇️ ${zonaPorId[ficha.zona].hondo}</p>
         </div>
         <div class="reto"></div>
@@ -101,7 +103,6 @@ export function pantallaMineral(raiz, id) {
   botones.forEach((b) => (b.onclick = () => {
     sonar.toque();
     abrirHoja(b.dataset.p);
-    if (b.dataset.p === 'origen') hablar(ficha.nace);
   }));
   abrirHoja('atomos');
 
@@ -161,9 +162,6 @@ export function pantallaMineral(raiz, id) {
     if (celda) chispa('Esa caja rosa es la "celda": el trocito que se repite una y otra vez, como una pieza de LEGO, para construir todo el cristal.');
   };
 
-  const leer = `${m.nombre}, ${m.apodo}. ${m.intro}`;
-  p.querySelector('.boton-voz').onclick = () => hablar(leer, { forzar: true });
-  hablar(leer);
 
   // Reto para coleccionarlo
   const zonaReto = p.querySelector('.reto');

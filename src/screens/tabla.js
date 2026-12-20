@@ -44,5 +44,5 @@ export default function pantallaTabla(raiz) {
     leyenda.appendChild(b);
   }
   raiz.appendChild(pantalla);
-  chispaLuego(400, 'Cada color es una familia de elementos. ¡Toca los colores de arriba para descubrirlas!', { voz: false });
+  chispaLuego(400, 'Cada color es una familia de elementos. ¡Toca los colores de arriba para descubrirlas!');
 }

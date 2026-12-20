@@ -7,8 +7,8 @@ import { mostrarMacla } from '../three/maclas.js';
 import { crecerEspiral, crecerCopo, carreraCaras, COPOS, COLOR_CUBO, COLOR_OCTA } from '../three/crecimiento.js';
 import { gema } from '../three/formas.js';
 import { foto } from '../ui/fotos.js';
-import { selector, conVoz } from '../ui/piezas.js';
-import { h, sonar, chispa, hablar, confeti, logro, estado } from '../ui/ayudantes.js';
+import { selector } from '../ui/piezas.js';
+import { h, sonar, chispa, confeti, logro, estado } from '../ui/ayudantes.js';
 
 const PESTANAS = [
   { id: 'crecer', texto: '🌱 Haz crecer un cristal' },
@@ -140,7 +140,6 @@ function verCrecer(visor, mandos, info, cual) {
     info.innerHTML = `<h2>${m.titulo}</h2><p>${m.desc}</p><p class="curiosidad">🌍 ${m.real}</p>
       <h3>La regla de oro</h3><p><b>${id === 'carrera' ? 'Las caras rápidas desaparecen y las lentas mandan.' : 'Más tiempo y más sitio = cristales más grandes y perfectos.'}</b></p>
       <p class="nota">${{ copo: 'Simulación con el modelo de Reiter: vapor que se difunde y se congela en una red de hexágonos.', carrera: 'Azules: caras del cubo {1 0 0}. Rosas: caras del octaedro {1 1 1}.' }[id] || 'En un cristal de verdad, cada bloque sería una celda de átomos, ¡y habría millones de millones de millones! Es un modelo sencillo.'}</p>`;
-    info.querySelector('h2').append(conVoz(`${m.titulo}. ${m.desc} ${m.real}`));
     if (!ponerExtra(id)) correr();
   };
   const fila = selector(Object.entries(MODOS).map(([id, m]) => ({ id, texto: m.boton, color: '#b9d754' })), cual || 'despacio', empezar);
@@ -166,7 +165,6 @@ function verSistemas(visor, mandos, info, cual) {
       <h3>¿Quién usa esta caja?</h3>
       <div class="capas">${s.minerales.map((m) => porId[m]).map((m) => `<a class="chip enlace" style="--c:${m.color}" href="#mineral-${m.id}">${gema(m)} ${m.nombre}</a>`).join('')}${s.otros ? `<span class="chip" style="--c:#94a7e6">${s.otros}</span>` : ''}</div>
       <p class="curiosidad">💡 Todos los minerales del mundo usan una de estas 7 cajas. Repite la caja millones de veces y tendrás un cristal.</p>`;
-    info.querySelector('h2').append(conVoz(`${s.nombre}, ${s.mote}. ${s.desc}`));
   });
   mandos.append(fila);
   fila.empezar();
@@ -212,7 +210,6 @@ function verMaclas(visor, mandos, info, cual) {
       <h3>¿Qué es una macla?</h3>
       <p>Son dos o más cristales del mismo mineral que crecen pegados siguiendo una regla exacta: giran justo los grados necesarios, o se reflejan como en un espejo. Si se pegan de cualquier manera, ¡no es una macla, es un montón!</p>
       <p class="nota">La línea rosa es el eje de giro.</p>`;
-    info.querySelector('h2').append(conVoz(`${m.nombre}. ${m.desc} ${m.truco}`));
   });
   mandos.append(desl, grados, fila, marcador);
   fila.empezar();

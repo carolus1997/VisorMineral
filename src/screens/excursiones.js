@@ -6,6 +6,7 @@ import { porId } from '../data/minerales.js';
 import { rocasCerca, espaciosProtegidos, terrenos, buscarPueblo, situarPueblo, CAPAS } from '../logica/igme.js';
 import { inferirPorRocas, valorar, distanciaKm } from '../logica/inferir.js';
 import { gema } from '../three/formas.js';
+import { periodoDe } from '../data/tiempo.js';
 import { h, sonar, chispa, chispaLuego, logro } from '../ui/ayudantes.js';
 
 const RADIO_ROCA = 4, RADIO_MINAS = 12, RADIO_MUSEO = 15, RADIO_BUSCAR = 90;
@@ -152,7 +153,7 @@ export default function pantallaExcursiones(raiz) {
       ${geo && !geo.unidades.length ? '' : avisoProtegido(zonas)}
       ${geo ? '' : '<p class="aviso">⚠️ El mapa geológico no responde ahora mismo. Esto sale solo de minas y museos.</p>'}
       ${geo && !geo.unidades.length ? '<p>Aquí no hay rocas en el mapa. ¿Has tocado el mar? 🌊</p>' : ''}
-      ${geo?.edades.length ? `<p class="nota">🕰️ Edad de las rocas: ${geo.edades.map(esc).join(', ')}</p>` : ''}
+      ${geo?.edades.length ? `<p class="nota">🕰️ Edad de las rocas: ${[...new Map(geo.edades.map((e) => [periodoDe(e)?.id || e, periodoDe(e)])).entries()].map(([k, x]) => (x ? `<a class="chip enlace" style="--c:${x.c}" href="#tiempo-${x.id}">${x.nombre}</a>` : `<span class="chip">${esc(k)}</span>`)).join(' ')}</p>` : ''}
       <div class="hallazgos">${lista.map(ficha).join('') || (geo?.unidades.length ? '<p>No tengo pistas de minerales vistosos aquí. ¡Prueba un poco más lejos!</p>' : '')}</div>
       ${visitas.length ? `<h3>⭐ Sitios para visitar</h3>${visitas.map((v) => `<p><a href="${v.web}" target="_blank" rel="noopener"><b>${v.nombre}</b></a> (a ${Math.round(v.d)} km). ${v.texto}</p>`).join('')}` : ''}
       ${ligs.length ? `<h3>📸 Para mirar sin coger nada</h3><p class="nota">Lugares de interés geológico: son un tesoro de todos.</p><ul class="datos">${ligs.map((l) => `<li><a href="https://info.igme.es/ielig/LIGInfo.aspx?codigo=${encodeURIComponent(l.codigo)}" target="_blank" rel="noopener">${esc(l.nombre)}</a> (${Math.round(l.d)} km)</li>`).join('')}</ul>` : ''}

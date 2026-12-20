@@ -1,6 +1,6 @@
 // Laboratorio de petrogénesis: cámara de magma y diagrama de presión y temperatura.
 import { MAGMAS, PROTOLITOS, FACIES, RESULTADOS, VIAJES, facies, T_MAX, Z_MAX } from '../data/petrologia.js';
-import { selector, conVoz } from '../ui/piezas.js';
+import { selector } from '../ui/piezas.js';
 import { foto } from '../ui/fotos.js';
 import { h, sonar, chispa, logro, estado } from '../ui/ayudantes.js';
 
@@ -88,7 +88,6 @@ export function verMagma(zona) {
   zona.append(p);
   const c = p.querySelector('canvas').getContext('2d');
   const barra = p.querySelector('input'), turnos = p.querySelector('.turnos'), resultado = p.querySelector('.resultado');
-  p.querySelector('h2').append(conVoz('Un magma no se congela de golpe como el agua. Al enfriarse, cada mineral aparece en su turno: primero los que aguantan más calor.'));
   let cuadro = 0, anterior = '';
 
   const crecido = (x, temp) => entre((x.mineral.de - temp) / (x.mineral.de - x.mineral.a) * 1.35 - x.retraso, 0, 1);
@@ -221,7 +220,6 @@ export function verMetamorfismo(zona) {
       </div>
     </div>`);
   zona.append(p);
-  p.querySelector('h2').append(conVoz('Elige una roca y arrastra el punto. Cambia sin derretirse, solo con calor y presión.'));
   const lienzo = p.querySelector('canvas'), c = lienzo.getContext('2d'), resultado = p.querySelector('.resultado');
   const aX = (t) => (t / T_MAX) * PW, aY = (k) => (k / Z_MAX) * PH;
 
@@ -248,7 +246,7 @@ export function verMetamorfismo(zona) {
     f.fillText(ROTULOS[k], x, y);
   }
 
-  function pintar(hablarlo = false) {
+  function pintar(avisar = false) {
     c.drawImage(fondo, 0, 0);
     if (ruta) {
       c.beginPath();
@@ -270,10 +268,10 @@ export function verMetamorfismo(zona) {
       p.querySelector(`[data-v=${k}]`).textContent = t;
       p.querySelector(`[data-m=${k}]`).value = v;
     }
-    mostrar(facies(T, z), hablarlo);
+    mostrar(facies(T, z), avisar);
   }
 
-  function mostrar(k, hablarlo, recuerdo = '') {
+  function mostrar(k, avisar, recuerdo = '') {
     const clave = roca + k + recuerdo;
     if (clave === ultima) return;
     ultima = clave;
@@ -288,7 +286,7 @@ export function verMetamorfismo(zona) {
     const nuevo = logro('facies-' + k);
     const van = estado.logros.filter((l) => l.startsWith('facies-')).length;
     if (nuevo && van === Object.keys(FACIES).length) chispa('¡Has visitado todas las zonas del metamorfismo! Eres petrólogo de honor.');
-    else if (hablarlo) chispa(`${r.nombre}. ${r.desc}`, { duracion: 4000 });
+    else if (avisar) chispa(`${r.nombre}. ${r.desc}`, { duracion: 4000 });
   }
 
   const parar = () => { cancelAnimationFrame(cuadro); cuadro = 0; };

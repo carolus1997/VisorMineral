@@ -1,4 +1,4 @@
-import { h, sonar, hablar } from './ayudantes.js';
+import { h, sonar } from './ayudantes.js';
 
 /** Fila de botones de los que solo hay uno activo. */
 export function selector(lista, inicial, alElegir) {
@@ -18,13 +18,6 @@ export function selector(lista, inicial, alElegir) {
   fila.empezar = () => elegir(lista.some((x) => x.id === inicial) ? inicial : lista[0].id);
   return fila;
 }
-
-/** Botón del altavoz que lee un texto. */
-export const conVoz = (texto) => {
-  const b = h('<button class="boton-voz" aria-label="Escuchar">🔊</button>');
-  b.onclick = () => hablar(texto, { forzar: true });
-  return b;
-};
 
 /** Fila de pestañas enlazadas: cada una tiene su dirección. */
 export const pestanas = (lista, actual, ruta) =>

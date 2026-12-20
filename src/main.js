@@ -1,6 +1,6 @@
 import './styles/neon.css';
 import { icono } from './ui/iconos.js';
-import { estado, ajustar, sonar, callar, chispa, esconderChispa } from './ui/ayudantes.js';
+import { estado, ajustar, sonar, chispa, esconderChispa } from './ui/ayudantes.js';
 import pantallaInicio from './screens/inicio.js';
 import pantallaTabla from './screens/tabla.js';
 import { pantallaMinerales, pantallaMineral } from './screens/minerales.js';
@@ -10,8 +10,8 @@ import pantallaCamara from './screens/camara.js';
 import pantallaCristales from './screens/cristales.js';
 import pantallaYacimientos from './screens/yacimientos.js';
 import pantallaExcursiones from './screens/excursiones.js';
+import pantallaTiempo from './screens/tiempo.js';
 import pantallaOrigen from './screens/origen.js';
-import { abrirAjustesVoz } from './ui/ajustesVoz.js';
 
 const RUTAS = {
   '': pantallaInicio,
@@ -24,6 +24,7 @@ const RUTAS = {
   camara: pantallaCamara,
   cristales: pantallaCristales,
   origen: pantallaOrigen,
+  tiempo: pantallaTiempo,
   excursiones: pantallaExcursiones,
   yacimientos: pantallaYacimientos,
 };
@@ -39,7 +40,6 @@ function navegar() {
   const param = corte < 0 ? undefined : limpio.slice(corte + 1);
   limpiar?.();
   limpiar = null;
-  callar();
   esconderChispa();
   app.innerHTML = '';
   window.scrollTo(0, 0);
@@ -59,17 +59,12 @@ document.addEventListener('gemas', (e) => {
 });
 
 const bSonido = document.querySelector('#b-sonido');
-const bVoz = document.querySelector('#b-voz');
 const pintarBotones = () => {
   bSonido.innerHTML = icono(estado.sonido ? 'sonido' : 'silencio');
-  bVoz.innerHTML = icono(estado.voz ? 'voz' : 'mudo');
   bSonido.setAttribute('aria-pressed', estado.sonido);
-  bVoz.setAttribute('aria-pressed', estado.voz);
   bSonido.title = estado.sonido ? 'Sonidos activados' : 'Sonidos apagados';
-  bVoz.title = estado.voz ? 'Voz encendida: toca para elegirla' : 'Voz apagada';
 };
 bSonido.onclick = () => { ajustar('sonido', !estado.sonido); pintarBotones(); sonar.toque(); };
-bVoz.onclick = () => { sonar.toque(); abrirAjustesVoz(pintarBotones); };
 pintarBotones();
 document.querySelector('.casa').innerHTML = icono('casa');
 document.querySelector('#gemas').prepend(document.createRange().createContextualFragment(icono('gema')));

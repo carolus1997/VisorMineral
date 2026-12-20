@@ -2,7 +2,7 @@
 
 // ---------------- Progreso ----------------
 const CLAVE = 'visormineral-v1';
-const inicial = { gemas: 0, coleccion: [], elementosVistos: [], logros: [], sonido: true, voz: true, vozElegida: null, vozLenta: false };
+const inicial = { gemas: 0, coleccion: [], elementosVistos: [], logros: [], sonido: true };
 function cargar() {
   try { return JSON.parse(localStorage.getItem(CLAVE) || '{}'); } catch { return {}; }
 }
@@ -69,50 +69,9 @@ export const sonar = {
   quitar() { if (estado.sonido) nota(700, 0, 0.12, 'sine', 0.1, 350); },
 };
 
-// ---------------- Voz ----------------
-// No todas las voces del dispositivo sirven: algunas son robóticas o de broma ("Abuela", "Rocko"…).
-const RARAS = /eddy|flo\b|grandma|grandpa|abuel|reed|rocko|sandy|shelley|espeak|novelty/i;
-const ROBOT = /helena|laura|pablo|sabina|raul|raúl|desktop/i;
-const BONITAS = /natural|neural|online|google|siri|premium|enhanced|mejorad|elvira|ximena|dalia|mónica|monica|marisol|paulina/i;
-const nota_ = (v) =>
-  (RARAS.test(v.name) ? -100 : 0) + (BONITAS.test(v.name) ? 20 : 0) + (ROBOT.test(v.name) && !/natural/i.test(v.name) ? -20 : 0) +
-  (/natural|neural|premium/i.test(v.name) ? 10 : 0) + (/es[-_]ES/i.test(v.lang) ? 5 : 0);
-export const vocesEspanol = () =>
-  'speechSynthesis' in window
-    ? speechSynthesis.getVoices().filter((v) => /^es/i.test(v.lang) && !RARAS.test(v.name)).sort((x, y) => nota_(y) - nota_(x))
-    : [];
-export const esRobotica = (v) => ROBOT.test(v.name) && !/natural/i.test(v.name);
-const vozActual = () => {
-  const voces = vocesEspanol();
-  return voces.find((v) => v.voiceURI === estado.vozElegida) || voces[0] || null;
-};
-if ('speechSynthesis' in window) speechSynthesis.getVoices(); // despierta la lista de voces
-
-/** Lee en voz alta. "forzar" = lo ha pedido el niño con el botón del altavoz. */
-export function hablar(texto, { forzar = false } = {}) {
-  if (!('speechSynthesis' in window) || (!estado.voz && !forzar)) return;
-  const v = vozActual();
-  // Si solo hay voces robóticas y nadie ha elegido una, no hablamos sin que nos lo pidan.
-  if (!forzar && v && esRobotica(v) && !estado.vozElegida) return;
-  speechSynthesis.cancel();
-  const limpio = texto
-    .replace(/[₂₃₈]/g, (c) => ({ '₂': '2', '₃': '3', '₈': '8' })[c])
-    .replace(/\p{Extended_Pictographic}|\uFE0F/gu, '')
-    .replace(/°C/g, 'grados')
-    .replace(/[→·]/g, ',');
-  const u = new SpeechSynthesisUtterance(limpio);
-  u.lang = v?.lang || 'es-ES';
-  if (v) u.voice = v;
-  u.rate = estado.vozLenta ? 0.85 : 1;
-  u.pitch = 1; // tono natural: subirlo hacía que sonara raro
-  u.volume = 0.9;
-  speechSynthesis.speak(u);
-}
-export const callar = () => 'speechSynthesis' in window && speechSynthesis.cancel();
-
 // ---------------- Mascota ----------------
 let temporizador = null;
-export function chispa(texto, { voz = true, duracion = 6000 } = {}) {
+export function chispa(texto, { duracion = 6000 } = {}) {
   const b = document.querySelector('#chispa-bocadillo');
   const m = document.querySelector('#chispa');
   if (!b) return;
@@ -124,7 +83,6 @@ export function chispa(texto, { voz = true, duracion = 6000 } = {}) {
   m.classList.add('salta');
   clearTimeout(temporizador);
   temporizador = setTimeout(() => b.classList.remove('visible'), duracion);
-  if (voz) hablar(texto);
 }
 
 let pendiente = null;

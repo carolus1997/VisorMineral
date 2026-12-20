@@ -80,11 +80,6 @@ h3 { color: var(--cian); font-size: 1.1rem; }
 .boton:disabled { opacity: 0.4; cursor: default; }
 .boton.redondo { width: 52px; height: 52px; padding: 0; font-size: 1.4rem; }
 .boton.peq { min-height: 44px; padding: 6px 16px; font-size: 0.95rem; }
-.boton-voz {
-  border: none; background: none; font-size: 1.5rem; padding: 4px 8px; border-radius: 50%;
-  filter: drop-shadow(0 0 2px var(--cian));
-}
-.boton-voz:active { transform: scale(0.9); }
 
 .chip {
   --c: var(--cian);
@@ -507,10 +502,6 @@ body.modo-camara .mascota { bottom: calc(84px + env(safe-area-inset-bottom)); }
 .modal-caja.estrecha { width: min(520px, 100%); }
 .interruptor { display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 1.1rem; }
 .interruptor input { width: 26px; height: 26px; accent-color: var(--magenta); }
-.voces { display: grid; gap: 10px; }
-.voz-opcion { justify-content: space-between; border-radius: 16px; }
-.voz-opcion small { color: var(--suave); font-weight: 400; }
-.voz-opcion[aria-pressed='true'] { --c: var(--lima); }
 
 @media (max-width: 900px) {
   .taller { grid-template-columns: minmax(0, 1fr); }
@@ -651,3 +642,31 @@ body.modo-camara .mascota { bottom: calc(84px + env(safe-area-inset-bottom)); }
 @media (max-width: 560px) { .mesa { grid-template-columns: 1fr; } .piedra-oculta { min-height: 140px; } .busca-pueblo, .buscadores > label { width: 100%; } .busca-pueblo label { flex: 1; } .buscadores input, .buscadores select { width: 100%; } .cartas { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } .carta { font-size: 0.9rem; } }
 .mapa-es .leaflet-overlay-pane { transition: opacity 0.2s; }
 .mapa-es.volando .leaflet-overlay-pane { opacity: 0; transition: none; }
+
+/* ---------- Línea del tiempo ---------- */
+.tiempo-cuerpo { display: grid; grid-template-columns: minmax(200px, 270px) minmax(0, 1fr) minmax(220px, 290px); gap: 22px; align-items: start; }
+.columna-marco { position: sticky; top: 84px; }
+.columna { display: flex; flex-direction: column; height: min(68vh, 640px); margin-top: 10px; border-radius: 16px; overflow: hidden; border: 2px solid #ffffff33; }
+.capa { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 6px; min-height: 26px; padding: 0 12px; border: none; border-bottom: 1px solid #00000038; background: var(--c); color: #1b1a22; text-align: left; transition: flex-grow 0.6s ease, filter 0.2s; }
+.columna.real .capa { min-height: 3px; padding-block: 0; }
+.columna.real .capa:not(.activa) span, .columna.real .capa:not(.activa) small { opacity: 0; }
+.capa span { font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
+.capa small { font-size: 0.78rem; opacity: 0.75; white-space: nowrap; }
+.capa::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(170deg, transparent 0 7px, #00000010 7px 8px); pointer-events: none; }
+.capa:hover { filter: brightness(1.08); }
+.capa.activa { outline: 3px solid #fff; outline-offset: -3px; filter: brightness(1.1); z-index: 1; min-height: 34px; }
+.periodo .era { margin: 0; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; color: var(--suave); }
+.periodo h2 { margin-top: 4px; }
+.hitos { list-style: none; padding: 0; display: grid; gap: 10px; border-left: 4px solid var(--c); margin-left: 6px; }
+.hitos li { position: relative; padding-left: 18px; display: grid; gap: 2px; }
+.hitos li::before { content: ''; position: absolute; left: -10px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 2px solid #0d1220; }
+.hitos small { color: var(--suave); }
+.navegar { margin-top: 16px; }
+.reloj-marco h2 { font-size: 1.15rem; margin-top: 0; }
+.reloj { width: 100%; max-width: 290px; display: block; margin: 0 auto; }
+.reloj path[data-i] { cursor: pointer; transition: opacity 0.2s; }
+.reloj text { fill: #dfe5f5; font: 600 11px var(--fuente); }
+.reloj text.centro { font-size: 15px; }
+.hora-reloj { font-size: 1rem; }
+@media (max-width: 1100px) { .tiempo-cuerpo { grid-template-columns: minmax(190px, 250px) minmax(0, 1fr); } .reloj-marco { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 260px) 1fr; gap: 20px; align-items: center; } .reloj-marco h2 { grid-column: 1 / -1; } }
+@media (max-width: 700px) { .tiempo-cuerpo { grid-template-columns: minmax(0, 1fr); } .columna-marco { position: static; } .columna { height: 60vh; } .reloj-marco { grid-template-columns: 1fr; } }

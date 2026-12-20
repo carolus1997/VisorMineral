@@ -3,7 +3,7 @@ import { YACIMIENTOS, yacimientoPorId, OBJETOS, LEYES } from '../data/yacimiento
 import { porId } from '../data/minerales.js';
 import { gema } from '../three/formas.js';
 import { foto } from '../ui/fotos.js';
-import { selector, conVoz, pestanas } from '../ui/piezas.js';
+import { selector, pestanas } from '../ui/piezas.js';
 import { h, sonar, chispa, chispaLuego, confeti, logro, sumarGemas } from '../ui/ayudantes.js';
 
 const PESTANAS = [
@@ -50,7 +50,6 @@ function verTipos(zona, cual) {
         <p>📍 ${y.lugar}</p>
         ${y.minerales.length ? `<h3>Minerales de tu colección que salen aquí</h3><div class="capas">${y.minerales.map((m) => porId[m]).map((m) => `<a class="chip enlace" style="--c:${m.color}" href="#mineral-${m.id}">${gema(m)} ${m.nombre}</a>`).join('')}</div>` : ''}
       </div>`;
-    ficha.querySelector('h2').append(conVoz(`${y.nombre}. ${y.pasos.join(' ')} ${y.dato}`));
     logro('yacimiento-' + id);
     if (!primera) ficha.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     primera = false;

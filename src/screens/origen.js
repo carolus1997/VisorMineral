@@ -6,7 +6,7 @@ import { foto } from '../ui/fotos.js';
 import { pestanas } from '../ui/piezas.js';
 import { verMagma, verMetamorfismo } from './petro.js';
 import { YACIMIENTOS } from '../data/yacimientos.js';
-import { h, sonar, chispa, chispaLuego, hablar, logro } from '../ui/ayudantes.js';
+import { h, sonar, chispa, chispaLuego, logro } from '../ui/ayudantes.js';
 
 // Corte de la Tierra, dibujado en SVG.
 const DIBUJO = `
@@ -97,7 +97,7 @@ function verMapa(zona, inicial) {
     p.querySelectorAll('.punto').forEach((b) => b.classList.toggle('activo', b.dataset.z === id));
     ficha.style.setProperty('--c', z.c);
     ficha.innerHTML = `
-      <h2>${z.nombre} <button class="boton-voz" aria-label="Escuchar">🔊</button></h2>
+      <h2>${z.nombre}</h2>
       <div class="capas"><span class="chip" style="--c:#daa660">🌡️ ${z.temp}</span><span class="chip" style="--c:#8ba1e4">⬇️ ${z.hondo}</span></div>
       <ol class="pasos">${z.pasos.map((t) => `<li>${t}</li>`).join('')}</ol>
       <p class="curiosidad">🪨 ${z.roca}</p>
@@ -110,11 +110,8 @@ function verMapa(zona, inicial) {
         ${LABORATORIO[id] ? `<a class="boton peq" href="#origen-${LABORATORIO[id]}">🧪 Pruébalo en el laboratorio</a>` : ''}
         ${(MINAS[id] || []).map((y) => YACIMIENTOS.find((x) => x.id === y)).map((y) => `<a class="boton peq" style="--c:${y.c}" href="#yacimientos-tipos-${y.id}">⛏️ ${y.nombre}</a>`).join('')}
       </div>`;
-    const texto = `${z.nombre}. ${z.pasos.join(' ')} ${z.roca}`;
-    ficha.querySelector('.boton-voz').onclick = () => hablar(texto, { forzar: true });
     if (!tocado) return;
     sonar.abrir();
-    hablar(texto);
     ficha.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     logro('zona-' + id);
   }

@@ -2,7 +2,7 @@ import { porZ, CATEGORIAS } from '../data/elementos.js';
 import { MINERALES } from '../data/minerales.js';
 import { Visor, COLOR_PROTON, COLOR_NEUTRON, COLOR_ELECTRON } from '../three/visor.js';
 import { gema } from '../three/formas.js';
-import { h, plural, esconderChispa, hablar, callar, sonar, chispa, verElemento, sumarGemas } from './ayudantes.js';
+import { h, plural, esconderChispa, sonar, chispa, verElemento, sumarGemas } from './ayudantes.js';
 
 const COLORES_CAPA = ['#54cfd7', '#d754c9', '#b9d754', '#d7b054', '#9276df', '#dd6e89', '#76df99'];
 
@@ -29,7 +29,6 @@ export function abrirElemento(z) {
             <h2>${e.nombre}</h2>
             <span class="chip" style="--c:${cat.color}">${cat.nombre}</span>
           </div>
-          <button class="boton-voz" aria-label="Escuchar">🔊</button>
         </div>
         <div class="ficha-cuerpo">
           <div class="escenario" id="escena-atomo">
@@ -68,14 +67,10 @@ export function abrirElemento(z) {
   };
   modal.querySelector('#nota-nucleo').textContent = `${e.z < 83 && e.z !== 43 && e.z !== 61 ? 'Este es el tipo de átomo más común' : 'Este es uno de sus átomos más estables'} de ${e.nombre}: ${e.simbolo}-${e.masa}. El dibujo no está a escala: si el núcleo fuera una canica, ¡el átomo sería como un estadio!`;
 
-  const texto = `${e.nombre}. Tiene ${e.protones} ${plural(e.protones, 'protones')}, ${e.neutrones} ${plural(e.neutrones, 'neutrones')} y ${e.electrones} ${plural(e.electrones, 'electrones')}. ${e.curiosidad}`;
-  hablar(texto);
-  modal.querySelector('.boton-voz').onclick = () => hablar(texto, { forzar: true });
 
   if (verElemento(z)) setTimeout(() => sumarGemas(1), 600);
 
   const cerrar = () => {
-    callar();
     visor.destruir();
     modal.remove();
     removeEventListener('hashchange', cerrar);
