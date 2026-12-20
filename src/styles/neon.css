@@ -526,3 +526,13 @@ body.modo-camara .mascota { bottom: calc(84px + env(safe-area-inset-bottom)); }
   .ciclo { grid-template-columns: 1fr; }
   .carne { grid-template-columns: 1fr; }
 }
+
+.rotulo { flex-basis: 100%; margin-top: 4px; font-weight: 600; color: var(--suave); }
+.extra { width: 100%; }
+.extra:empty { display: none; }
+.deslizador.carrera { width: 100%; }
+@media (max-width: 560px) {
+  .deslizador.carrera { display: grid; grid-template-columns: 1fr 1fr; }
+  .deslizador.carrera input { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+  .deslizador.carrera span:last-child { text-align: right; }
+}

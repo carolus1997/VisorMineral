@@ -1,13 +1,14 @@
-// Escenas de cristalografía: crecimiento, sistemas cristalinos y maclas.
+// Escenas de cristalografía: crecimiento por bloques y sistemas cristalinos.
 import * as THREE from 'three';
 import { ConvexGeometry } from 'three/addons/geometries/ConvexGeometry.js';
-import { formaDe, piedra, prisma, piritoedro, cubo } from './formas.js';
+import { materialBloque } from './crecimiento.js';
 import { brillo, cajaCelda } from './visor.js';
 
 // ---------- Crecimiento ----------
 const VECINOS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 const MODOS = {
   despacio: { radio: 6, ritmo: 260, semillas: [[0, 0, 0]] },
+  tolva: { radio: 10, ritmo: 420, semillas: [[0, 0, 0]] },
   deprisa: { radio: 11, ritmo: 110, semillas: [[0, 0, 0]] },
   juntos: { radio: 7, ritmo: 420, semillas: [[-5, -4, -3], [4, -5, 4], [5, 3, -4], [-3, 5, 3], [0, 0, 6], [-6, 2, -6], [6, -2, 0], [1, 6, -5], [-5, -2, 5]] },
 };
@@ -21,15 +22,22 @@ const enRama = (p, R) => {
   return x % 2 === 0 && y % 2 === 0 && z <= Math.min(2, (R - x) * 0.3);
 };
 
-/** Bloquecitos que se van pegando. alCambiar(puestos, total, fin) informa del avance. */
+// En tolva, las aristas crecen y el centro de cada cara se queda atrás: pirámides huecas con escalones.
+const enTolva = (p) => {
+  const [x, y] = p.map(Math.abs).sort((a, b) => b - a);
+  return x <= 2 || y >= (x - 2) * 0.95 - 0.5;
+};
+
+/** Bloquecitos que se van pegando. alCambiar({ avance, texto, fin }) informa del avance. */
 export function crecer(visor, modo, alCambiar) {
   visor.limpiar();
   const { radio: R, ritmo, semillas } = MODOS[modo];
   const lado = 2 * R + 1, total = lado ** 3;
+  const mascara = { deprisa: enRama, tolva: enTolva }[modo];
   let meta = total;
-  if (modo === 'deprisa') {
+  if (mascara) {
     meta = 0;
-    for (let x = -R; x <= R; x++) for (let y = -R; y <= R; y++) for (let z = -R; z <= R; z++) meta += enRama([x, y, z], R);
+    for (let x = -R; x <= R; x++) for (let y = -R; y <= R; y++) for (let z = -R; z <= R; z++) meta += mascara([x, y, z], R);
   }
   const clave = (p) => (p[0] + R) * lado * lado + (p[1] + R) * lado + p[2] + R;
   const ocupado = new Int8Array(lado ** 3).fill(-1);
@@ -38,11 +46,7 @@ export function crecer(visor, modo, alCambiar) {
   const cubetas = semillas.map(() => Array.from({ length: 7 }, () => []));
   const e = 7 / lado;
 
-  const mat = new THREE.MeshStandardMaterial({ roughness: 0.75 });
-  // Cada bloque brilla un poco con su propio color, para que no haya caras negras.
-  mat.onBeforeCompile = (sh) => {
-    sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * 0.4;');
-  };
+  const mat = materialBloque();
   const malla = new THREE.InstancedMesh(new THREE.BoxGeometry(0.93, 0.93, 0.93), mat, total);
   malla.count = 0;
   malla.frustumCulled = false;
@@ -56,12 +60,12 @@ export function crecer(visor, modo, alCambiar) {
     else {
       // Anillos de color: como los de un árbol, cuentan qué capa creció antes.
       const capa = Math.max(...p.map(Math.abs));
-      color.set(TONOS[[0, 4, 1][Math.floor(capa / (modo === 'deprisa' ? 4 : 2)) % 3]]);
+      color.set(TONOS[[0, 4, 1][Math.floor(capa / (modo === 'despacio' ? 2 : 4)) % 3]]);
     }
     malla.setColorAt(malla.count++, color);
     for (const d of VECINOS) {
       const q = [p[0] + d[0], p[1] + d[1], p[2] + d[2]];
-      if (q.some((v) => Math.abs(v) > R) || (modo === 'deprisa' && !enRama(q, R))) continue;
+      if (q.some((v) => Math.abs(v) > R) || (mascara && !mascara(q, R))) continue;
       const k = clave(q);
       if (ocupado[k] < 0) cubetas[dueno][++contactos[dueno][k]].push([q, dueno]);
     }
@@ -108,7 +112,7 @@ export function crecer(visor, modo, alCambiar) {
     }
     malla.instanceMatrix.needsUpdate = true;
     if (malla.instanceColor) malla.instanceColor.needsUpdate = true;
-    alCambiar?.(malla.count, meta, fin);
+    alCambiar?.({ avance: malla.count / meta, texto: `${malla.count} bloquecitos`, fin });
   });
   visor.encuadrar(5);
 }
@@ -168,57 +172,4 @@ export function mostrarSistema(visor, { id, lados: [a, b, c], angulos }) {
   g.position.copy(centro).negate();
   visor.grupo.add(g);
   visor.encuadrar(Math.max(...esquinas.map((p) => p.distanceTo(centro))) + 0.9);
-}
-
-// ---------- Maclas ----------
-const V = (x, y, z) => new THREE.Vector3(x, y, z);
-
-/** Devuelve girar(f): f = 0 es un solo cristal y f = 1 la macla completa. */
-export function mostrarMacla(visor, { id, color, color2, grados }) {
-  visor.limpiar();
-  const casos = {
-    pirita: () => [formaDe(piritoedro(), 2.6), null, V(0, 1, 0)],
-    fluorita: () => [formaDe(cubo(), 2.6), null, V(1, 1, 1).normalize()],
-    estaurolita: () => {
-      const g = formaDe(prisma(6, 0.42, 1.25, 0.001).map((p) => V(p.x, p.y, p.z * 0.8)), 2.8);
-      return [g, null, V(0, 0, 1)];
-    },
-    yeso: () => {
-      // Una sola lámina inclinada, cortada por el plano de macla (x = 0).
-      const media = (x0, x1) => new ConvexGeometry([x0, x1].flatMap((x) => [-0.28, 0.28].flatMap((z) => [V(x, 2.1 + 1.1 * x, z), V(x, -2.1 + 1.1 * x, z)])));
-      return [media(-0.95, 0), media(0, 0.95), V(1, 0, 0)];
-    },
-    cuarzo: () => {
-      const g = new ConvexGeometry(prisma(6, 0.75, 1.15, 0.75).map((p) => V(p.x, p.y, p.z * 0.6)));
-      g.translate(0, 1.35, 0);
-      return [g, null, V(0, 0, 1)];
-    },
-  };
-  const [g1, g2, eje] = casos[id]();
-  const A = piedra(g1, color, 0.92), B = piedra(g2 || g1.clone(), color2, 0.92);
-  for (const x of [A, B]) {
-    // Casi opacas, para ver bien por dónde se cortan.
-    Object.assign(x.userData.cara, { depthWrite: true, side: THREE.FrontSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
-  }
-  if (!g2) B.scale.setScalar(0.997);
-  const g = new THREE.Group();
-  g.add(A, B);
-  // El eje de giro, para que se vea alrededor de qué se gira.
-  const linea = new THREE.Line(
-    new THREE.BufferGeometry().setFromPoints([eje.clone().multiplyScalar(-4), eje.clone().multiplyScalar(4)]),
-    new THREE.LineDashedMaterial({ color: '#ff00e5', dashSize: 0.2, gapSize: 0.14 }),
-  );
-  linea.computeLineDistances();
-  g.add(linea);
-  visor.grupo.add(g);
-  visor.encuadrar(id === 'cuarzo' ? 2.7 : 3.1);
-
-  const angulo = (grados * Math.PI) / 180;
-  return (f) => {
-    B.quaternion.setFromAxisAngle(eje, angulo * f);
-    if (id === 'cuarzo') {
-      g.rotation.z = (-angulo * f) / 2; // la V queda derecha
-      g.position.y = -1.5;
-    }
-  };
 }

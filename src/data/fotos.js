@@ -112,6 +112,22 @@ export const FOTOS = {
     "w": 900,
     "h": 750
   },
+  "m_pirita": {
+    "autor": "Robert M. Lavinsky",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pyrite-177547.jpg",
+    "w": 800,
+    "h": 752
+  },
+  "m_estaurolita": {
+    "autor": "Robert M. Lavinsky",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Staurolite-26463.jpg",
+    "w": 500,
+    "h": 498
+  },
   "m_yeso": {
     "autor": "Ra'ike",
     "lic": "CC BY-SA 3.0",
@@ -151,5 +167,37 @@ export const FOTOS = {
     "url": "https://commons.wikimedia.org/wiki/File:Gneis2.jpg",
     "w": 900,
     "h": 578
+  },
+  "m_albita": {
+    "autor": "Mikenorton",
+    "lic": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Albite_twinning.JPG",
+    "w": 675,
+    "h": 900
+  },
+  "m_crisoberilo": {
+    "autor": "Rock Currier",
+    "lic": "CC BY 3.0",
+    "lu": "https://creativecommons.org/licenses/by/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Chrysoberyl-246455.jpg",
+    "w": 849,
+    "h": 900
+  },
+  "m_aspa": {
+    "autor": "Robert M. Lavinsky",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Staurolite-65715.jpg",
+    "w": 704,
+    "h": 800
+  },
+  "pirita": {
+    "autor": "JJ Harrison",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pyrite_from_Ampliaci%C3%B3n_a_Victoria_Mine,_Navaj%C3%BAn,_La_Rioja,_Spain_2.jpg",
+    "w": 767,
+    "h": 900
   }
 };

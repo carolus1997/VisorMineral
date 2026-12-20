@@ -116,6 +116,9 @@ function juegoAtomo(raiz) {
 // ---------------- Súper quiz ----------------
 const POPULARES = [1, 2, 6, 7, 8, 10, 11, 13, 16, 17, 20, 26, 29, 47, 79, 80, 82];
 const FIJAS = [
+  { q: 'En un cristal que crece, ¿qué caras desaparecen?', opciones: ['Las que corren más', 'Las más lentas', 'Las más bonitas'], ok: 0 },
+  { q: '¿Cuántos brazos tiene un copo de nieve?', opciones: ['6', '5', '8'], ok: 0 },
+  { q: '¿Qué mineral forma una macla en punta de flecha?', opciones: ['El yeso', 'El oro', 'El hielo'], ok: 0 },
   { q: '¿Cómo salen los cristales más grandes y perfectos?', opciones: ['Creciendo despacio', 'Creciendo con prisa', 'Pintándolos'], ok: 0 },
   { q: '¿Cómo se llaman dos cristales gemelos que crecen pegados con un giro exacto?', opciones: ['Macla', 'Mezcla', 'Mancha'], ok: 0 },
   { q: '¿Cuántas formas de caja usan todos los cristales?', opciones: ['7', '2', '500'], ok: 0 },
