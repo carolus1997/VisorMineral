@@ -9,6 +9,7 @@ import pantallaColeccion from './screens/coleccion.js';
 import pantallaCamara from './screens/camara.js';
 import pantallaCristales from './screens/cristales.js';
 import pantallaYacimientos from './screens/yacimientos.js';
+import pantallaExcursiones from './screens/excursiones.js';
 import pantallaOrigen from './screens/origen.js';
 import { abrirAjustesVoz } from './ui/ajustesVoz.js';
 
@@ -23,6 +24,7 @@ const RUTAS = {
   camara: pantallaCamara,
   cristales: pantallaCristales,
   origen: pantallaOrigen,
+  excursiones: pantallaExcursiones,
   yacimientos: pantallaYacimientos,
 };
 

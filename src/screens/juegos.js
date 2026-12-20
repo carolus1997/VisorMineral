@@ -3,10 +3,12 @@ import { h, plural, el, del, sonar, chispa, hablar, sumarGemas, confeti, barajar
 import { ELEMENTOS, porZ, capas, CATEGORIAS } from '../data/elementos.js';
 import { MINERALES } from '../data/minerales.js';
 import { Visor } from '../three/visor.js';
+import { juegoMisterio } from './misterio.js';
 import { crearTabla } from './tabla.js';
 import { EXPLICA } from '../ui/fichaElemento.js';
 
 const JUEGOS = [
+  { id: 'misterio', icono: 'gema', titulo: 'La piedra misteriosa', texto: 'Haz pruebas y descubre cuál es', c: '#e0a96a' },
   { id: 'atomo', icono: 'atomo', titulo: 'Construye el átomo', texto: 'Pon protones, neutrones y electrones', c: '#54cfd7' },
   { id: 'quiz', icono: 'pregunta', titulo: 'Súper quiz', texto: '6 preguntas, ¿cuántas aciertas?', c: '#d754c9' },
   { id: 'caza', icono: 'lupa', titulo: 'Caza de elementos', texto: 'Encuéntralos en la tabla', c: '#b9d754' },
@@ -25,6 +27,7 @@ export function pantallaJuegos(raiz) {
 
 export function pantallaJuego(raiz, id) {
   if (id === 'atomo') return juegoAtomo(raiz);
+  if (id === 'misterio') return juegoMisterio(raiz);
   if (id === 'quiz') return juegoQuiz(raiz);
   if (id === 'caza') return juegoCaza(raiz);
   location.hash = '#juegos';

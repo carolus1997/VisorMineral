@@ -455,7 +455,7 @@ body.modo-camara .mascota { bottom: calc(84px + env(safe-area-inset-bottom)); }
 .camara-barra { padding-right: 14px; }
 
 /* ---------- Taller de cristales, origen y fichas ---------- */
-@media (min-width: 1000px) { .inicio .zonas { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1000px) { .inicio .zonas { grid-template-columns: repeat(5, 1fr); } }
 .pestanas { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
 .pestanas .chip, .fila-opciones .chip { min-height: 46px; font-size: 1rem; }
 .taller { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: start; }
@@ -585,3 +585,69 @@ body.modo-camara .mascota { bottom: calc(84px + env(safe-area-inset-bottom)); }
 @media (max-width: 900px) { .yacimiento { grid-template-columns: minmax(0, 1fr); } }
 
 .zona-ficha .pasos { --c: inherit; }
+
+/* ---------- Excursiones ---------- */
+.buscadores { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 14px; }
+.buscadores label { display: grid; gap: 4px; font-weight: 600; }
+.busca-pueblo { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.sugerencias { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+.sugerencias:empty { display: none; }
+.buscadores input, .buscadores select { min-height: 48px; padding: 8px 14px; border-radius: 14px; border: 1.5px solid #ffffff44; background: #161d30; color: #fff; font: inherit; max-width: 100%; }
+.excursion-cuerpo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.mapa-es { height: min(66vh, 620px); min-height: 360px; border-radius: 20px; z-index: 0; border: 1.5px solid #ffffff33; background: #1d2743; font-family: var(--fuente); }
+.capas-mapa { margin-top: 10px; }
+.capas-mapa label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.capas-mapa input { width: 22px; height: 22px; accent-color: var(--magenta); }
+.marca { display: grid; place-items: center; font-size: 24px; filter: drop-shadow(0 1px 2px #000); }
+.panel-excursion { max-height: min(78vh, 760px); overflow: auto; padding: 18px; border-radius: 20px; background: var(--panel); }
+.panel-excursion > h2:first-child { margin-top: 0; }
+.aviso { padding: 10px 14px; border-radius: 12px; background: #d7ce5422; border-left: 4px solid var(--amarillo); }
+.aviso.rojo { background: #e88f8f26; border-color: #e88f8f; }
+.aviso.verde { background: #7fc98f1f; border-color: #7fc98f; }
+.hallazgos { display: grid; gap: 8px; }
+.hallazgo { border-radius: 14px; background: #ffffff0a; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); }
+.hallazgo summary { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 8px 14px; cursor: pointer; font-size: 1.1rem; list-style: none; }
+.hallazgo summary::-webkit-details-marker { display: none; }
+.hallazgo summary::after { content: '▾'; color: var(--suave); }
+.hallazgo[open] summary::after { content: '▴'; }
+.hallazgo > :not(summary) { margin: 0 14px 12px; }
+.hallazgo small { color: var(--suave); }
+.nivel { margin-left: auto; font-size: 0.95rem; }
+.gota { width: 22px; height: 22px; border-radius: 50% 50% 50% 6px; display: inline-block; border: 1px solid #ffffff66; flex: none; }
+.sitio { display: grid; width: 100%; text-align: left; gap: 2px; margin-bottom: 8px; padding: 12px 14px; border-radius: 14px; border: 1px solid #ffffff2a; background: #ffffff0a; }
+.sitio:hover { background: #ffffff18; }
+.sitio small, .sitio span { color: var(--suave); }
+.normas { margin-top: 18px; padding: 14px 18px; border-radius: 18px; background: #7fc98f17; border: 1.5px solid #7fc98f66; }
+.normas summary { font-size: 1.2rem; font-weight: 700; cursor: pointer; min-height: 36px; }
+.normas li { margin: 8px 0; }
+.excursiones a:not(.boton), .panel-excursion a:not(.boton) { text-decoration: underline; text-underline-offset: 3px; }
+.cargando { text-align: center; padding: 40px 0; }
+.pico { display: inline-block; font-size: 2.6rem; animation: picar 0.7s ease-in-out infinite alternate; transform-origin: 80% 80%; }
+@keyframes picar { to { transform: rotate(-38deg); } }
+
+/* ---------- La piedra misteriosa ---------- */
+.mesa { display: grid; grid-template-columns: minmax(0, 260px) 1fr; gap: 20px; align-items: start; }
+.piedra-oculta { min-height: 200px; border-radius: 22px; background: var(--panel); display: grid; place-items: center; overflow: hidden; }
+.piedra-oculta .foto { margin: 0; }
+.piedra-oculta .gema { width: 150px; height: 150px; }
+.interrogacion { display: grid; place-items: center; width: 130px; height: 112px; font-size: 4rem; font-weight: 700; color: #dfe5f5; background: linear-gradient(150deg, #7c8499, #454c61); clip-path: polygon(12% 60%, 22% 18%, 55% 0, 88% 22%, 100% 66%, 76% 100%, 30% 98%); }
+.pruebas { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.prueba { display: grid; justify-items: center; gap: 2px; padding: 10px; border-radius: 16px; background: #161d30; border: 1.5px solid #ffffff33; text-align: center; }
+.prueba span { font-size: 1.8rem; }
+.prueba small { color: var(--suave); }
+.prueba:disabled { opacity: 0.4; cursor: default; }
+.cuaderno { margin-top: 12px; padding: 10px 16px; border-radius: 14px; background: #f4ead0; color: #3a2f1c; }
+.cuaderno p { margin: 4px 0; }
+.cuaderno .nota { color: #6b5b3c; }
+.modo-carta { margin: 16px 0 10px; }
+.modo-carta .chip { min-height: 46px; }
+.cartas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.carta { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 12px 8px; border-radius: 16px; background: var(--panel); border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent); transition: opacity 0.2s; }
+.carta .gema { width: 54px; height: 54px; }
+.carta.fuera { opacity: 0.28; }
+.pistas { display: grid; gap: 3px; text-align: center; }
+.pistas small { color: var(--suave); line-height: 1.25; }
+@media (max-width: 900px) { .excursion-cuerpo { grid-template-columns: minmax(0, 1fr); } .panel-excursion { max-height: none; } .mapa-es { height: 48vh; } }
+@media (max-width: 560px) { .mesa { grid-template-columns: 1fr; } .piedra-oculta { min-height: 140px; } .busca-pueblo, .buscadores > label { width: 100%; } .busca-pueblo label { flex: 1; } .buscadores input, .buscadores select { width: 100%; } .cartas { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } .carta { font-size: 0.9rem; } }
+.mapa-es .leaflet-overlay-pane { transition: opacity 0.2s; }
+.mapa-es.volando .leaflet-overlay-pane { opacity: 0; transition: none; }

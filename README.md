@@ -21,7 +21,8 @@ Con `npm run tablet`, abre en la tablet la dirección `https://192.168.x.x:5173`
 | 🔷 Taller de cristales | 7 experimentos de crecimiento (incluye copos de Reiter y carrera de caras), los 7 sistemas y 13 maclas interactivas |
 | 🌋 ¿Cómo nacen? | Petrogénesis: corte de la Tierra, cámara de magma (serie de Bowen), diagrama de presión y temperatura con 9 facies, y ciclo de las rocas |
 | ⛏️ Yacimientos | 12 tipos de yacimiento, juego de prospección con sondeos y usos de cada metal |
-| 🎮 Juegos | Construye el átomo · Súper quiz · Caza de elementos |
+| 🗺️ Excursiones | Mapa de España con inferencia geológica: qué minerales encajan en cada zona y por qué |
+| 🎮 Juegos | La piedra misteriosa · Construye el átomo · Súper quiz · Caza de elementos |
 | 🏆 Mi colección | Vitrina de minerales ganados en los retos + pegatinas de elementos |
 | 📷 Modo cámara | El cristal o átomo flota sobre la imagen de la cámara |
 
@@ -62,6 +63,19 @@ Cada `push` a `main` compila y publica en GitHub Pages (ver `.github/workflows/p
 - Las maclas de contacto salen de la celda real y su plano de macla (Japón 84,5°, rutilo 114,4°). La inclinación de la albita está exagerada y las estaurolitas usan ángulos redondos.
 - El copo usa el autómata de Reiter; los demás crecimientos son modelos didácticos.
 - Las facies metamórficas, las temperaturas de cristalización y las leyes de mina son valores típicos redondeados.
+
+## Buscador de excursiones
+
+Junta tres pruebas para cada zona y las explica:
+
+1. **Rocas**: descripciones del MAGNA 1:50.000 y del Litoestratigráfico 1:200.000 (IGME), consultadas en directo a 4 km a la redonda. Las reglas están en `src/logica/inferir.js`.
+2. **Inventario minero**: BDMIN del IGME, resumido por municipio en `public/datos/municipios.json` con `herramientas/preparar_datos.py`.
+3. **Museos**: localidades de los catálogos del Museo Geominero (`src/data/lugares.js`).
+
+Contraste en 220 municipios al azar: donde la regla de yeso dice que sí hay canteras de yeso en el 18 % y donde dice que no, en el 1 %. En sal, 41 % frente a 5 %; en serpentina, 36 % frente a 0 %. La pirita no se distingue del azar y se queda en «puede que sí».
+
+Los sitios se muestran por municipio a propósito: no se publican posiciones de minas abandonadas.
+Fuentes: © IGME-CSIC, © Instituto Geográfico Nacional (CC BY 4.0) y Agencia Europea de Medio Ambiente.
 
 ## Fotos
 
