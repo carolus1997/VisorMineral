@@ -15,12 +15,13 @@ const NOMBRES = ['Hidrógeno', 'Helio', 'Litio', 'Berilio', 'Boro', 'Carbono', '
   'Mendelevio', 'Nobelio', 'Lawrencio', 'Rutherfordio', 'Dubnio', 'Seaborgio', 'Bohrio', 'Hasio', 'Meitnerio', 'Darmstatio',
   'Roentgenio', 'Copernicio', 'Nihonio', 'Flerovio', 'Moscovio', 'Livermorio', 'Teneso', 'Oganesón'];
 
-// Masa redondeada (o la del isótopo más estable) para contar neutrones.
+// Número másico (protones + neutrones) del isótopo MÁS ABUNDANTE en la naturaleza,
+// o el más estable conocido en los elementos radiactivos. Así cada núcleo es uno real.
 const MASAS = [1, 4, 7, 9, 11, 12, 14, 16, 19, 20, 23, 24, 27, 28, 31, 32, 35, 40, 39, 40,
-  45, 48, 51, 52, 55, 56, 59, 59, 64, 65, 70, 73, 75, 79, 80, 84, 85, 88, 89, 91,
-  93, 96, 98, 101, 103, 106, 108, 112, 115, 119, 122, 128, 127, 131, 133, 137, 139, 140, 141, 144,
-  145, 150, 152, 157, 159, 163, 165, 167, 169, 173, 175, 178, 181, 184, 186, 190, 192, 195, 197, 201,
-  204, 207, 209, 209, 210, 222, 223, 226, 227, 232, 231, 238, 237, 244, 243, 247, 247, 251, 252, 257,
+  45, 48, 51, 52, 55, 56, 59, 58, 63, 64, 69, 74, 75, 80, 79, 84, 85, 88, 89, 90,
+  93, 98, 98, 102, 103, 106, 107, 114, 115, 120, 121, 130, 127, 132, 133, 138, 139, 140, 141, 142,
+  145, 152, 153, 158, 159, 164, 165, 166, 169, 174, 175, 180, 181, 184, 187, 192, 193, 195, 197, 202,
+  205, 208, 209, 209, 210, 222, 223, 226, 227, 232, 231, 238, 237, 244, 243, 247, 247, 251, 252, 257,
   258, 259, 266, 267, 268, 269, 270, 277, 278, 281, 282, 285, 286, 289, 290, 293, 294, 294];
 
 export const CATEGORIAS = {

@@ -7,6 +7,9 @@ import { pantallaMinerales, pantallaMineral } from './screens/minerales.js';
 import { pantallaJuegos, pantallaJuego } from './screens/juegos.js';
 import pantallaColeccion from './screens/coleccion.js';
 import pantallaCamara from './screens/camara.js';
+import pantallaCristales from './screens/cristales.js';
+import pantallaOrigen from './screens/origen.js';
+import { abrirAjustesVoz } from './ui/ajustesVoz.js';
 
 const RUTAS = {
   '': pantallaInicio,
@@ -17,6 +20,8 @@ const RUTAS = {
   juego: pantallaJuego,
   coleccion: pantallaColeccion,
   camara: pantallaCamara,
+  cristales: pantallaCristales,
+  origen: pantallaOrigen,
 };
 
 const app = document.querySelector('#app');
@@ -57,15 +62,10 @@ const pintarBotones = () => {
   bSonido.setAttribute('aria-pressed', estado.sonido);
   bVoz.setAttribute('aria-pressed', estado.voz);
   bSonido.title = estado.sonido ? 'Sonidos activados' : 'Sonidos apagados';
-  bVoz.title = estado.voz ? 'Narrador activado' : 'Narrador apagado';
+  bVoz.title = estado.voz ? 'Voz encendida: toca para elegirla' : 'Voz apagada';
 };
 bSonido.onclick = () => { ajustar('sonido', !estado.sonido); pintarBotones(); sonar.toque(); };
-bVoz.onclick = () => {
-  ajustar('voz', !estado.voz);
-  pintarBotones();
-  if (!estado.voz) callar();
-  else chispa('¡Narrador encendido! Te leeré las cosas en voz alta.');
-};
+bVoz.onclick = () => { sonar.toque(); abrirAjustesVoz(pintarBotones); };
 pintarBotones();
 document.querySelector('.casa').innerHTML = icono('casa');
 document.querySelector('#gemas').prepend(document.createRange().createContextualFragment(icono('gema')));

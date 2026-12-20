@@ -116,6 +116,12 @@ function juegoAtomo(raiz) {
 // ---------------- Súper quiz ----------------
 const POPULARES = [1, 2, 6, 7, 8, 10, 11, 13, 16, 17, 20, 26, 29, 47, 79, 80, 82];
 const FIJAS = [
+  { q: '¿Cómo salen los cristales más grandes y perfectos?', opciones: ['Creciendo despacio', 'Creciendo con prisa', 'Pintándolos'], ok: 0 },
+  { q: '¿Cómo se llaman dos cristales gemelos que crecen pegados con un giro exacto?', opciones: ['Macla', 'Mezcla', 'Mancha'], ok: 0 },
+  { q: '¿Cuántas formas de caja usan todos los cristales?', opciones: ['7', '2', '500'], ok: 0 },
+  { q: 'El granito tiene cristales grandes. ¿Cómo se enfrió?', opciones: ['Muy despacio', 'De golpe', 'En la nevera'], ok: 0 },
+  { q: '¿Dónde nacen los diamantes?', opciones: ['Muy hondo, en el manto', 'En las nubes', 'En la playa'], ok: 0 },
+  { q: '¿Qué forma tiene la macla de la estaurolita?', opciones: ['Una cruz', 'Una bola', 'Un anillo'], ok: 0 },
   { q: '¿Qué mineral es el más duro de todos?', opciones: ['Diamante', 'Grafito', 'Halita'], ok: 0 },
   { q: '¿Qué partícula da vueltas alrededor del núcleo?', opciones: ['El electrón', 'El protón', 'El neutrón'], ok: 0 },
   { q: '¿Qué gas hace que los globos vuelen?', opciones: ['Helio', 'Oxígeno', 'Cloro'], ok: 0 },

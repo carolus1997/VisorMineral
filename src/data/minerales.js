@@ -36,7 +36,7 @@ export const MINERALES = [
     forma: 'Prismas con punta',
     intro: 'Casi toda la arena de la playa son granitos de cuarzo. ¡Y con él se fabrica el cristal de las ventanas!',
     datos: [
-      'Cada silicio se agarra a 4 oxígenos formando una pirámide de 4 caras: un tetraedro.',
+      'Cada silicio se agarra a 4 oxígenos formando un tetraedro. Los tetraedros suben girando, ¡como una escalera de caracol!',
       'Los relojes "de cuarzo" usan un cristalito que vibra muy rápido para contar el tiempo.',
       'La amatista es cuarzo de color morado.',
     ],
@@ -176,7 +176,7 @@ export const MINERALES = [
     forma: 'Romboedros (cubos "torcidos")',
     intro: 'Las estalactitas de las cuevas, las conchas de mar y la tiza están hechas de calcita.',
     datos: [
-      'Cada carbono lleva 3 oxígenos alrededor, formando un triángulo: es el grupo "carbonato".',
+      'Cada carbono lleva 3 oxígenos alrededor, formando un triángulo plano: es el grupo "carbonato". Los triángulos van en pisos, entre pisos de calcio.',
       'Gota a gota, el agua de las cuevas deja calcita y, en miles de años, crecen las estalactitas.',
       'Si miras un dibujo a través de una calcita transparente, ¡lo verás doble!',
     ],

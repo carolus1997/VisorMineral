@@ -6,16 +6,18 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { generarCristal } from './cristales.js';
-import { formaExterior } from './formas.js';
+import { formaExterior, piedra } from './formas.js';
+import { empaquetarNucleo } from './nucleo.js';
 
 const ESFERA = new THREE.SphereGeometry(1, 28, 20);
+const ESFERA_NUCLEO = new THREE.SphereGeometry(1, 20, 14);
 const CILINDRO = new THREE.CylinderGeometry(1, 1, 1, 10, 1, true);
 const COLORES_CAPA = ['#00f0ff', '#ff00e5', '#c6ff00', '#ffb300', '#7c4dff', '#ff3b6b', '#4dff88'];
 export const COLOR_PROTON = '#ff3366';
 export const COLOR_NEUTRON = '#6b7cff';
 export const COLOR_ELECTRON = '#00f0ff';
 
-function brillo(color, intensidad = 0.9) {
+export function brillo(color, intensidad = 0.9) {
   const m = new THREE.MeshStandardMaterial({
     color, emissive: color, emissiveIntensity: intensidad, roughness: 0.3, metalness: 0.1,
   });
@@ -112,13 +114,30 @@ export class Visor {
       ray.setFromCamera(p, this.camara);
       const hit = ray.intersectObjects(this.grupo.children, true).find((h) => h.object.userData.tocable);
       if (hit) {
-        this._latido(hit.object);
+        this._latido(hit.object, hit.instanceId);
         this.alTocar?.(hit.object.userData);
       }
     });
   }
 
-  _latido(obj) {
+  _latido(obj, i) {
+    if (obj.isInstancedMesh) {
+      const base = new THREE.Matrix4(), m = new THREE.Matrix4();
+      const vivo = (obj.userData.latiendo ??= new Set());
+      if (vivo.has(i)) return;
+      vivo.add(i);
+      obj.getMatrixAt(i, base);
+      let t = 0;
+      const f = (dt) => {
+        t = Math.min(t + dt / 0.4, 1);
+        const s = 1 + 0.5 * Math.sin(t * Math.PI);
+        obj.setMatrixAt(i, m.copy(base).scale(new THREE.Vector3(s, s, s)));
+        obj.instanceMatrix.needsUpdate = true;
+        if (t === 1) { vivo.delete(i); this.actualizadores.splice(this.actualizadores.indexOf(f), 1); }
+      };
+      this.actualizadores.push(f);
+      return;
+    }
     const base = obj.userData.escalaBase ?? obj.scale.x;
     obj.userData.escalaBase = base;
     let t = 0;
@@ -134,42 +153,49 @@ export class Visor {
   limpiar() {
     this.actualizadores.length = 0;
     this.grupo.traverse((o) => {
+      if (o.isInstancedMesh) o.dispose();
       if (o.material && o.material.dispose) o.material.dispose();
-      if (o.geometry && o.geometry !== ESFERA && o.geometry !== CILINDRO) o.geometry.dispose();
+      if (o.geometry && o.geometry !== ESFERA && o.geometry !== ESFERA_NUCLEO && o.geometry !== CILINDRO) o.geometry.dispose();
     });
     this.grupo.clear();
     this.grupo.rotation.set(0, 0, 0);
   }
 
-  encuadrar(radio) {
+  encuadrar(radio, suave = false) {
     // En pantallas estrechas manda el ancho, no el alto.
     const medio = Math.atan(Math.tan((this.camara.fov * Math.PI) / 360) * Math.min(1, this.camara.aspect));
     const d = radio / Math.sin(medio);
     const dir = this.camara.position.clone().normalize();
-    this.camara.position.copy(dir.multiplyScalar(d));
+    if (suave) {
+      let t = 0;
+      const desde = this.camara.position.length();
+      const f = (dt) => {
+        t = Math.min(t + dt / 0.7, 1);
+        this.camara.position.setLength(desde + (d - desde) * (1 - (1 - t) ** 3));
+        if (t === 1) this.actualizadores.splice(this.actualizadores.indexOf(f), 1);
+      };
+      this.actualizadores.push(f);
+    } else this.camara.position.copy(dir.multiplyScalar(d));
     this.controles.target.set(0, 0, 0);
     this.controles.minDistance = radio * 0.6;
     this.controles.maxDistance = d * 3;
   }
 
   // ---------- ÁTOMO (modelo de Bohr) ----------
-  mostrarAtomo({ protones, neutrones, capas }, { maxNucleones = 90 } = {}) {
+  mostrarAtomo({ protones, neutrones, capas }) {
     this.limpiar();
     const total = protones + neutrones;
-    const visibles = Math.min(total, maxNucleones);
     const nucleo = new THREE.Group();
-    const rN = 0.32 * Math.cbrt(Math.max(visibles, 1)) + 0.05;
-    const matP = brillo(COLOR_PROTON, 0.5), matN = brillo(COLOR_NEUTRON, 0.4);
-    // Repartimos protones y neutrones mezclados de forma proporcional.
-    const pv = total ? Math.round((visibles * protones) / total) : 0;
-    for (let i = 0; i < visibles; i++) {
-      const esProton = Math.floor(((i + 1) * pv) / visibles) > Math.floor((i * pv) / visibles);
-      const m = new THREE.Mesh(ESFERA, esProton ? matP : matN);
-      const r = visibles === 1 ? 0 : rN * Math.cbrt((i + 0.5) / visibles);
-      const phi = Math.acos(1 - (2 * (i + 0.5)) / visibles);
-      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      m.position.set(r * Math.sin(phi) * Math.cos(theta), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(theta));
-      m.scale.setScalar(0.26);
+    const r0 = 0.26;
+    const { puntos, radio: rEmpaque } = empaquetarNucleo(protones, neutrones);
+    const rN = r0 * rEmpaque;
+    // Dos "enjambres" (protones y neutrones): se dibujan todos, aunque sean 294.
+    for (const [esProton, color, luz] of [[true, COLOR_PROTON, 0.5], [false, COLOR_NEUTRON, 0.4]]) {
+      const mios = puntos.filter((p) => p[3] === esProton);
+      if (!mios.length) continue;
+      const m = new THREE.InstancedMesh(ESFERA_NUCLEO, brillo(color, luz), mios.length);
+      const mat = new THREE.Matrix4();
+      mios.forEach((p, i) => m.setMatrixAt(i, mat.makeScale(r0, r0, r0).setPosition(p[0] * r0, p[1] * r0, p[2] * r0)));
       m.userData = { tocable: true, tipo: esProton ? 'proton' : 'neutron' };
       nucleo.add(m);
     }
@@ -219,7 +245,12 @@ export class Visor {
       this.actualizadores.push((dt) => (giro.rotation.z += dt * vel));
     });
     this.encuadrar(radioMax + 0.6);
-    return { nucleonesVisibles: visibles, total };
+    // Acercarse al núcleo: las capas se esconden y la cámara viaja al centro.
+    this.verNucleo = (si) => {
+      this.grupo.children.forEach((g) => g !== nucleo && (g.visible = !si));
+      this.encuadrar(si ? rN + 0.15 : radioMax + 0.6, true);
+    };
+    return { total };
   }
 
   // ---------- CRISTAL ----------
@@ -255,14 +286,11 @@ export class Visor {
     palos.forEach((p) => red.add(p.m));
 
     let caja = null;
-    if (c.celda) {
+    if (c.celda || c.vectores) {
       const dim = Array.isArray(c.celda) ? c.celda : [c.celda, c.celda, c.celda];
-      caja = new THREE.LineSegments(
-        new THREE.EdgesGeometry(new THREE.BoxGeometry(dim[0] * s, dim[1] * s, dim[2] * s)),
-        new THREE.LineBasicMaterial({ color: '#ff00e5', transparent: true, opacity: 0.9 }),
-      );
-      // La celda de la esquina recolocada respecto al centro
-      caja.position.set((dim[0] / 2 - centro[0]) * s, (dim[1] / 2 - centro[1]) * s, (dim[2] / 2 - centro[2]) * s);
+      const ejes = c.vectores || [[dim[0], 0, 0], [0, dim[1], 0], [0, 0, dim[2]]];
+      caja = cajaCelda(ejes, s, '#ff00e5');
+      caja.position.set(...centro.map((v) => -v * s));
       caja.visible = false;
       red.add(caja);
     }
@@ -281,7 +309,8 @@ export class Visor {
         p.m.visible = explosion < 0.35;
         p.m.material.opacity = (p.r > 0.03 ? 0.85 : 0.35) * (1 - explosion / 0.35);
       }
-      if (caja) caja.scale.setScalar(f);
+      caja?.scale.setScalar(f);
+      caja?.position.set(...centro.map((v) => -v * s * f));
     };
     colocar(0);
 
@@ -291,19 +320,14 @@ export class Visor {
 
     // La piedra por fuera: cristal translúcido que se abre para dejar ver los átomos.
     const geo = formaExterior(mineral.id);
-    const matPiedra = new THREE.MeshPhysicalMaterial({
-      color: mineral.color, emissive: mineral.color, emissiveIntensity: 0.12, roughness: 0.12, metalness: 0.15,
-      clearcoat: 1, flatShading: true, transparent: true, side: THREE.DoubleSide, depthWrite: false,
-    });
-    const matArista = new THREE.LineBasicMaterial({ color: new THREE.Color(mineral.color).lerp(new THREE.Color('#fff'), 0.35), transparent: true });
-    const piedra = new THREE.Group();
-    piedra.add(new THREE.Mesh(geo, matPiedra), new THREE.LineSegments(new THREE.EdgesGeometry(geo, 4), matArista));
-    this.grupo.add(piedra);
+    const exterior = piedra(geo, mineral.color);
+    const { cara: matPiedra, arista: matArista } = exterior.userData;
+    this.grupo.add(exterior);
 
     let fuera = viaje ? 1 : 0, destino = fuera;
     const transicion = () => {
-      piedra.visible = fuera > 0.01;
-      piedra.scale.setScalar((radio + 0.3) * (1 + (1 - fuera) * 1.1));
+      exterior.visible = fuera > 0.01;
+      exterior.scale.setScalar((radio + 0.3) * (1 + (1 - fuera) * 1.1));
       matPiedra.opacity = 0.62 * fuera;
       matArista.opacity = fuera;
       red.scale.setScalar(1 - 0.72 * fuera);
@@ -339,6 +363,15 @@ export class Visor {
     this.renderer.forceContextLoss();
     this.renderer.domElement.remove();
   }
+}
+
+/** Aristas de una celda dada por sus 3 vectores. */
+export function cajaCelda(ejes, s, color) {
+  const punto = (i, j, k) => new THREE.Vector3(...[0, 1, 2].map((e) => (i * ejes[0][e] + j * ejes[1][e] + k * ejes[2][e]) * s));
+  const p = [];
+  for (const a of [0, 1]) for (const b of [0, 1])
+    p.push(punto(0, a, b), punto(1, a, b), punto(a, 0, b), punto(a, 1, b), punto(a, b, 0), punto(a, b, 1));
+  return new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(p), new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.95 }));
 }
 
 // Cola de cometa detrás de cada electrón: se apaga hacia el final.

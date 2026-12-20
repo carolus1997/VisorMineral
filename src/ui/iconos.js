@@ -3,6 +3,8 @@ const TRAZOS = {
   casa: '<path d="M3 11 12 4l9 7M6 9.5V20h12V9.5M10 20v-5h4v5"/>',
   tabla: '<path d="M3 4h4v16H3zM17 4h4v16h-4zM7 11h10v9H7zM3 11h4M17 11h4M12 11v9M3 15.5h18"/>',
   gema: '<path d="M7 4h10l4 6-9 11L3 10zM3 10h18M7 4l5 17 5-17"/>',
+  cristales: '<path d="M9 21 5 11l4-8 4 8zM13 11l3-4 4 7-3 7H9M5 11h8M13 11l4 10"/>',
+  volcan: '<path d="M2 21 9 9h6l7 12zM9 9l2 3 2-2 2 2M12 6V3M8.500 6 7 4M15.500 6 17 4"/>',
   mando: '<path d="M7 7h10a5 5 0 0 1 4.8 6.2l-.7 3A2.5 2.5 0 0 1 17 17.500L15.500 15h-7L7 17.500a2.500 2.500 0 0 1-4.100-1.300l-.7-3A5 5 0 0 1 7 7zM8 9.500v3M6.500 11h3"/><circle cx="15" cy="12" r=".6"/><circle cx="17.500" cy="10" r=".6"/>',
   trofeo: '<path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.500c0 3 1.500 5 4 5M17 6h3.500c0 3-1.500 5-4 5M12 15v4M8 20h8"/>',
   camara: '<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/>',

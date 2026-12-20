@@ -1,6 +1,8 @@
 import { MINERALES, porId } from '../data/minerales.js';
 import { porSimbolo } from '../data/elementos.js';
 import { gema } from '../three/formas.js';
+import { FICHAS, sistemaPorId, zonaPorId } from '../data/geologia.js';
+import { foto } from '../ui/fotos.js';
 import { Visor } from '../three/visor.js';
 import { h, sonar, chispa, hablar, estado, coleccionar, sumarGemas, confeti, barajar } from '../ui/ayudantes.js';
 import { abrirElemento } from '../ui/fichaElemento.js';
@@ -30,6 +32,7 @@ export function pantallaMinerales(raiz) {
 export function pantallaMineral(raiz, id) {
   const m = porId[id];
   if (!m) { location.hash = '#minerales'; return; }
+  const ficha = FICHAS[id];
   const p = h(`
     <section class="pantalla mineral" style="--c:${m.color}">
       <div class="mineral-escena">
@@ -47,18 +50,58 @@ export function pantallaMineral(raiz, id) {
         <h1 class="titulo-neon con-gema">${gema(m)} ${m.nombre}</h1>
         <p class="apodo">${m.apodo} <button class="boton-voz" aria-label="Escuchar">🔊</button></p>
         <p>${m.intro}</p>
-        <h3>🧪 Su receta</h3>
-        <div class="receta"></div>
-        <h3>💪 Dureza: ${m.dureza} de 10</h3>
-        <div class="dureza"><div style="width:${m.dureza * 10}%"></div></div>
-        <p class="nota">${m.dureza >= 7 ? '¡Puede rayar el cristal!' : m.dureza <= 2.5 ? '¡Lo puedes rayar con la uña!' : 'Una navaja lo puede rayar.'} · Forma: ${m.forma}</p>
-        <h3>🔍 ¿Sabías que…?</h3>
-        <ul class="datos">${m.datos.map((d) => `<li>${d}</li>`).join('')}</ul>
+        <div class="pestanas" role="tablist">
+          <button class="chip" role="tab" data-p="atomos">⚛️ Átomos</button>
+          <button class="chip" role="tab" data-p="piedra">🪨 La piedra</button>
+          <button class="chip" role="tab" data-p="origen">🌋 Cómo nace</button>
+        </div>
+        <div data-hoja="atomos">
+          <h3>🧪 Su receta</h3>
+          <div class="receta"></div>
+          <h3>🔍 ¿Sabías que…?</h3>
+          <ul class="datos">${m.datos.map((d) => `<li>${d}</li>`).join('')}</ul>
+        </div>
+        <div data-hoja="piedra">
+          ${foto(m.id, `${m.nombre} de verdad`)}
+          <h3>🪪 Carné de mineral</h3>
+          <dl class="carne">
+            <div><dt>Forma</dt><dd>${m.forma}</dd></div>
+            <div><dt>Caja de átomos</dt><dd><a href="#cristales-sistemas-${ficha.sistema}">${sistemaPorId[ficha.sistema].nombre} ➜</a></dd></div>
+            <div><dt>Brillo</dt><dd>${ficha.brillo}</dd></div>
+            <div><dt>Raya</dt><dd><i class="raya" style="background:${ficha.raya[1]}"></i> ${ficha.raya[0]}</dd></div>
+            <div><dt>Se rompe</dt><dd>${ficha.rompe}</dd></div>
+            <div><dt>Peso</dt><dd>${ficha.peso < 1 ? '¡Flota en el agua!' : `${String(ficha.peso).replace('.', ',')} veces más que el agua`}</dd></div>
+          </dl>
+          <h3>💪 Dureza: ${String(m.dureza).replace('.', ',')} de 10</h3>
+          <div class="dureza"><div style="width:${m.dureza * 10}%"></div></div>
+          <p class="nota">${m.dureza >= 6 ? '¡Puede rayar el vidrio!' : m.dureza <= 2.5 ? '¡Lo puedes rayar con la uña, o casi!' : 'Una navaja lo puede rayar.'} La raya es el color del polvo que deja al frotarlo: los geólogos la usan para reconocerlo.</p>
+        </div>
+        <div data-hoja="origen">
+          <p class="curiosidad">🌍 ${ficha.nace}</p>
+          <div class="capas">
+            <a class="boton peq" style="--c:${zonaPorId[ficha.zona].c}" href="#origen-${ficha.zona}">🗺️ Verlo en el mapa: ${zonaPorId[ficha.zona].nombre}</a>
+            ${ficha.macla ? `<a class="boton peq" style="--c:#b388ff" href="#cristales-maclas-${ficha.macla}">👯 Ver su macla</a>` : ''}
+          </div>
+          <p>🌡️ ${zonaPorId[ficha.zona].temp} · ⬇️ ${zonaPorId[ficha.zona].hondo}</p>
+        </div>
         <div class="reto"></div>
         <p class="nota">Modelo 3D simplificado para ver bien cómo se ordenan los átomos.</p>
       </div>
     </section>`);
   raiz.appendChild(p);
+
+  // Pestañas de la ficha
+  const hojas = p.querySelectorAll('[data-hoja]'), botones = p.querySelectorAll('[data-p]');
+  const abrirHoja = (cual) => {
+    hojas.forEach((x) => (x.hidden = x.dataset.hoja !== cual));
+    botones.forEach((x) => { x.classList.toggle('activo', x.dataset.p === cual); x.setAttribute('aria-selected', x.dataset.p === cual); });
+  };
+  botones.forEach((b) => (b.onclick = () => {
+    sonar.toque();
+    abrirHoja(b.dataset.p);
+    if (b.dataset.p === 'origen') hablar(ficha.nace);
+  }));
+  abrirHoja('atomos');
 
   // Receta con chips de elementos
   const receta = p.querySelector('.receta');
@@ -143,7 +186,7 @@ export function pantallaMineral(raiz, id) {
           b.classList.add('incorrecta');
           b.disabled = true;
           sonar.mal();
-          chispa('¡Casi! Prueba otra vez. Pista: lee el "¿Sabías que…?"');
+          chispa('¡Casi! Prueba otra vez. Pista: mira bien la ficha.');
         }
       };
       caja.appendChild(b);

@@ -31,6 +31,25 @@ function cubica(base, n) {
   return atomos;
 }
 
+/**
+ * Red hexagonal real: a y c en ångströms, posiciones en fracciones de celda.
+ * El eje c queda vertical. Se añaden las caras de la caja para que se vea entera.
+ */
+function hexagonal(a, c, base, [na, nb, nc], margen = 0) {
+  const vec = [[a, 0, 0], [-a / 2, 0, (a * Math.sqrt(3)) / 2], [0, c, 0]];
+  const n = [na, nb, nc], atomos = [];
+  for (const { el, p } of base)
+    for (let i = -1 - margen; i <= na + margen; i++)
+      for (let j = -1 - margen; j <= nb + margen; j++)
+        for (let k = -1 - margen; k <= nc + margen; k++) {
+          const q = [p[0] + i, p[1] + j, p[2] + k];
+          if (!q.every((v, e) => v > -margen - 0.001 && v < n[e] + margen + 0.001)) continue;
+          const fuera = !q.every((v, e) => v > -0.001 && v < n[e] + 0.001);
+          atomos.push({ el, fuera, p: [0, 1, 2].map((e) => q[0] * vec[0][e] + q[1] * vec[1][e] + q[2] * vec[2][e]) });
+        }
+  return { atomos, vectores: vec };
+}
+
 const GENERADORES = {
   halita() {
     const base = [
@@ -63,7 +82,7 @@ const GENERADORES = {
     const base = [
       ...FCC.map((p) => ({ el: 'Fe', p })),
       ...mover(FCC, [0.5, 0, 0]).map((p, i) => {
-        const d = TETRA[i]; // cada pareja mira hacia un lado distinto
+        const d = TETRA[[2, 0, 1, 3][i]]; // cada pareja mira hacia su diagonal (grupo Pa-3, u = 0,385)
         return { el: 'S', p: [p[0] + d[0] * u, p[1] + d[1] * u, p[2] + d[2] * u], extra: [{ el: 'S', o: [-2 * d[0] * u, -2 * d[1] * u, -2 * d[2] * u] }] };
       }),
     ];
@@ -71,27 +90,43 @@ const GENERADORES = {
   },
 
   cuarzo() {
-    // Red de tetraedros SiO4 que comparten esquinas (modelo tipo cristobalita).
-    const k = 0.125;
+    // Cuarzo alfa real (P3₂21): tetraedros SiO4 que giran en espiral alrededor del eje vertical.
+    const u = 0.4697, [x, y, z] = [0.4135, 0.2669, 0.7858], t = 1 / 3;
     const base = [
-      ...FCC.map((p) => ({ el: 'Si', p, extra: TETRA.map((d) => ({ el: 'O', o: [d[0] * k, d[1] * k, d[2] * k] })) })),
-      ...mover(FCC, [0.25, 0.25, 0.25]).map((p) => ({ el: 'Si', p })),
-    ];
-    let atomos = cubica(base, 1);
-    // Quitamos oxígenos sueltos que se salen de la caja.
-    atomos = atomos.filter((a) => a.p.every((v) => v >= -0.01 && v <= 1.01));
-    return { atomos, celda: 1, escala: 4.6, enlaces: [['Si', 'O', 0.25]] };
+      ...[[u, 0, 2 * t], [0, u, t], [-u, -u, 0]].map((p) => ({ el: 'Si', p })),
+      ...[[x, y, z], [-y, x - y, z + 2 * t], [y - x, -x, z + t], [y, x, -z], [x - y, -y, t - z], [-x, y - x, 2 * t - z]].map((p) => ({ el: 'O', p })),
+    ].map((b) => ({ ...b, p: b.p.map((v) => ((v % 1) + 1) % 1) }));
+    return { ...hexagonal(4.913, 5.405, base, [2, 2, 2]), escala: 0.62, enlaces: [['Si', 'O', 1.8]] };
   },
 
   hielo() {
-    // Oxígenos en red tipo diamante; cada uno con 2 hidrógenos (reglas del hielo).
-    const k = 0.35 * 0.25;
-    const [d1, d2, d3, d4] = TETRA;
-    const base = [
-      ...FCC.map((p) => ({ el: 'O', p, extra: [d1, d2].map((d) => ({ el: 'H', o: [d[0] * k, d[1] * k, d[2] * k] })) })),
-      ...mover(FCC, [0.25, 0.25, 0.25]).map((p) => ({ el: 'O', p, extra: [d3, d4].map((d) => ({ el: 'H', o: [-d[0] * k, -d[1] * k, -d[2] * k] })) })),
-    ];
-    return { atomos: cubica(base, 1), celda: 1, escala: 4.6, enlaces: [['O', 'H', 0.16]], puentes: [['O', 'H', 0.3]] };
+    // Hielo Ih real (el de los copos): oxígenos en anillos de 6, cada uno con 2 hidrógenos.
+    const a = 4.5, c = 7.32, z = 0.0622, t = 1 / 3;
+    const base = [[t, 2 * t, z], [2 * t, t, 1 - z], [2 * t, t, 0.5 + z], [t, 2 * t, 0.5 - z]].map((p) => ({ el: 'O', p }));
+    const red = hexagonal(a, c, base, [2, 2, 1], 1); // con vecinos de fuera para cerrar los bordes
+    const O = red.atomos, pares = [];
+    O.forEach((o, i) => O.forEach((q, j) => { if (j > i && !(o.fuera && q.fuera) && dist(o.p, q.p) < 3) pares.push([i, j]); }));
+    // Reglas del hielo: entre dos oxígenos hay un solo hidrógeno y cada oxígeno es dueño de 2.
+    const dueno = pares.map(([i, j], k) => (k % 2 ? i : j));
+    const tiene = O.map((_, i) => dueno.filter((d) => d === i).length);
+    const falta = (i) => (O[i].fuera ? 0 : 2 - tiene[i]);
+    let semilla = 7;
+    for (let v = 0; v < 2000 && O.some((_, i) => falta(i)); v++)
+      pares.forEach(([i, j], k) => {
+        const yo = dueno[k], otro = yo === i ? j : i;
+        semilla = (semilla * 16807) % 2147483647;
+        const antes = Math.abs(falta(yo)) + Math.abs(falta(otro));
+        tiene[yo]--; tiene[otro]++;
+        const despues = Math.abs(falta(yo)) + Math.abs(falta(otro));
+        if (despues < antes || (despues === antes && semilla % 4 === 0)) dueno[k] = otro;
+        else { tiene[yo]++; tiene[otro]--; }
+      });
+    const H = pares.flatMap(([i, j], k) => {
+      if (O[dueno[k]].fuera) return [];
+      const A = O[dueno[k]].p, B = O[dueno[k] === i ? j : i].p, f = 0.98 / dist(A, B);
+      return [{ el: 'H', p: A.map((v, e) => v + (B[e] - v) * f) }];
+    });
+    return { atomos: [...O.filter((o) => !o.fuera), ...H], vectores: red.vectores, escala: 0.5, enlaces: [['O', 'H', 1.1]], puentes: [['O', 'H', 2]] };
   },
 
   galena() {
@@ -126,19 +161,17 @@ const GENERADORES = {
   },
 
   calcita() {
-    // Modelo simplificado: calcios y grupos carbonato (un carbono con 3 oxígenos en triángulo).
-    const r = 0.16;
-    const e1 = [1 / Math.SQRT2, -1 / Math.SQRT2, 0];
-    const e2 = [1 / Math.sqrt(6), 1 / Math.sqrt(6), -2 / Math.sqrt(6)];
-    const triangulo = [0, 1, 2].map((k) => {
-      const a = (k * 2 * Math.PI) / 3;
-      return { el: 'O', o: [0, 1, 2].map((i) => r * (Math.cos(a) * e1[i] + Math.sin(a) * e2[i])) };
-    });
-    const base = [
-      ...FCC.map((p) => ({ el: 'Ca', p })),
-      ...mover(FCC, [0.5, 0, 0]).map((p) => ({ el: 'C', p, extra: triangulo })),
+    // Calcita real (R-3c): pisos de calcio y pisos de triángulos CO3 que se alternan.
+    const x = 0.2578;
+    const suelta = [
+      { el: 'Ca', p: [0, 0, 0] }, { el: 'Ca', p: [0, 0, 0.5] },
+      { el: 'C', p: [0, 0, 0.25] }, { el: 'C', p: [0, 0, 0.75] },
+      ...[[x, 0], [0, x], [-x, -x]].map(([i, j]) => ({ el: 'O', p: [i, j, 0.25] })),
+      ...[[-x, 0], [0, -x], [x, x]].map(([i, j]) => ({ el: 'O', p: [i, j, 0.75] })),
     ];
-    return { atomos: cubica(base, 2), celda: 1, escala: 2.8, enlaces: [['C', 'O', 0.2], ['Ca', 'O', 0.42]] };
+    const base = [[0, 0, 0], [2 / 3, 1 / 3, 1 / 3], [1 / 3, 2 / 3, 2 / 3]].flatMap((m) =>
+      suelta.map((b) => ({ el: b.el, p: b.p.map((v, e) => (((v + m[e]) % 1) + 1) % 1) })));
+    return { ...hexagonal(4.99, 17.06, base, [2, 2, 1]), escala: 0.42, enlaces: [['C', 'O', 1.4], ['Ca', 'O', 2.5]] };
   },
 
   rutilo() {

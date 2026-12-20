@@ -33,6 +33,7 @@ export function abrirElemento(z) {
         </div>
         <div class="ficha-cuerpo">
           <div class="escenario" id="escena-atomo">
+            <button class="boton peq ver-nucleo">🔍 Ver el núcleo</button>
             <div class="pista">👆 Toca una bolita · 🤏 Gira y acerca</div>
           </div>
           <div class="ficha-info">
@@ -55,9 +56,17 @@ export function abrirElemento(z) {
   const visor = new Visor(modal.querySelector('#escena-atomo'), {
     alTocar: (d) => { sonar.pop(); chispa(EXPLICA[d.tipo] + (d.capa ? ` Está en la capa ${d.capa}.` : '')); },
   });
-  const r = visor.mostrarAtomo(e);
-  if (r.nucleonesVisibles < r.total)
-    modal.querySelector('#nota-nucleo').textContent = `🔬 Su núcleo tiene ${r.total} bolitas. ¡Son tantas que aquí dibujamos solo ${r.nucleonesVisibles}!`;
+  visor.mostrarAtomo(e);
+  const bNucleo = modal.querySelector('.ver-nucleo');
+  let cerca = false;
+  bNucleo.onclick = () => {
+    cerca = !cerca;
+    sonar.abrir();
+    visor.verNucleo(cerca);
+    bNucleo.textContent = cerca ? '⚛️ Ver todo el átomo' : '🔍 Ver el núcleo';
+    if (cerca) chispa('¡Este es el núcleo! Protones y neutrones van mezclados y muy apretados. Los neutrones ayudan a que los protones no se empujen.');
+  };
+  modal.querySelector('#nota-nucleo').textContent = `${e.z < 83 && e.z !== 43 && e.z !== 61 ? 'Este es el tipo de átomo más común' : 'Este es uno de sus átomos más estables'} de ${e.nombre}: ${e.simbolo}-${e.masa}. El dibujo no está a escala: si el núcleo fuera una canica, ¡el átomo sería como un estadio!`;
 
   const texto = `${e.nombre}. Tiene ${e.protones} ${plural(e.protones, 'protones')}, ${e.neutrones} ${plural(e.neutrones, 'neutrones')} y ${e.electrones} ${plural(e.electrones, 'electrones')}. ${e.curiosidad}`;
   hablar(texto);

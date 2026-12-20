@@ -18,6 +18,8 @@ Con `npm run tablet`, abre en la tablet la dirección `https://192.168.x.x:5173`
 |---|---|
 | 🧪 Tabla periódica | 118 elementos por familias de colores; al tocar uno se abre su átomo 3D, sus capas y una curiosidad (con voz) |
 | 💎 Minerales 3D | 15 minerales: viaje de la piedra a su red de átomos, girar, separar átomos, ver la celda y tocar átomos |
+| 🔷 Taller de cristales | Crecimiento cristalino (despacio, deprisa, muchos a la vez), los 7 sistemas y 5 maclas interactivas |
+| 🌋 ¿Dónde nacen? | Petrogénesis: corte de la Tierra con 9 ambientes y el ciclo de las rocas |
 | 🎮 Juegos | Construye el átomo · Súper quiz · Caza de elementos |
 | 🏆 Mi colección | Vitrina de minerales ganados en los retos + pegatinas de elementos |
 | 📷 Modo cámara | El cristal o átomo flota sobre la imagen de la cámara |
@@ -28,6 +30,10 @@ Con `npm run tablet`, abre en la tablet la dirección `https://192.168.x.x:5173`
 src/
   data/elementos.js     118 elementos, capas de Bohr, curiosidades
   data/minerales.js     minerales: receta, textos, reto, colores
+  data/geologia.js      sistemas, maclas, carnés, ambientes y ciclo de las rocas
+  data/fotos.js         autor y licencia de cada foto
+  three/nucleo.js       empaquetado de protones y neutrones
+  three/escenas.js      crecimiento, sistemas y maclas
   three/visor.js        motor 3D (Three.js + bloom): átomos y cristales
   three/cristales.js    generadores de redes cristalinas
   three/formas.js       forma exterior de cada mineral (piedra 3D e iconos)
@@ -42,3 +48,13 @@ Para añadir un mineral: nueva entrada en `minerales.js` y, si su estructura es 
 ## Publicación
 
 Cada `push` a `main` compila y publica en GitHub Pages (ver `.github/workflows/pages.yml`).
+
+## Rigor
+
+- Núcleos: isótopo más abundante de cada elemento (o el más estable conocido), con todas sus partículas.
+- Cuarzo, calcita, hielo Ih y pirita usan posiciones atómicas reales. El azufre está simplificado.
+- El crecimiento de cristales es una simulación didáctica.
+
+## Fotos
+
+Proceden de Wikimedia Commons y se han reducido de tamaño. Cada una conserva su propia licencia; autor y enlace en `src/data/fotos.js` y bajo cada foto en la web.

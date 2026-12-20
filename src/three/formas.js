@@ -5,13 +5,13 @@ import { ConvexGeometry } from 'three/addons/geometries/ConvexGeometry.js';
 const v = (x, y, z) => new THREE.Vector3(x, y, z);
 const anillo = (n, r, y, giro = 0) =>
   Array.from({ length: n }, (_, i) => v(r * Math.cos((i / n) * 2 * Math.PI + giro), y, r * Math.sin((i / n) * 2 * Math.PI + giro)));
-const cubo = (f = (p) => p) => {
+export const cubo = (f = (p) => p) => {
   const p = [];
   for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) p.push(f(v(x, y, z)));
   return p;
 };
 const octaedro = (alto = 1, ancho = 1, fondo = 1) => [v(ancho, 0, 0), v(-ancho, 0, 0), v(0, alto, 0), v(0, -alto, 0), v(0, 0, fondo), v(0, 0, -fondo)];
-const prisma = (n, r, alto, punta) => [...anillo(n, r, alto), ...anillo(n, r, -alto), v(0, alto + punta, 0), v(0, -alto - punta, 0)];
+export const prisma = (n, r, alto, punta) => [...anillo(n, r, alto), ...anillo(n, r, -alto), v(0, alto + punta, 0), v(0, -alto - punta, 0)];
 // Pepita: puntos repartidos en una bola, con bultos siempre iguales.
 const pepita = (n, semilla, aplasta) =>
   Array.from({ length: n }, (_, i) => {
@@ -19,6 +19,13 @@ const pepita = (n, semilla, aplasta) =>
     const bulto = 0.88 + 0.12 * Math.sin(i * semilla);
     return v(r * Math.cos(a) * bulto * 1.15, y * bulto * aplasta, r * Math.sin(a) * bulto);
   });
+
+/** Piritoedro: 12 caras de pentágono, la forma típica de la pirita. */
+export const piritoedro = () => {
+  const p = cubo();
+  for (const a of [-1, 1]) for (const b of [-1, 1]) p.push(v(0, a * 0.75, b * 1.5), v(a * 0.75, b * 1.5, 0), v(b * 1.5, 0, a * 0.75));
+  return p;
+};
 
 const PUNTOS = {
   halita: () => cubo(),
@@ -38,12 +45,27 @@ const PUNTOS = {
   cobre: () => pepita(13, 3.1, 0.95),
 };
 
-/** Geometría de la piedra, centrada y con radio 1. */
-export function formaExterior(id) {
-  const g = new ConvexGeometry(PUNTOS[id]());
+/** Geometría convexa a partir de sus esquinas, centrada y con el radio pedido. */
+export function formaDe(puntos, radio = 1) {
+  const g = new ConvexGeometry(puntos);
   g.center();
   g.computeBoundingSphere();
-  g.scale(...Array(3).fill(1 / g.boundingSphere.radius));
+  g.scale(...Array(3).fill(radio / g.boundingSphere.radius));
+  return g;
+}
+
+export const formaExterior = (id) => formaDe(PUNTOS[id]());
+
+/** Piedra translúcida con aristas de neón. */
+export function piedra(geo, color, opacidad = 0.62) {
+  const g = new THREE.Group();
+  const cara = new THREE.MeshPhysicalMaterial({
+    color, emissive: color, emissiveIntensity: 0.12, roughness: 0.38, metalness: 0.1,
+    clearcoat: 0.35, flatShading: true, transparent: true, opacity: opacidad, side: THREE.DoubleSide, depthWrite: false,
+  });
+  const arista = new THREE.LineBasicMaterial({ color: new THREE.Color(color).lerp(new THREE.Color('#fff'), 0.35), transparent: true });
+  g.add(new THREE.Mesh(geo, cara), new THREE.LineSegments(new THREE.EdgesGeometry(geo, 4), arista));
+  g.userData = { cara, arista };
   return g;
 }
 
