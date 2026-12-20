@@ -2,6 +2,7 @@ import { MINERALES, porId } from '../data/minerales.js';
 import { porSimbolo } from '../data/elementos.js';
 import { gema } from '../three/formas.js';
 import { FICHAS, sistemaPorId, zonaPorId } from '../data/geologia.js';
+import { YACIMIENTOS } from '../data/yacimientos.js';
 import { foto } from '../ui/fotos.js';
 import { Visor } from '../three/visor.js';
 import { h, sonar, chispa, hablar, estado, coleccionar, sumarGemas, confeti, barajar } from '../ui/ayudantes.js';
@@ -80,7 +81,8 @@ export function pantallaMineral(raiz, id) {
           <p class="curiosidad">🌍 ${ficha.nace}</p>
           <div class="capas">
             <a class="boton peq" style="--c:${zonaPorId[ficha.zona].c}" href="#origen-${ficha.zona}">🗺️ Verlo en el mapa: ${zonaPorId[ficha.zona].nombre}</a>
-            ${ficha.macla ? `<a class="boton peq" style="--c:#b388ff" href="#cristales-maclas-${ficha.macla}">👯 Ver su macla</a>` : ''}
+            ${ficha.macla ? `<a class="boton peq" style="--c:#af90e5" href="#cristales-maclas-${ficha.macla}">👯 Ver su macla</a>` : ''}
+            ${YACIMIENTOS.filter((y) => y.minerales.includes(m.id)).map((y) => `<a class="boton peq" style="--c:${y.c}" href="#yacimientos-tipos-${y.id}">⛏️ ${y.nombre}</a>`).join('')}
           </div>
           <p>🌡️ ${zonaPorId[ficha.zona].temp} · ⬇️ ${zonaPorId[ficha.zona].hondo}</p>
         </div>

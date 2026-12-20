@@ -7,9 +7,9 @@ import { crearTabla } from './tabla.js';
 import { EXPLICA } from '../ui/fichaElemento.js';
 
 const JUEGOS = [
-  { id: 'atomo', icono: 'atomo', titulo: 'Construye el átomo', texto: 'Pon protones, neutrones y electrones', c: '#00f0ff' },
-  { id: 'quiz', icono: 'pregunta', titulo: 'Súper quiz', texto: '6 preguntas, ¿cuántas aciertas?', c: '#ff00e5' },
-  { id: 'caza', icono: 'lupa', titulo: 'Caza de elementos', texto: 'Encuéntralos en la tabla', c: '#c6ff00' },
+  { id: 'atomo', icono: 'atomo', titulo: 'Construye el átomo', texto: 'Pon protones, neutrones y electrones', c: '#54cfd7' },
+  { id: 'quiz', icono: 'pregunta', titulo: 'Súper quiz', texto: '6 preguntas, ¿cuántas aciertas?', c: '#d754c9' },
+  { id: 'caza', icono: 'lupa', titulo: 'Caza de elementos', texto: 'Encuéntralos en la tabla', c: '#b9d754' },
 ];
 
 export function pantallaJuegos(raiz) {
@@ -116,6 +116,11 @@ function juegoAtomo(raiz) {
 // ---------------- Súper quiz ----------------
 const POPULARES = [1, 2, 6, 7, 8, 10, 11, 13, 16, 17, 20, 26, 29, 47, 79, 80, 82];
 const FIJAS = [
+  { q: '¿Cómo se llama el mineral que contiene el metal que buscamos?', opciones: ['Mena', 'Ganga', 'Arena'], ok: 0 },
+  { q: '¿Dónde se queda el oro en un río?', opciones: ['Donde el agua va despacio', 'Flotando arriba', 'En las nubes'], ok: 0 },
+  { q: 'Si el barro se aprieta y se calienta un poco, ¿en qué se convierte?', opciones: ['En pizarra', 'En cristal', 'En hielo'], ok: 0 },
+  { q: '¿De dónde sale el aluminio?', opciones: ['De la bauxita', 'De la sal', 'Del diamante'], ok: 0 },
+  { q: '¿Qué roca nace si el magma granítico se enfría despacio?', opciones: ['Granito', 'Mármol', 'Arenisca'], ok: 0 },
   { q: 'En un cristal que crece, ¿qué caras desaparecen?', opciones: ['Las que corren más', 'Las más lentas', 'Las más bonitas'], ok: 0 },
   { q: '¿Cuántos brazos tiene un copo de nieve?', opciones: ['6', '5', '8'], ok: 0 },
   { q: '¿Qué mineral forma una macla en punta de flecha?', opciones: ['El yeso', 'El oro', 'El hielo'], ok: 0 },

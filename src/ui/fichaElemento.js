@@ -4,7 +4,7 @@ import { Visor, COLOR_PROTON, COLOR_NEUTRON, COLOR_ELECTRON } from '../three/vis
 import { gema } from '../three/formas.js';
 import { h, plural, esconderChispa, hablar, callar, sonar, chispa, verElemento, sumarGemas } from './ayudantes.js';
 
-const COLORES_CAPA = ['#00f0ff', '#ff00e5', '#c6ff00', '#ffb300', '#7c4dff', '#ff3b6b', '#4dff88'];
+const COLORES_CAPA = ['#54cfd7', '#d754c9', '#b9d754', '#d7b054', '#9276df', '#dd6e89', '#76df99'];
 
 export const EXPLICA = {
   proton: '¡Eso es un protón! Tiene carga positiva y vive en el núcleo. El número de protones dice qué elemento es.',

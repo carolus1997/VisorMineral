@@ -160,7 +160,7 @@ export function barajar(arr) {
   return a;
 }
 export function confeti(x = innerWidth / 2, y = innerHeight / 2) {
-  const colores = ['#00f0ff', '#ff00e5', '#c6ff00', '#ffee00', '#ff3b6b'];
+  const colores = ['#54cfd7', '#d754c9', '#b9d754', '#d7ce54', '#dd6e89'];
   for (let i = 0; i < 40; i++) {
     const c = document.createElement('div');
     c.className = 'confeti';

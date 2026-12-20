@@ -25,16 +25,16 @@ const MASAS = [1, 4, 7, 9, 11, 12, 14, 16, 19, 20, 23, 24, 27, 28, 31, 32, 35, 4
   258, 259, 266, 267, 268, 269, 270, 277, 278, 281, 282, 285, 286, 289, 290, 293, 294, 294];
 
 export const CATEGORIAS = {
-  alcalino:       { nombre: 'Metales alcalinos',       color: '#ff3b6b', desc: 'Metales blanditos y muy nerviosos: ¡si tocan el agua hacen chispas!' },
-  alcalinoterreo: { nombre: 'Metales alcalinotérreos', color: '#ff9f1c', desc: 'Metales que se esconden en rocas, huesos y conchas de mar.' },
-  transicion:     { nombre: 'Metales de transición',   color: '#00e5ff', desc: 'Los metales de toda la vida: duros, brillantes y buenos para la electricidad.' },
-  otrosmetales:   { nombre: 'Otros metales',           color: '#4dff88', desc: 'Metales más blanditos que se derriten con facilidad.' },
-  metaloide:      { nombre: 'Metaloides',              color: '#b388ff', desc: 'Mitad metal, mitad no metal. ¡Son unos indecisos!' },
-  nometal:        { nombre: 'No metales',              color: '#c6ff00', desc: 'Los elementos de la vida: ¡tú estás hecho sobre todo de ellos!' },
-  halogeno:       { nombre: 'Halógenos',               color: '#ffee00', desc: 'Les encanta juntarse con los metales para formar sales.' },
-  noble:          { nombre: 'Gases nobles',            color: '#ff00e5', desc: 'Gases muy tranquilos que no se juntan con nadie. ¡Brillan en los carteles de neón!' },
-  lantanido:      { nombre: 'Lantánidos',              color: '#ff6ec7', desc: 'Las "tierras raras": están dentro de imanes, pantallas y móviles.' },
-  actinido:       { nombre: 'Actínidos',               color: '#ff7b3d', desc: 'Elementos radiactivos con muchísima energía guardada en su núcleo.' },
+  alcalino:       { nombre: 'Metales alcalinos',       color: '#dd6e89', desc: 'Metales blanditos y muy nerviosos: ¡si tocan el agua hacen chispas!' },
+  alcalinoterreo: { nombre: 'Metales alcalinotérreos', color: '#daa660', desc: 'Metales que se esconden en rocas, huesos y conchas de mar.' },
+  transicion:     { nombre: 'Metales de transición',   color: '#54c9d7', desc: 'Los metales de toda la vida: duros, brillantes y buenos para la electricidad.' },
+  otrosmetales:   { nombre: 'Otros metales',           color: '#76df99', desc: 'Metales más blanditos que se derriten con facilidad.' },
+  metaloide:      { nombre: 'Metaloides',              color: '#af90e5', desc: 'Mitad metal, mitad no metal. ¡Son unos indecisos!' },
+  nometal:        { nombre: 'No metales',              color: '#b9d754', desc: 'Los elementos de la vida: ¡tú estás hecho sobre todo de ellos!' },
+  halogeno:       { nombre: 'Halógenos',               color: '#d7ce54', desc: 'Les encanta juntarse con los metales para formar sales.' },
+  noble:          { nombre: 'Gases nobles',            color: '#d754c9', desc: 'Gases muy tranquilos que no se juntan con nadie. ¡Brillan en los carteles de neón!' },
+  lantanido:      { nombre: 'Lantánidos',              color: '#e285be', desc: 'Las "tierras raras": están dentro de imanes, pantallas y móviles.' },
+  actinido:       { nombre: 'Actínidos',               color: '#dd926f', desc: 'Elementos radiactivos con muchísima energía guardada en su núcleo.' },
 };
 
 function categoria(z) {

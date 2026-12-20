@@ -199,5 +199,244 @@ export const FOTOS = {
     "url": "https://commons.wikimedia.org/wiki/File:Pyrite_from_Ampliaci%C3%B3n_a_Victoria_Mine,_Navaj%C3%BAn,_La_Rioja,_Spain_2.jpg",
     "w": 767,
     "h": 900
+  },
+  "y_porfido": {
+    "autor": "Diego Delso",
+    "lic": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mina_de_Chuquicamata,_Calama,_Chile,_2016-02-01,_DD_110-112_PAN.JPG",
+    "w": 900,
+    "h": 448,
+    "pie": "Mina de Chuquicamata (Chile)"
+  },
+  "y_filon": {
+    "autor": "OliBac",
+    "lic": "CC BY 2.0",
+    "lu": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Rock_with_white_veins_at_Imperia_in_Italy.jpg",
+    "w": 900,
+    "h": 506,
+    "pie": "Vetas blancas cruzando una roca"
+  },
+  "y_vms": {
+    "autor": "P. Rona / OAR/National Undersea Research Program (NURP); NOA",
+    "lic": "Dominio público",
+    "lu": "",
+    "url": "https://commons.wikimedia.org/wiki/File:Blacksmoker_in_Atlantic_Ocean.jpg",
+    "w": 611,
+    "h": 900,
+    "pie": "Fumarola negra en el fondo del Atlántico"
+  },
+  "y_skarn": {
+    "autor": "Chmee2",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Skarn2.jpg",
+    "w": 900,
+    "h": 675,
+    "pie": "Skarn visto al microscopio"
+  },
+  "y_cromita": {
+    "autor": "Jstuby at en.wikipedia",
+    "lic": "Dominio público",
+    "lu": "",
+    "url": "https://commons.wikimedia.org/wiki/File:Chromitite_Stillwater_Ig_complex.jpg",
+    "w": 767,
+    "h": 544,
+    "pie": "Cromitita de Stillwater (Estados Unidos)"
+  },
+  "y_kimberlita": {
+    "autor": "Irene2005",
+    "lic": "CC BY 2.0",
+    "lu": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Open_pit_mine.jpg",
+    "w": 900,
+    "h": 676,
+    "pie": "La antigua mina de Kimberley, hoy llena de agua"
+  },
+  "y_placer": {
+    "autor": "Rafael Ibáñez Fernández",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_de_Las_M%C3%A9dulas.jpg",
+    "w": 900,
+    "h": 675,
+    "pie": "Las Médulas (León)"
+  },
+  "y_bif": {
+    "autor": "Graeme Churchard from Bristol, UK",
+    "lic": "CC BY 2.0",
+    "lu": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Banded_iron_formation_Dales_Gorge.jpg",
+    "w": 900,
+    "h": 598,
+    "pie": "Hierro en bandas en Hamersley (Australia)"
+  },
+  "y_evaporita": {
+    "autor": "Marie-Lan Taÿ Pamart",
+    "lic": "CC BY 4.0",
+    "lu": "https://creativecommons.org/licenses/by/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Halite_on_wood_MNHN_Min%C3%A9ralogie.jpg",
+    "w": 900,
+    "h": 600,
+    "pie": "Halita de la mina de Wieliczka (Polonia)"
+  },
+  "y_laterita": {
+    "autor": "saphon",
+    "lic": "CC BY-SA 1.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/1.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bauxite_h%C3%A9rault.JPG",
+    "w": 900,
+    "h": 675,
+    "pie": "Un trozo de bauxita"
+  },
+  "y_pegmatita": {
+    "autor": "Robert M. Lavinsky",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Muscovite-157168.jpg",
+    "w": 600,
+    "h": 435,
+    "pie": "Mica con litio de una pegmatita"
+  },
+  "p_gabro": {
+    "autor": "Darla Sondrol",
+    "lic": "CC0",
+    "lu": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "url": "https://commons.wikimedia.org/wiki/File:Gabbro_(GeoDIL_number_-_94).jpg",
+    "w": 900,
+    "h": 697
+  },
+  "p_basalto": {
+    "autor": "James St. John",
+    "lic": "CC BY 2.0",
+    "lu": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Basalt_12_(48674276333).jpg",
+    "w": 900,
+    "h": 722
+  },
+  "p_diorita": {
+    "autor": "Michael C. Rygel",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Diorite2.tif",
+    "w": 900,
+    "h": 643
+  },
+  "p_andesita": {
+    "autor": "Siim Sepp",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Amygdaloidal_andesite.jpg",
+    "w": 500,
+    "h": 500
+  },
+  "p_riolita": {
+    "autor": "Benhoff",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Loebejuener_porphyr_poliert.jpg",
+    "w": 900,
+    "h": 593,
+    "pie": "Riolita pulida, con cristales grandes"
+  },
+  "p_pizarra": {
+    "autor": "James St. John",
+    "lic": "CC BY 2.0",
+    "lu": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Slate_(Knife_Lake_Formation,_metamorphism_at_2.7_Ga,_Neoarchean;_Rt._135_roadcut,_Gilbert,_Minnesota,_USA)_3_(23140002749).jpg",
+    "w": 900,
+    "h": 675
+  },
+  "p_esquisto": {
+    "autor": "Michael C. Rygel",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Schist_detail.jpg",
+    "w": 900,
+    "h": 675
+  },
+  "p_marmol": {
+    "autor": "Zyance",
+    "lic": "CC BY-SA 2.5",
+    "lu": "https://creativecommons.org/licenses/by-sa/2.5",
+    "url": "https://commons.wikimedia.org/wiki/File:Marmo_z17.JPG",
+    "w": 900,
+    "h": 675
+  },
+  "p_cuarcita": {
+    "autor": "Gabriel Haute Maurienne",
+    "lic": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Quartzite_Solli%C3%A8res.jpg",
+    "w": 900,
+    "h": 601
+  },
+  "p_azul": {
+    "autor": "Arlette1",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Schistes_bleus.jpg",
+    "w": 900,
+    "h": 675,
+    "pie": "Esquisto azul de la isla de Groix (Francia)"
+  },
+  "p_eclogita": {
+    "autor": "Autor en Wikimedia Commons",
+    "lic": "Dominio público",
+    "lu": "",
+    "url": "https://commons.wikimedia.org/wiki/File:Eclogite_Norway.jpg",
+    "w": 900,
+    "h": 675
+  },
+  "p_anfibolita": {
+    "autor": "Karelj",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Amphibolite_Geopark_Prague_2014_1.jpg",
+    "w": 900,
+    "h": 622
+  },
+  "p_corneana": {
+    "autor": "User Fed on ru.wikipedia",
+    "lic": "Dominio público",
+    "lu": "",
+    "url": "https://commons.wikimedia.org/wiki/File:Hornfels.jpg",
+    "w": 822,
+    "h": 900,
+    "pie": "Corneana con bandas"
+  },
+  "p_migmatita": {
+    "autor": "Siim Sepp",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Ptigmatite.jpg",
+    "w": 500,
+    "h": 386
+  },
+  "p_verde": {
+    "autor": "Lionel Duchoiselle",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Greenschist_-_Prasinite_-_at_Cap_Corse_in_Corsica_in_France.jpg",
+    "w": 900,
+    "h": 675
+  },
+  "p_lutita": {
+    "autor": "Chris Woodrich",
+    "lic": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Shale_formation,_Marble_Canyon,_Kootenay_National_Park,_British_Columbia,_2025-07-11.jpg",
+    "w": 900,
+    "h": 600
+  },
+  "p_caliza": {
+    "autor": "Fernando Domínguez Cerejido",
+    "lic": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:ElTorcal0408.jpg",
+    "w": 900,
+    "h": 599,
+    "pie": "Calizas del Torcal de Antequera (Málaga)"
   }
 };

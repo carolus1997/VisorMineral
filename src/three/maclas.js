@@ -149,7 +149,7 @@ export function mostrarMacla(visor, { id, color, color2, color3 }) {
   const largo = 3.6 / escala;
   const linea = new THREE.Line(
     new THREE.BufferGeometry().setFromPoints([eje.clone().multiplyScalar(-largo), eje.clone().multiplyScalar(largo)]),
-    new THREE.LineDashedMaterial({ color: '#ff00e5', dashSize: 0.2 / escala, gapSize: 0.14 / escala }),
+    new THREE.LineDashedMaterial({ color: '#d754c9', dashSize: 0.2 / escala, gapSize: 0.14 / escala }),
   );
   linea.computeLineDistances();
   g.add(linea);

@@ -134,7 +134,7 @@ export function crecerCopo(visor, tipo, alCambiar) {
 }
 
 // ---------- Carrera de caras ----------
-export const COLOR_CUBO = '#00d5ff', COLOR_OCTA = '#ff4fc3';
+export const COLOR_CUBO = '#54c1d7', COLOR_OCTA = '#df77bb';
 const NC = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].flatMap((n) => [1, -1].map((s) => V(...n).multiplyScalar(s)));
 const NO = [1, -1].flatMap((x) => [1, -1].flatMap((y) => [1, -1].map((z) => V(x, y, z).normalize())));
 

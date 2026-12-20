@@ -12,7 +12,7 @@ const MODOS = {
   deprisa: { radio: 11, ritmo: 110, semillas: [[0, 0, 0]] },
   juntos: { radio: 7, ritmo: 420, semillas: [[-5, -4, -3], [4, -5, 4], [5, 3, -4], [-3, 5, 3], [0, 0, 6], [-6, 2, -6], [6, -2, 0], [1, 6, -5], [-5, -2, 5]] },
 };
-const TONOS = ['#00f0ff', '#ff5ad9', '#ffe066', '#7cff6b', '#b388ff', '#ff9f5a', '#7db4ff', '#ff6b81', '#5affd2'];
+const TONOS = ['#54cfd7', '#e07cc9', '#e1ce81', '#8ee283', '#af90e5', '#e0a67c', '#8bb1e4', '#e28391', '#7ce0c5'];
 
 // Con prisa crecen las puntas: tronco en los 6 ejes, ramas laterales y ramitas (dendrita cúbica).
 const enRama = (p, R) => {
@@ -118,7 +118,7 @@ export function crecer(visor, modo, alCambiar) {
 }
 
 // ---------- Sistemas cristalinos ----------
-const COLOR_LADO = ['#00f0ff', '#ff5ad9', '#ffe066'];
+const COLOR_LADO = ['#54cfd7', '#e07cc9', '#e1ce81'];
 
 export function mostrarSistema(visor, { id, lados: [a, b, c], angulos }) {
   visor.limpiar();
@@ -150,19 +150,19 @@ export function mostrarSistema(visor, { id, lados: [a, b, c], angulos }) {
   }
   const esquinas = [];
   for (const i of [0, 1]) for (const j of [0, 1]) for (const k of [0, 1]) esquinas.push(punto(i, j, k));
-  g.add(new THREE.Mesh(new ConvexGeometry(esquinas), new THREE.MeshBasicMaterial({ color: '#7c4dff', transparent: true, opacity: 0.16, depthWrite: false })));
+  g.add(new THREE.Mesh(new ConvexGeometry(esquinas), new THREE.MeshBasicMaterial({ color: '#9276df', transparent: true, opacity: 0.16, depthWrite: false })));
   // Las celdas vecinas, en tenue: así se rellena el espacio sin huecos.
   const v = ejes.map((e) => e.toArray());
   if (id === 'hexagonal') {
     for (const giro of [120, 240]) {
-      const otra = cajaCelda(v, s, '#9db4ff');
+      const otra = cajaCelda(v, s, '#94a7e6');
       otra.rotation.y = (giro * Math.PI) / 180;
       otra.material.opacity = 0.55;
       g.add(otra);
     }
   } else {
     for (const q of [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, 1, 0], [0, -1, 0]]) {
-      const otra = cajaCelda(v, s, '#9db4ff');
+      const otra = cajaCelda(v, s, '#94a7e6');
       otra.position.copy(punto(...q));
       otra.material.opacity = 0.16;
       g.add(otra);

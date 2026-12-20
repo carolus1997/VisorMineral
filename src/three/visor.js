@@ -12,10 +12,10 @@ import { empaquetarNucleo } from './nucleo.js';
 const ESFERA = new THREE.SphereGeometry(1, 28, 20);
 const ESFERA_NUCLEO = new THREE.SphereGeometry(1, 20, 14);
 const CILINDRO = new THREE.CylinderGeometry(1, 1, 1, 10, 1, true);
-const COLORES_CAPA = ['#00f0ff', '#ff00e5', '#c6ff00', '#ffb300', '#7c4dff', '#ff3b6b', '#4dff88'];
-export const COLOR_PROTON = '#ff3366';
-export const COLOR_NEUTRON = '#6b7cff';
-export const COLOR_ELECTRON = '#00f0ff';
+const COLORES_CAPA = ['#54cfd7', '#d754c9', '#b9d754', '#d7b054', '#9276df', '#dd6e89', '#76df99'];
+export const COLOR_PROTON = '#dc6a87';
+export const COLOR_NEUTRON = '#838ee2';
+export const COLOR_ELECTRON = '#54cfd7';
 
 export function brillo(color, intensidad = 0.9) {
   const m = new THREE.MeshStandardMaterial({
@@ -24,7 +24,7 @@ export function brillo(color, intensidad = 0.9) {
   // Borde luminoso (fresnel): da el aspecto de bola de neón.
   m.onBeforeCompile = (s) => {
     s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-      totalEmissiveRadiance += diffuseColor.rgb * 2.2 * pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 2.6);`);
+      totalEmissiveRadiance += diffuseColor.rgb * 0.75 * pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 2.6);`);
   };
   return m;
 }
@@ -48,8 +48,8 @@ export class Visor {
     this.camara.position.set(0, 2, 14);
 
     this.escena.add(new THREE.AmbientLight(0xffffff, 0.25));
-    const l1 = new THREE.PointLight(0xff00e5, 18, 0, 1.2); l1.position.set(8, 8, 8);
-    const l2 = new THREE.PointLight(0x00e5ff, 18, 0, 1.2); l2.position.set(-8, -4, 6);
+    const l1 = new THREE.PointLight(0xffd9c0, 12, 0, 1.2); l1.position.set(8, 8, 8);
+    const l2 = new THREE.PointLight(0xbcd8ff, 12, 0, 1.2); l2.position.set(-8, -4, 6);
     const l3 = new THREE.DirectionalLight(0xffffff, 0.9); l3.position.set(3, 10, 10);
     this.escena.add(l1, l2, l3);
 
@@ -70,7 +70,7 @@ export class Visor {
     if (!transparente) {
       this.composer = new EffectComposer(r);
       this.composer.addPass(new RenderPass(this.escena, this.camara));
-      this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.4, 0.25, 0.7);
+      this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.14, 0.2, 0.9);
       this.composer.addPass(this.bloom);
       this.composer.addPass(new OutputPass());
     }
@@ -202,7 +202,7 @@ export class Visor {
     this.grupo.add(nucleo);
     if (!total) {
       // Átomo vacío: una burbuja que espera sus primeras bolitas.
-      const hueco = new THREE.Mesh(new THREE.IcosahedronGeometry(0.7, 1), new THREE.MeshBasicMaterial({ color: '#7c4dff', wireframe: true, transparent: true, opacity: 0.55 }));
+      const hueco = new THREE.Mesh(new THREE.IcosahedronGeometry(0.7, 1), new THREE.MeshBasicMaterial({ color: '#9276df', wireframe: true, transparent: true, opacity: 0.55 }));
       nucleo.add(hueco);
     }
     this.actualizadores.push((dt, t) => {
@@ -277,8 +277,8 @@ export class Visor {
       return m;
     });
 
-    const matEnlace = new THREE.MeshStandardMaterial({ color: '#c8d2ff', emissive: '#a0b4ff', emissiveIntensity: 0.25, transparent: true, opacity: 0.85 });
-    const matPuente = new THREE.MeshBasicMaterial({ color: '#4fc3ff', transparent: true, opacity: 0.35 });
+    const matEnlace = new THREE.MeshStandardMaterial({ color: '#94a3e6', emissive: '#94a5e6', emissiveIntensity: 0.25, transparent: true, opacity: 0.85 });
+    const matPuente = new THREE.MeshBasicMaterial({ color: '#77bbdf', transparent: true, opacity: 0.35 });
     const palos = [
       ...c.enlaces.map(([i, j]) => ({ i, j, m: new THREE.Mesh(CILINDRO, matEnlace), r: 0.06 })),
       ...c.puentes.map(([i, j]) => ({ i, j, m: new THREE.Mesh(CILINDRO, matPuente), r: 0.025 })),
@@ -289,7 +289,7 @@ export class Visor {
     if (c.celda || c.vectores) {
       const dim = Array.isArray(c.celda) ? c.celda : [c.celda, c.celda, c.celda];
       const ejes = c.vectores || [[dim[0], 0, 0], [0, dim[1], 0], [0, 0, dim[2]]];
-      caja = cajaCelda(ejes, s, '#ff00e5');
+      caja = cajaCelda(ejes, s, '#d754c9');
       caja.position.set(...centro.map((v) => -v * s));
       caja.visible = false;
       red.add(caja);
@@ -393,9 +393,9 @@ function crearNebulosa() {
   const c = document.createElement('canvas');
   c.width = c.height = 512;
   const x = c.getContext('2d');
-  x.fillStyle = '#070214';
+  x.fillStyle = '#0c1120';
   x.fillRect(0, 0, 512, 512);
-  for (const [cx, cy, r, color] of [[256, 256, 300, '#2a0f5c'], [90, 110, 220, '#0a2f55'], [440, 430, 230, '#45104f']]) {
+  for (const [cx, cy, r, color] of [[256, 256, 320, '#1d2743'], [90, 110, 220, '#152a3a'], [440, 430, 230, '#2a2340']]) {
     const g = x.createRadialGradient(cx, cy, 0, cx, cy, r);
     g.addColorStop(0, color);
     g.addColorStop(1, color + '00');

@@ -19,7 +19,8 @@ Con `npm run tablet`, abre en la tablet la dirección `https://192.168.x.x:5173`
 | 🧪 Tabla periódica | 118 elementos por familias de colores; al tocar uno se abre su átomo 3D, sus capas y una curiosidad (con voz) |
 | 💎 Minerales 3D | 15 minerales: viaje de la piedra a su red de átomos, girar, separar átomos, ver la celda y tocar átomos |
 | 🔷 Taller de cristales | 7 experimentos de crecimiento (incluye copos de Reiter y carrera de caras), los 7 sistemas y 13 maclas interactivas |
-| 🌋 ¿Dónde nacen? | Petrogénesis: corte de la Tierra con 9 ambientes y el ciclo de las rocas |
+| 🌋 ¿Cómo nacen? | Petrogénesis: corte de la Tierra, cámara de magma (serie de Bowen), diagrama de presión y temperatura con 9 facies, y ciclo de las rocas |
+| ⛏️ Yacimientos | 12 tipos de yacimiento, juego de prospección con sondeos y usos de cada metal |
 | 🎮 Juegos | Construye el átomo · Súper quiz · Caza de elementos |
 | 🏆 Mi colección | Vitrina de minerales ganados en los retos + pegatinas de elementos |
 | 📷 Modo cámara | El cristal o átomo flota sobre la imagen de la cámara |
@@ -31,6 +32,8 @@ src/
   data/elementos.js     118 elementos, capas de Bohr, curiosidades
   data/minerales.js     minerales: receta, textos, reto, colores
   data/geologia.js      sistemas, maclas, carnés, ambientes y ciclo de las rocas
+  data/petrologia.js    magmas, facies metamórficas y viajes de una roca
+  data/yacimientos.js   tipos de yacimiento, objetos y leyes
   data/fotos.js         autor y licencia de cada foto
   three/nucleo.js       empaquetado de protones y neutrones
   three/escenas.js      crecimiento por bloques y sistemas
@@ -58,6 +61,7 @@ Cada `push` a `main` compila y publica en GitHub Pages (ver `.github/workflows/p
 - Cuarzo, calcita, hielo Ih y pirita usan posiciones atómicas reales. El azufre está simplificado.
 - Las maclas de contacto salen de la celda real y su plano de macla (Japón 84,5°, rutilo 114,4°). La inclinación de la albita está exagerada y las estaurolitas usan ángulos redondos.
 - El copo usa el autómata de Reiter; los demás crecimientos son modelos didácticos.
+- Las facies metamórficas, las temperaturas de cristalización y las leyes de mina son valores típicos redondeados.
 
 ## Fotos
 

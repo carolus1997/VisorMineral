@@ -7,6 +7,7 @@ import { mostrarMacla } from '../three/maclas.js';
 import { crecerEspiral, crecerCopo, carreraCaras, COPOS, COLOR_CUBO, COLOR_OCTA } from '../three/crecimiento.js';
 import { gema } from '../three/formas.js';
 import { foto } from '../ui/fotos.js';
+import { selector, conVoz } from '../ui/piezas.js';
 import { h, sonar, chispa, hablar, confeti, logro, estado } from '../ui/ayudantes.js';
 
 const PESTANAS = [
@@ -74,7 +75,7 @@ export default function pantallaCristales(raiz, parametro = 'crecer') {
   const p = h(`
     <section class="pantalla">
       <h1 class="titulo-neon">Taller de cristales</h1>
-      <div class="pestanas">${PESTANAS.map((x) => `<a class="chip ${x.id === actual ? 'activo' : ''}" href="#cristales-${x.id}" style="--c:#b388ff">${x.texto}</a>`).join('')}</div>
+      <div class="pestanas">${PESTANAS.map((x) => `<a class="chip ${x.id === actual ? 'activo' : ''}" href="#cristales-${x.id}" style="--c:#af90e5">${x.texto}</a>`).join('')}</div>
       <div class="taller">
         <div class="taller-escena">
           <div class="escenario"><div class="pista">🤏 Gira y acerca</div></div>
@@ -89,31 +90,6 @@ export default function pantallaCristales(raiz, parametro = 'crecer') {
   ({ crecer: verCrecer, sistemas: verSistemas, maclas: verMaclas })[actual](visor, mandos, info, cual);
   return () => visor.destruir();
 }
-
-/** Fila de botones de los que solo hay uno activo. */
-function selector(lista, inicial, alElegir) {
-  const fila = h('<div class="fila-opciones"></div>');
-  let grupo = null;
-  const botones = lista.map((x) => {
-    if (x.grupo && x.grupo !== grupo) fila.append(h(`<span class="rotulo">${(grupo = x.grupo)}</span>`));
-    const b = h(`<button class="chip" style="--c:${x.color || '#00f0ff'}">${x.texto}</button>`);
-    b.onclick = () => { sonar.toque(); elegir(x.id); };
-    fila.append(b);
-    return [x.id, b];
-  });
-  function elegir(id) {
-    botones.forEach(([i, b]) => { b.classList.toggle('activo', i === id); b.setAttribute('aria-pressed', i === id); });
-    alElegir(id);
-  }
-  fila.empezar = () => elegir(lista.some((x) => x.id === inicial) ? inicial : lista[0].id);
-  return fila;
-}
-
-const conVoz = (texto) => {
-  const b = h('<button class="boton-voz" aria-label="Escuchar">🔊</button>');
-  b.onclick = () => hablar(texto, { forzar: true });
-  return b;
-};
 
 // ---------- Crecimiento ----------
 function verCrecer(visor, mandos, info, cual) {
@@ -145,7 +121,7 @@ function verCrecer(visor, mandos, info, cual) {
   const ponerExtra = (id) => {
     extra.innerHTML = '';
     if (id === 'copo') {
-      const f = selector(Object.keys(COPOS).map((t) => ({ id: t, texto: COPO_NOMBRES[t], color: '#8fd8ff' })), tipoCopo, (t) => { tipoCopo = t; correr(); });
+      const f = selector(Object.keys(COPOS).map((t) => ({ id: t, texto: COPO_NOMBRES[t], color: '#93c9e6' })), tipoCopo, (t) => { tipoCopo = t; correr(); });
       extra.append(f);
       f.empezar();
       return true;
@@ -167,7 +143,7 @@ function verCrecer(visor, mandos, info, cual) {
     info.querySelector('h2').append(conVoz(`${m.titulo}. ${m.desc} ${m.real}`));
     if (!ponerExtra(id)) correr();
   };
-  const fila = selector(Object.entries(MODOS).map(([id, m]) => ({ id, texto: m.boton, color: '#c6ff00' })), cual || 'despacio', empezar);
+  const fila = selector(Object.entries(MODOS).map(([id, m]) => ({ id, texto: m.boton, color: '#b9d754' })), cual || 'despacio', empezar);
   otra.onclick = () => { sonar.toque(); correr(); };
   mandos.append(fila, extra, barra, cuenta, otra);
   fila.empezar();
@@ -183,12 +159,12 @@ function verSistemas(visor, mandos, info, cual) {
     info.innerHTML = `
       <h2>${s.nombre}: «${s.mote}»</h2><p>${s.desc}</p>
       <div class="contadores">
-        <div style="--c:#00f0ff">📏 <span>${['Los 3 lados miden igual', '2 lados iguales y 1 distinto', 'Los 3 lados son distintos'][distintos - 1]}</span></div>
-        <div style="--c:#ffe066">📐 <span>${rectos === 3 ? 'Todas las esquinas son rectas' : rectos ? `${3 - rectos} ángulo no es recto: ${s.angulos.find((a) => a !== 90)}°` : 'Ningún ángulo es recto'}</span></div>
+        <div style="--c:#54cfd7">📏 <span>${['Los 3 lados miden igual', '2 lados iguales y 1 distinto', 'Los 3 lados son distintos'][distintos - 1]}</span></div>
+        <div style="--c:#e1ce81">📐 <span>${rectos === 3 ? 'Todas las esquinas son rectas' : rectos ? `${3 - rectos} ángulo no es recto: ${s.angulos.find((a) => a !== 90)}°` : 'Ningún ángulo es recto'}</span></div>
       </div>
       <p class="nota">Los palitos del mismo color miden lo mismo.</p>
       <h3>¿Quién usa esta caja?</h3>
-      <div class="capas">${s.minerales.map((m) => porId[m]).map((m) => `<a class="chip enlace" style="--c:${m.color}" href="#mineral-${m.id}">${gema(m)} ${m.nombre}</a>`).join('')}${s.otros ? `<span class="chip" style="--c:#9db4ff">${s.otros}</span>` : ''}</div>
+      <div class="capas">${s.minerales.map((m) => porId[m]).map((m) => `<a class="chip enlace" style="--c:${m.color}" href="#mineral-${m.id}">${gema(m)} ${m.nombre}</a>`).join('')}${s.otros ? `<span class="chip" style="--c:#94a7e6">${s.otros}</span>` : ''}</div>
       <p class="curiosidad">💡 Todos los minerales del mundo usan una de estas 7 cajas. Repite la caja millones de veces y tendrás un cristal.</p>`;
     info.querySelector('h2').append(conVoz(`${s.nombre}, ${s.mote}. ${s.desc}`));
   });
@@ -227,7 +203,7 @@ function verMaclas(visor, mandos, info, cual) {
     poner();
     info.innerHTML = `
       <h2>${m.nombre}</h2>
-      <p><span class="chip" style="--c:${m.color}">${m.mineral}</span> <span class="chip" style="--c:#b388ff">${TIPOS_MACLA[m.tipo].icono} ${TIPOS_MACLA[m.tipo].nombre}</span></p>
+      <p><span class="chip" style="--c:${m.color}">${m.mineral}</span> <span class="chip" style="--c:#af90e5">${TIPOS_MACLA[m.tipo].icono} ${TIPOS_MACLA[m.tipo].nombre}</span></p>
       <p>${m.desc}</p>
       ${foto('m_' + m.id, `Macla real: ${m.nombre}`)}
       <p class="curiosidad">🔍 ${m.truco}</p>
