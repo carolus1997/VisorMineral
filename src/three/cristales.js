@@ -1,3 +1,4 @@
+import { REDES } from '../data/redes.js';
 // Generadores de redes cristalinas. Devuelven átomos en "unidades de celda" y reglas de enlace.
 // Son modelos simplificados pero fieles a la idea de cada estructura.
 
@@ -227,11 +228,28 @@ const GENERADORES = {
   },
 };
 
+/** Celda real (de src/data/redes.js) repetida unas cuantas veces. El eje c queda vertical. */
+function desdeRed({ celda: [a, b, c, al, be, ga], atomos: base, repetir: n }) {
+  const [A, B, G] = [al, be, ga].map((x) => (x * Math.PI) / 180);
+  const cx = c * Math.cos(B), cy = (c * (Math.cos(A) - Math.cos(B) * Math.cos(G))) / Math.sin(G);
+  // x, y, z de cristalografía -> pantalla (x, z, y): así c apunta hacia arriba
+  const vec = [[a, 0, 0], [b * Math.cos(G), 0, b * Math.sin(G)], [cx, Math.sqrt(c * c - cx * cx - cy * cy), cy]];
+  const atomos = [];
+  for (const [el, ...p] of base)
+    for (let i = -1; i <= n[0]; i++) for (let j = -1; j <= n[1]; j++) for (let k = -1; k <= n[2]; k++) {
+      const q = [p[0] + i, p[1] + j, p[2] + k];
+      if (!q.every((v, e) => v > -0.001 && v < n[e] + 0.001)) continue;
+      atomos.push({ el, p: [0, 1, 2].map((e) => q[0] * vec[0][e] + q[1] * vec[1][e] + q[2] * vec[2][e]) });
+    }
+  return { atomos, vectores: vec };
+}
+
 export const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 /** Devuelve { atomos, enlaces:[[i,j]], puentes:[[i,j]], celda, escala } listo para dibujar. */
 export function generarCristal(tipo) {
-  const g = GENERADORES[tipo]();
+  const r = REDES[tipo];
+  const g = r ? { ...desdeRed(r), escala: 0.55, enlaces: r.enlaces } : GENERADORES[tipo]();
   let atomos = g.atomos;
   const buscar = (reglas) => {
     const res = [];

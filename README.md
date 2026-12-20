@@ -17,7 +17,7 @@ Con `npm run tablet`, abre en la tablet la dirección `https://192.168.x.x:5173`
 | Zona | Qué hace |
 |---|---|
 | 🧪 Tabla periódica | 118 elementos por familias de colores; al tocar uno se abre su átomo 3D, sus capas y una curiosidad (con voz) |
-| 💎 Minerales 3D | 15 minerales: viaje de la piedra a su red de átomos, girar, separar átomos, ver la celda y tocar átomos |
+| 💎 Minerales 3D | 25 minerales: viaje de la piedra a su red de átomos, girar, separar átomos, ver la celda y tocar átomos |
 | 🔷 Taller de cristales | 7 experimentos de crecimiento (incluye copos de Reiter y carrera de caras), los 7 sistemas y 13 maclas interactivas |
 | 🌋 ¿Cómo nacen? | Petrogénesis: corte de la Tierra, cámara de magma (serie de Bowen), diagrama de presión y temperatura con 9 facies, y ciclo de las rocas |
 | ⛏️ Yacimientos | 12 tipos de yacimiento, juego de prospección con sondeos y usos de cada metal |
@@ -60,6 +60,7 @@ Cada `push` a `main` compila y publica en GitHub Pages (ver `.github/workflows/p
 
 - Núcleos: isótopo más abundante de cada elemento (o el más estable conocido), con todas sus partículas.
 - Cuarzo, calcita, hielo Ih y pirita usan posiciones atómicas reales. El azufre está simplificado.
+- Los diez minerales de `src/data/redes.js` (yeso, aragonito, barita, magnetita, hematites, corindón, olivino, cinabrio, berilo y granate) se generan por simetría desde estructuras publicadas (Crystallography Open Database y bibliografía) y se comprobaron midiendo sus distancias de enlace.
 - Las maclas de contacto salen de la celda real y su plano de macla (Japón 84,5°, rutilo 114,4°). La inclinación de la albita está exagerada y las estaurolitas usan ángulos redondos.
 - El copo usa el autómata de Reiter; los demás crecimientos son modelos didácticos.
 - Las facies metamórficas, las temperaturas de cristalización y las leyes de mina son valores típicos redondeados.
@@ -70,7 +71,7 @@ Junta tres pruebas para cada zona y las explica:
 
 1. **Rocas**: descripciones del MAGNA 1:50.000 y del Litoestratigráfico 1:200.000 (IGME), consultadas en directo a 4 km a la redonda. Las reglas están en `src/logica/inferir.js`.
 2. **Inventario minero**: BDMIN del IGME, resumido por municipio en `public/datos/municipios.json` con `herramientas/preparar_datos.py`.
-3. **Museos**: localidades de los catálogos del Museo Geominero (`src/data/lugares.js`).
+3. **Museos**: 109 hallazgos de los catálogos del Museo Geominero (Madrid, Castilla-La Mancha, Asturias, Aragón, Comunidad Valenciana, Extremadura y La Rioja), en `src/data/lugares.js`.
 
 Contraste en 220 municipios al azar: donde la regla de yeso dice que sí hay canteras de yeso en el 18 % y donde dice que no, en el 1 %. En sal, 41 % frente a 5 %; en serpentina, 36 % frente a 0 %. La pirita no se distingue del azar y se queda en «puede que sí».
 

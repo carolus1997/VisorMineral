@@ -6,23 +6,33 @@ import { foto } from '../ui/fotos.js';
 import { h, sonar, chispa, confeti, sumarGemas, azar } from '../ui/ayudantes.js';
 
 const durezaGrupo = (d) => (d <= 2.5 ? 0 : d < 5.5 ? 1 : 2);
-const pesoGrupo = (p) => (p < 1 ? 0 : p < 3.4 ? 1 : p < 8 ? 2 : 3);
+const pesoGrupo = (p) => (p < 1 ? 0 : p < 2.8 ? 1 : p < 4 ? 2 : p < 8 ? 3 : 4);
+// Color con el que se suele ver cada mineral
+const COLORES = {
+  halita: 'Transparente', cuarzo: 'Transparente', diamante: 'Transparente', grafito: 'Gris oscuro', pirita: 'Dorado', fluorita: 'Morado, verde o azul',
+  oro: 'Dorado', hielo: 'Transparente', calcita: 'Blanco o transparente', galena: 'Gris plateado', esfalerita: 'Marrón o color miel', cobre: 'Rojizo, como una moneda',
+  cuprita: 'Rojo oscuro', rutilo: 'Rojizo o negro', azufre: 'Amarillo', yeso: 'Transparente o blanco', aragonito: 'Marrón rojizo', barita: 'Blanco o azulado',
+  magnetita: 'Negro', hematites: 'Gris brillante o rojo', corindon: 'Rojo, azul o de colores', olivino: 'Verde', cinabrio: 'Rojo intenso', berilo: 'Verde o azul', granate: 'Rojo oscuro',
+};
 const ESPECIAL = {
-  vinagre: { calcita: '¡Hace burbujas! 🫧' },
+  vinagre: { calcita: '¡Hace burbujas! 🫧', aragonito: '¡Hace burbujas! 🫧' },
   agua: { halita: '¡Se va deshaciendo poco a poco!', hielo: '¡Flota y se derrite!' },
   luz: { fluorita: '¡Brilla en la oscuridad! 💜' },
+  iman: { magnetita: '¡El imán se pega! 🧲' },
   dedos: { grafito: 'Los dedos se quedan negros ✏️', azufre: 'Huele un poco a cerilla 🌋' },
 };
 
 // Cada prueba: qué grupo le toca a un mineral (para comparar) y cómo se cuenta.
 export const PRUEBAS = {
+  color: { icono: '🎨', nombre: 'Color', ayuda: 'Mirarlo bien a la luz del día.', grupo: (m) => COLORES[m.id] || '?', texto: (m) => `Color: ${(COLORES[m.id] || '?').toLowerCase()}` },
   raya: { icono: '🖍️', nombre: 'Raya', ayuda: 'Frotar en porcelana: ¿de qué color es el polvo?', grupo: (m) => FICHAS[m.id].raya[0], texto: (m) => `Polvo: ${FICHAS[m.id].raya[0].toLowerCase()}`, color: (m) => FICHAS[m.id].raya[1] },
   dureza: { icono: '💅', nombre: 'Rayar', ayuda: '¿Lo raya la uña? ¿Y una navaja?', grupo: (m) => durezaGrupo(m.dureza), texto: (m) => ['Blando: lo raya la uña, o casi', 'Medio: lo raya una navaja', 'Duro: él raya el vidrio'][durezaGrupo(m.dureza)] },
   brillo: { icono: '✨', nombre: 'Brillo', ayuda: 'Ponerlo al sol y moverlo.', grupo: (m) => FICHAS[m.id].brillo, texto: (m) => `Brillo: ${FICHAS[m.id].brillo.toLowerCase()}` },
-  peso: { icono: '⚖️', nombre: 'Peso', ayuda: 'Cogerlo con la mano y comparar.', grupo: (m) => pesoGrupo(FICHAS[m.id].peso), texto: (m) => ['Ligerísimo: ¡flota!', 'Normal, como una piedra', 'Pesado para su tamaño', '¡Pesadísimo!'][pesoGrupo(FICHAS[m.id].peso)] },
+  peso: { icono: '⚖️', nombre: 'Peso', ayuda: 'Cogerlo con la mano y comparar.', grupo: (m) => pesoGrupo(FICHAS[m.id].peso), texto: (m) => ['Ligerísimo: ¡flota!', 'Normal, como una piedra', 'Un poco pesado', 'Pesado para su tamaño', '¡Pesadísimo!'][pesoGrupo(FICHAS[m.id].peso)] },
   vinagre: { icono: '🧪', nombre: 'Vinagre', ayuda: 'Una gota de vinagre fuerte.', nada: 'No pasa nada' },
   agua: { icono: '💧', nombre: 'Agua', ayuda: 'Un ratito en agua templada.', nada: 'Solo se moja' },
   luz: { icono: '🔦', nombre: 'Luz violeta', ayuda: 'A oscuras, con una linterna ultravioleta.', nada: 'Sigue oscuro' },
+  iman: { icono: '🧲', nombre: 'Imán', ayuda: 'Acercarle un imán.', nada: 'No pasa nada' },
   dedos: { icono: '👆', nombre: 'Tocar', ayuda: 'Frotarlo con los dedos y olerlos.', nada: 'Los dedos quedan limpios' },
 };
 for (const [id, p] of Object.entries(PRUEBAS)) if (!p.grupo) {
@@ -56,7 +66,7 @@ export function juegoMisterio(raiz) {
 
   const datosCarta = (m) => [...hechas].map((id) => {
     const x = PRUEBAS[id];
-    return `<small>${x.color ? `<i class="raya" style="background:${x.color(m)}"></i>` : x.icono} ${x.texto(m).replace(/^(Polvo|Brillo): /, '')}</small>`;
+    return `<small>${x.color ? `<i class="raya" style="background:${x.color(m)}"></i>` : x.icono} ${x.texto(m).replace(/^(Polvo|Brillo|Color): /, '')}</small>`;
   }).join('');
   const ponerModo = (x) => {
     modo = x;

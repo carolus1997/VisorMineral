@@ -11,6 +11,8 @@ import { h, sonar, chispa, chispaLuego, logro } from '../ui/ayudantes.js';
 const RADIO_ROCA = 4, RADIO_MINAS = 12, RADIO_MUSEO = 15, RADIO_BUSCAR = 90;
 const NIVELES = { 3: ['⭐⭐⭐', 'Muy buena pista'], 2: ['⭐⭐', 'Buena pista'], 1: ['⭐', 'Puede que sí'] };
 
+// El inventario escribe "Molar, El": lo ponemos como se dice, "El Molar".
+const nombrePueblo = (n) => n.replace(/^(.+), (El|La|Los|Las|Els|Les|Es|Sa|Ses|Son|O|A|Os|As|L')$/, (_, a, b) => (b.endsWith("'") ? b + a : b + ' ' + a));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const dibujo = (id) => {
   const b = BUSCABLES[id], m = porId[b.app];
@@ -22,7 +24,7 @@ let datos = null;
 const cargarDatos = () =>
   (datos ??= Promise.all(['municipios', 'lig'].map((n) => fetch(`${import.meta.env.BASE_URL}datos/${n}.json`).then((r) => { if (!r.ok) throw new Error(n); return r.json(); })))
     .then(([m, l]) => ({
-      municipios: m.municipios.map(([nombre, p, x, y, min]) => ({ nombre, provincia: m.provincias[p], punto: [x, y], minerales: min })),
+      municipios: m.municipios.map(([nombre, p, x, y, min]) => ({ nombre: nombrePueblo(nombre), provincia: m.provincias[p], punto: [x, y], minerales: min })),
       lig: l.map(([codigo, nombre, x, y]) => ({ codigo, nombre, punto: [x, y] })),
     }))
     .catch((e) => { datos = null; throw e; }));

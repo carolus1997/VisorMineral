@@ -438,5 +438,85 @@ export const FOTOS = {
     "w": 900,
     "h": 599,
     "pie": "Calizas del Torcal de Antequera (Málaga)"
+  },
+  "yeso": {
+    "autor": "Didier Descouens",
+    "lic": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Gypse_Caresse.jpg",
+    "w": 900,
+    "h": 808
+  },
+  "aragonito": {
+    "autor": "JJ Harrison",
+    "lic": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Aragonite_crystal_-_Los_Molinillos,_Ceunca,_Spain_-_4x3.6x3.5cm_100g.jpg",
+    "w": 900,
+    "h": 900
+  },
+  "barita": {
+    "autor": "Ivar Leidus",
+    "lic": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Barite_-_Cerro_Warihuyn,_Miraflores,_Huamalies,_Huanuco,_Peru.jpg",
+    "w": 600,
+    "h": 900
+  },
+  "magnetita": {
+    "autor": "Robert M. Lavinsky",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Magnetite-118736.jpg",
+    "w": 686,
+    "h": 700
+  },
+  "hematites": {
+    "autor": "Wikipedia Loves Art participant \"Assignment_Houston_One\"",
+    "lic": "CC BY-SA 2.5",
+    "lu": "https://creativecommons.org/licenses/by-sa/2.5",
+    "url": "https://commons.wikimedia.org/wiki/File:WLA_hmns_Hematite.jpg",
+    "w": 900,
+    "h": 678
+  },
+  "corindon": {
+    "autor": "Ra'ike",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Several_corundum_crystals.jpg",
+    "w": 900,
+    "h": 714
+  },
+  "olivino": {
+    "autor": "Robert M. Lavinsky",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Olivine-gem7-10a.jpg",
+    "w": 327,
+    "h": 400
+  },
+  "cinabrio": {
+    "autor": "H. Zell",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cinnabarit_01.jpg",
+    "w": 900,
+    "h": 649
+  },
+  "berilo": {
+    "autor": "Reno Chris at English Wikipedia",
+    "lic": "Dominio público",
+    "lu": "",
+    "url": "https://commons.wikimedia.org/wiki/File:Beryl09.jpg",
+    "w": 900,
+    "h": 714
+  },
+  "granate": {
+    "autor": "Didier Descouens",
+    "lic": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Almandin.jpg",
+    "w": 900,
+    "h": 600
   }
 };
