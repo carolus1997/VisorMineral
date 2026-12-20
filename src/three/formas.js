@@ -1,0 +1,79 @@
+// Forma exterior de cada mineral. La misma geometría sirve para la "piedra" 3D y para los iconos SVG.
+import * as THREE from 'three';
+import { ConvexGeometry } from 'three/addons/geometries/ConvexGeometry.js';
+
+const v = (x, y, z) => new THREE.Vector3(x, y, z);
+const anillo = (n, r, y, giro = 0) =>
+  Array.from({ length: n }, (_, i) => v(r * Math.cos((i / n) * 2 * Math.PI + giro), y, r * Math.sin((i / n) * 2 * Math.PI + giro)));
+const cubo = (f = (p) => p) => {
+  const p = [];
+  for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) p.push(f(v(x, y, z)));
+  return p;
+};
+const octaedro = (alto = 1, ancho = 1, fondo = 1) => [v(ancho, 0, 0), v(-ancho, 0, 0), v(0, alto, 0), v(0, -alto, 0), v(0, 0, fondo), v(0, 0, -fondo)];
+const prisma = (n, r, alto, punta) => [...anillo(n, r, alto), ...anillo(n, r, -alto), v(0, alto + punta, 0), v(0, -alto - punta, 0)];
+// Pepita: puntos repartidos en una bola, con bultos siempre iguales.
+const pepita = (n, semilla, aplasta) =>
+  Array.from({ length: n }, (_, i) => {
+    const y = 1 - (2 * (i + 0.5)) / n, r = Math.sqrt(1 - y * y), a = i * 2.39996;
+    const bulto = 0.88 + 0.12 * Math.sin(i * semilla);
+    return v(r * Math.cos(a) * bulto * 1.15, y * bulto * aplasta, r * Math.sin(a) * bulto);
+  });
+
+const PUNTOS = {
+  halita: () => cubo(),
+  pirita: () => cubo(),
+  galena: () => cubo(),
+  fluorita: () => cubo(),
+  calcita: () => cubo((p) => v(p.x + p.y * 0.35, p.y * 0.85, p.z + p.y * 0.2)),
+  diamante: () => octaedro(1.15),
+  cuprita: () => octaedro(),
+  azufre: () => octaedro(1.5, 0.8, 1),
+  cuarzo: () => prisma(6, 0.62, 0.75, 0.6),
+  rutilo: () => prisma(4, 0.36, 1.1, 0.3),
+  grafito: () => [...anillo(6, 1, 0.16), ...anillo(6, 1, -0.16)],
+  hielo: () => [...anillo(6, 0.95, 0.42), ...anillo(6, 0.95, -0.42)],
+  esfalerita: () => [v(1, 1, 1), v(1, -1, -1), v(-1, 1, -1), v(-1, -1, 1)],
+  oro: () => pepita(22, 5.3, 0.75),
+  cobre: () => pepita(13, 3.1, 0.95),
+};
+
+/** Geometría de la piedra, centrada y con radio 1. */
+export function formaExterior(id) {
+  const g = new ConvexGeometry(PUNTOS[id]());
+  g.center();
+  g.computeBoundingSphere();
+  g.scale(...Array(3).fill(1 / g.boundingSphere.radius));
+  return g;
+}
+
+const cache = {};
+/** Icono SVG neón de un mineral, dibujado a partir de su forma 3D real. */
+export function gema(m) {
+  if (cache[m.id]) return cache[m.id];
+  const g = formaExterior(m.id);
+  g.applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(0.42, 0.6, 0.06)));
+  const xy = (p) => `${(50 + p.x * 44).toFixed(1)},${(50 - p.y * 44).toFixed(1)}`;
+  const pos = g.attributes.position;
+  const luz = v(-0.45, 0.75, 0.5).normalize();
+  const delante = new Set();
+  let caras = '';
+  for (let i = 0; i < pos.count; i += 3) {
+    const t = [0, 1, 2].map((k) => v(0, 0, 0).fromBufferAttribute(pos, i + k));
+    const n = t[1].clone().sub(t[0]).cross(t[2].clone().sub(t[0])).normalize();
+    if (n.z <= 0.001) continue;
+    t.forEach((p) => delante.add(xy(p)));
+    const claro = Math.round(18 + 62 * Math.max(0, n.dot(luz)));
+    const tono = `color-mix(in srgb, ${m.color} ${claro}%, #12052e)`;
+    caras += `<polygon points="${t.map(xy).join(' ')}" style="fill:${tono};stroke:${tono}" stroke-width=".6"/>`;
+  }
+  const e = new THREE.EdgesGeometry(g, 4).attributes.position;
+  let aristas = '';
+  for (let i = 0; i < e.count; i += 2) {
+    const a = v(0, 0, 0).fromBufferAttribute(e, i), b = v(0, 0, 0).fromBufferAttribute(e, i + 1);
+    const visible = delante.has(xy(a)) && delante.has(xy(b));
+    aristas += `<path d="M${xy(a)}L${xy(b)}" opacity="${visible ? 1 : 0.22}"/>`;
+  }
+  g.dispose();
+  return (cache[m.id] = `<svg class="gema" viewBox="0 0 100 100" aria-hidden="true">${caras}<g fill="none" stroke="color-mix(in srgb, ${m.color} 55%, #fff)" stroke-width="2" stroke-linecap="round">${aristas}</g></svg>`);
+}

@@ -1,0 +1,80 @@
+import { porZ, CATEGORIAS } from '../data/elementos.js';
+import { MINERALES } from '../data/minerales.js';
+import { Visor, COLOR_PROTON, COLOR_NEUTRON, COLOR_ELECTRON } from '../three/visor.js';
+import { gema } from '../three/formas.js';
+import { h, plural, esconderChispa, hablar, callar, sonar, chispa, verElemento, sumarGemas } from './ayudantes.js';
+
+const COLORES_CAPA = ['#00f0ff', '#ff00e5', '#c6ff00', '#ffb300', '#7c4dff', '#ff3b6b', '#4dff88'];
+
+export const EXPLICA = {
+  proton: '¡Eso es un protón! Tiene carga positiva y vive en el núcleo. El número de protones dice qué elemento es.',
+  neutron: '¡Eso es un neutrón! No tiene carga. Ayuda a mantener unido el núcleo, como un pegamento.',
+  electron: '¡Un electrón! Es diminuto, tiene carga negativa y da vueltas muy rápido alrededor del núcleo.',
+};
+
+export function abrirElemento(z) {
+  const e = porZ(z);
+  const cat = CATEGORIAS[e.categoria];
+  const minerales = MINERALES.filter((m) => m.receta.some((r) => r.el === e.simbolo));
+  sonar.abrir();
+  esconderChispa();
+
+  const modal = h(`
+    <div class="modal" role="dialog" aria-label="${e.nombre}">
+      <div class="modal-caja ficha" style="--c:${e.color}">
+        <button class="cerrar" aria-label="Cerrar">✕</button>
+        <div class="ficha-cabeza">
+          <div class="baldosa grande" style="--c:${e.color}"><small>${e.z}</small><b>${e.simbolo}</b></div>
+          <div>
+            <h2>${e.nombre}</h2>
+            <span class="chip" style="--c:${cat.color}">${cat.nombre}</span>
+          </div>
+          <button class="boton-voz" aria-label="Escuchar">🔊</button>
+        </div>
+        <div class="ficha-cuerpo">
+          <div class="escenario" id="escena-atomo">
+            <div class="pista">👆 Toca una bolita · 🤏 Gira y acerca</div>
+          </div>
+          <div class="ficha-info">
+            <div class="contadores">
+              <div style="--c:${COLOR_PROTON}"><span class="bola"></span><b>${e.protones}</b> ${plural(e.protones, 'protones')}</div>
+              <div style="--c:${COLOR_NEUTRON}"><span class="bola"></span><b>${e.neutrones}</b> ${plural(e.neutrones, 'neutrones')}</div>
+              <div style="--c:${COLOR_ELECTRON}"><span class="bola"></span><b>${e.electrones}</b> ${plural(e.electrones, 'electrones')}</div>
+            </div>
+            <h3>Capas de electrones</h3>
+            <div class="capas">${e.capas.map((n, i) => `<span class="chip" style="--c:${COLORES_CAPA[i % 7]}">Capa ${i + 1}: <b>${n}</b></span>`).join('')}</div>
+            <p class="curiosidad">💡 ${e.curiosidad}</p>
+            <p class="nota" id="nota-nucleo"></p>
+            ${minerales.length ? `<h3>Lo encuentras en…</h3><div class="capas">${minerales.map((m) => `<a class="chip enlace" style="--c:${m.color}" href="#mineral-${m.id}">${gema(m)} ${m.nombre}</a>`).join('')}</div>` : ''}
+          </div>
+        </div>
+      </div>
+    </div>`);
+  document.body.appendChild(modal);
+
+  const visor = new Visor(modal.querySelector('#escena-atomo'), {
+    alTocar: (d) => { sonar.pop(); chispa(EXPLICA[d.tipo] + (d.capa ? ` Está en la capa ${d.capa}.` : '')); },
+  });
+  const r = visor.mostrarAtomo(e);
+  if (r.nucleonesVisibles < r.total)
+    modal.querySelector('#nota-nucleo').textContent = `🔬 Su núcleo tiene ${r.total} bolitas. ¡Son tantas que aquí dibujamos solo ${r.nucleonesVisibles}!`;
+
+  const texto = `${e.nombre}. Tiene ${e.protones} ${plural(e.protones, 'protones')}, ${e.neutrones} ${plural(e.neutrones, 'neutrones')} y ${e.electrones} ${plural(e.electrones, 'electrones')}. ${e.curiosidad}`;
+  hablar(texto);
+  modal.querySelector('.boton-voz').onclick = () => hablar(texto, { forzar: true });
+
+  if (verElemento(z)) setTimeout(() => sumarGemas(1), 600);
+
+  const cerrar = () => {
+    callar();
+    visor.destruir();
+    modal.remove();
+    removeEventListener('hashchange', cerrar);
+    removeEventListener('keydown', esc);
+  };
+  const esc = (ev) => ev.key === 'Escape' && cerrar();
+  modal.querySelector('.cerrar').onclick = () => { sonar.quitar(); cerrar(); };
+  modal.addEventListener('click', (ev) => (ev.target === modal || ev.target.closest('a.enlace')) && cerrar());
+  addEventListener('hashchange', cerrar);
+  addEventListener('keydown', esc);
+}
