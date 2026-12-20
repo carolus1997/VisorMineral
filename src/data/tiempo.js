@@ -6,7 +6,7 @@ export const EDAD_TIERRA = 4567;
 // desde: edad del comienzo (Ma). Del más moderno al más antiguo, como las capas de roca.
 export const PERIODOS = [
   {
-    id: 'cuaternario', nombre: 'Cuaternario', era: 'Cenozoico', desde: 2.58, c: '#f9f97f', mote: 'Hielo y humanos',
+    id: 'cuaternario', icono: '🦣', trama: 'cantos', nombre: 'Cuaternario', era: 'Cenozoico', desde: 2.58, c: '#f9f97f', mote: 'Hielo y humanos',
     resumen: 'Llegan las glaciaciones: grandes capas de hielo avanzan y se retiran muchas veces. Y aparecemos nosotros.',
     hitos: [
       [1.2, 'Los primeros europeos viven en Atapuerca (Burgos).'],
@@ -18,7 +18,7 @@ export const PERIODOS = [
     rocas: ['Gravas y arenas de los ríos', 'Estalactitas'], minerales: ['calcita', 'hielo'], claves: ['CUATERNARIO', 'HOLOCENO', 'PLEISTOCENO'],
   },
   {
-    id: 'neogeno', nombre: 'Neógeno', era: 'Cenozoico', desde: 23.03, c: '#ffe619', mote: 'Lagos salados y un mar seco',
+    id: 'neogeno', icono: '🐴', trama: 'lineas', nombre: 'Neógeno', era: 'Cenozoico', desde: 23.03, c: '#ffe619', mote: 'Lagos salados y un mar seco',
     resumen: 'El clima se enfría. En el centro de España hay grandes lagos sin salida al mar que se secan una y otra vez.',
     hitos: [
       [20, 'Empieza a asomar Canarias: primero Fuerteventura y Lanzarote.'],
@@ -31,7 +31,7 @@ export const PERIODOS = [
     rocas: ['Yesos', 'Arcillas', 'Calizas de lago', 'Rocas volcánicas'], minerales: ['yeso', 'halita', 'azufre'], claves: ['NEOGENO', 'MIOCENO', 'PLIOCENO'],
   },
   {
-    id: 'paleogeno', nombre: 'Paleógeno', era: 'Cenozoico', desde: 66, c: '#fd9a52', mote: 'Nacen los Pirineos',
+    id: 'paleogeno', icono: '🐒', trama: 'cantos', nombre: 'Paleógeno', era: 'Cenozoico', desde: 66, c: '#fd9a52', mote: 'Nacen los Pirineos',
     resumen: 'Sin dinosaurios, los mamíferos se hacen grandes. África empuja a Europa y se levantan montañas.',
     hitos: [
       [60, 'Los mamíferos ocupan el sitio de los dinosaurios.'],
@@ -42,7 +42,7 @@ export const PERIODOS = [
     rocas: ['Conglomerados', 'Areniscas'], minerales: [], claves: ['PALEOGENO', 'PALEOCENO', 'EOCENO', 'OLIGOCENO'],
   },
   {
-    id: 'cretacico', nombre: 'Cretácico', era: 'Mesozoico', desde: 145, c: '#7fc64e', mote: 'Dinosaurios y flores',
+    id: 'cretacico', icono: '🦖', trama: 'ladrillo', nombre: 'Cretácico', era: 'Mesozoico', desde: 145, c: '#7fc64e', mote: 'Dinosaurios y flores',
     resumen: 'Aparecen las primeras flores. Los dinosaurios siguen mandando… hasta que cae un meteorito gigante.',
     hitos: [
       [125, 'Los dinosaurios dejan miles de huellas en el barro de La Rioja (Enciso).'],
@@ -53,7 +53,7 @@ export const PERIODOS = [
     rocas: ['Calizas', 'Margas', 'Arenas'], minerales: ['pirita'], claves: ['CRETACICO'],
   },
   {
-    id: 'jurasico', nombre: 'Jurásico', era: 'Mesozoico', desde: 201.4, c: '#34b2c9', mote: 'Mares cálidos y gigantes',
+    id: 'jurasico', icono: '🦕', trama: 'ladrillo', nombre: 'Jurásico', era: 'Mesozoico', desde: 201.4, c: '#34b2c9', mote: 'Mares cálidos y gigantes',
     resumen: 'Pangea se rompe y entra el mar. En tierra viven los dinosaurios más grandes de todos.',
     hitos: [
       [180, 'Mares poco profundos y cálidos, llenos de ammonites.'],
@@ -63,7 +63,7 @@ export const PERIODOS = [
     rocas: ['Calizas', 'Dolomías', 'Margas'], minerales: ['calcita'], claves: ['JURASICO', 'LIAS', 'DOGGER', 'MALM'],
   },
   {
-    id: 'triasico', nombre: 'Triásico', era: 'Mesozoico', desde: 251.9, c: '#812b92', mote: 'Arenas rojas y lagunas saladas',
+    id: 'triasico', icono: '🐊', trama: 'puntos', nombre: 'Triásico', era: 'Mesozoico', desde: 251.9, c: '#812b92', mote: 'Arenas rojas y lagunas saladas',
     resumen: 'Toda la tierra está junta en un supercontinente: Pangea. Aparecen los primeros dinosaurios.',
     hitos: [
       [245, 'Ríos y desiertos dejan areniscas rojas (el Buntsandstein).'],
@@ -74,7 +74,7 @@ export const PERIODOS = [
     rocas: ['Areniscas rojas', 'Arcillas de colores', 'Yesos'], minerales: ['aragonito', 'yeso', 'cuarzo', 'halita'], claves: ['TRIASICO', 'KEUPER', 'MUSCHELKALK', 'BUNTSANDSTEIN'],
   },
   {
-    id: 'permico', nombre: 'Pérmico', era: 'Paleozoico', desde: 298.9, c: '#f04028', mote: 'La gran extinción',
+    id: 'permico', icono: '🦎', trama: 'puntos', nombre: 'Pérmico', era: 'Paleozoico', desde: 298.9, c: '#f04028', mote: 'La gran extinción',
     resumen: 'Se forma Pangea. Al final, enormes volcanes en Siberia provocan la mayor extinción de la historia.',
     hitos: [
       [290, 'Últimos granitos de la cordillera varisca.'],
@@ -84,7 +84,7 @@ export const PERIODOS = [
     rocas: ['Areniscas rojas', 'Rocas volcánicas'], minerales: [], claves: ['PERMICO'],
   },
   {
-    id: 'carbonifero', nombre: 'Carbonífero', era: 'Paleozoico', desde: 358.9, c: '#67a599', mote: 'Bosques de carbón y granitos',
+    id: 'carbonifero', icono: '🌿', trama: 'carbon', nombre: 'Carbonífero', era: 'Paleozoico', desde: 358.9, c: '#67a599', mote: 'Bosques de carbón y granitos',
     resumen: 'Hay bosques de helechos gigantes y libélulas enormes. Los continentes chocan y forman la cordillera varisca.',
     hitos: [
       [320, 'Los bosques de los pantanos se entierran y se convierten en el carbón de Asturias y León.'],
@@ -95,7 +95,7 @@ export const PERIODOS = [
     rocas: ['Granitos', 'Pizarras', 'Carbón', 'Gneis'], minerales: ['cuarzo', 'granate', 'casiterita', 'galena', 'fluorita', 'berilo'], claves: ['CARBONIFERO', 'HERCINIC', 'VARISC'],
   },
   {
-    id: 'devonico', nombre: 'Devónico', era: 'Paleozoico', desde: 419.2, c: '#cb8c37', mote: 'La edad de los peces',
+    id: 'devonico', icono: '🐟', trama: 'ladrillo', nombre: 'Devónico', era: 'Paleozoico', desde: 419.2, c: '#cb8c37', mote: 'La edad de los peces',
     resumen: 'Los peces conquistan los mares y algunos salen del agua: los primeros anfibios.',
     hitos: [
       [400, 'Arrecifes de coral en los mares de lo que hoy es León y Asturias.'],
@@ -105,7 +105,7 @@ export const PERIODOS = [
     rocas: ['Calizas de arrecife', 'Areniscas'], minerales: ['calcita'], claves: ['DEVONICO'],
   },
   {
-    id: 'silurico', nombre: 'Silúrico', era: 'Paleozoico', desde: 443.8, c: '#b3e1b6', mote: 'Plantas en tierra firme',
+    id: 'silurico', icono: '🌱', trama: 'lineas', nombre: 'Silúrico', era: 'Paleozoico', desde: 443.8, c: '#b3e1b6', mote: 'Plantas en tierra firme',
     resumen: 'Las primeras plantas salen del agua. En el fondo del mar se acumulan barros negros.',
     hitos: [
       [430, 'Los barros negros guardan graptolitos, unos fósiles que parecen sierras.'],
@@ -115,7 +115,7 @@ export const PERIODOS = [
     rocas: ['Pizarras negras', 'Cuarcitas'], minerales: ['cinabrio', 'pirita'], claves: ['SILURICO'],
   },
   {
-    id: 'ordovicico', nombre: 'Ordovícico', era: 'Paleozoico', desde: 485.4, c: '#009270', mote: 'Las cuarcitas de las sierras',
+    id: 'ordovicico', icono: '🦑', trama: 'puntos', nombre: 'Ordovícico', era: 'Paleozoico', desde: 485.4, c: '#009270', mote: 'Las cuarcitas de las sierras',
     resumen: 'El mar está lleno de vida: trilobites, corales y cefalópodos con concha. Las arenas de las playas se hacen cuarcita.',
     hitos: [
       [475, 'Playas enormes dejan la cuarcita armoricana: hoy forma las crestas de los Montes de Toledo y Despeñaperros.'],
@@ -125,7 +125,7 @@ export const PERIODOS = [
     rocas: ['Cuarcitas', 'Pizarras'], minerales: ['cuarzo'], claves: ['ORDOVICICO'],
   },
   {
-    id: 'cambrico', nombre: 'Cámbrico', era: 'Paleozoico', desde: 538.8, c: '#7fa056', mote: 'La explosión de la vida',
+    id: 'cambrico', icono: '🦐', trama: 'lineas', nombre: 'Cámbrico', era: 'Paleozoico', desde: 538.8, c: '#7fa056', mote: 'La explosión de la vida',
     resumen: 'En poco tiempo aparecen casi todos los grupos de animales, muchos ya con concha o caparazón.',
     hitos: [
       [520, 'Trilobites por todas partes. En Murero (Zaragoza) hay fósiles famosos en todo el mundo.'],
@@ -135,7 +135,7 @@ export const PERIODOS = [
     rocas: ['Pizarras', 'Calizas'], minerales: [], claves: ['CAMBRICO'],
   },
   {
-    id: 'proterozoico', nombre: 'Proterozoico', era: 'Precámbrico', desde: 2500, c: '#f73563', mote: 'Llega el oxígeno',
+    id: 'proterozoico', icono: '❄️', trama: 'ondas', nombre: 'Proterozoico', era: 'Precámbrico', desde: 2500, c: '#f73563', mote: 'Llega el oxígeno',
     resumen: 'Las bacterias llenan el aire de oxígeno. El hierro del mar se oxida y la Tierra llega a congelarse entera.',
     hitos: [
       [2400, 'Gran oxidación: el oxígeno se acumula en el aire.'],
@@ -147,7 +147,7 @@ export const PERIODOS = [
     rocas: ['Hierro en bandas', 'Gneis'], minerales: ['hematites', 'magnetita'], claves: ['PROTEROZOIC', 'PRECAMBRIC', 'NEOPROTEROZOIC'],
   },
   {
-    id: 'arcaico', nombre: 'Arcaico', era: 'Precámbrico', desde: 4000, c: '#f0047f', mote: 'Los primeros seres vivos',
+    id: 'arcaico', icono: '🦠', trama: 'ondas', nombre: 'Arcaico', era: 'Precámbrico', desde: 4000, c: '#f0047f', mote: 'Los primeros seres vivos',
     resumen: 'Se forman los primeros continentes. En el mar aparece la vida: bacterias que construyen estromatolitos.',
     hitos: [
       [3500, 'Primeros estromatolitos: montoncitos de bacterias en capas.'],
@@ -157,7 +157,7 @@ export const PERIODOS = [
     rocas: ['Gneis muy antiguos'], minerales: [], claves: ['ARCAICO'],
   },
   {
-    id: 'hadico', nombre: 'Hádico', era: 'Precámbrico', desde: EDAD_TIERRA, c: '#ae027e', mote: 'La Tierra de fuego',
+    id: 'hadico', icono: '☄️', trama: 'fuego', nombre: 'Hádico', era: 'Precámbrico', desde: EDAD_TIERRA, c: '#ae027e', mote: 'La Tierra de fuego',
     resumen: 'La Tierra se forma con trozos que chocan. Un choque gigante crea la Luna. Todo está ardiendo.',
     hitos: [
       [4567, 'Nace la Tierra a partir del polvo que gira alrededor del Sol.'],
