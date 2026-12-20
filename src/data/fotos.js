@@ -518,5 +518,110 @@ export const FOTOS = {
     "url": "https://commons.wikimedia.org/wiki/File:Almandin.jpg",
     "w": 900,
     "h": 600
+  },
+  "plata": {
+    "autor": "Robert M. Lavinsky",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Acanthite-Silver-imiter2.jpg",
+    "w": 727,
+    "h": 900,
+    "pie": "Plata nativa en hilos de la mina de Imiter (Marruecos)"
+  },
+  "casiterita": {
+    "autor": "CarlesMillan",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:4447M-cassiterite.jpg",
+    "w": 873,
+    "h": 900
+  },
+  "calcopirita": {
+    "autor": "Robert M. Lavinsky",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Chalcopyrite-199453.jpg",
+    "w": 600,
+    "h": 488
+  },
+  "malaquita": {
+    "autor": "JJ Harrison",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Malachite,_Zaire.jpg",
+    "w": 900,
+    "h": 600
+  },
+  "azurita": {
+    "autor": "Ivar Leidus",
+    "lic": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Azurite_-_New_Nevada_Lode,_La_Sal,_Utah,_USA.jpg",
+    "w": 900,
+    "h": 675
+  },
+  "celestina": {
+    "autor": "Ivar Leidus",
+    "lic": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Celestine_-_Sakoany_deposit,_Katsepy,_Mitsinjo,_Boeny,_Madagascar.jpg",
+    "w": 900,
+    "h": 667
+  },
+  "dolomita": {
+    "autor": "Didier Descouens",
+    "lic": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Dolomite_Luzenac.jpg",
+    "w": 900,
+    "h": 593
+  },
+  "ortosa": {
+    "autor": "Didier Descouens",
+    "lic": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:OrthoclaseBresil.jpg",
+    "w": 900,
+    "h": 599
+  },
+  "moscovita": {
+    "autor": "Robert M. Lavinsky",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Muscovite-Albite-122887.jpg",
+    "w": 400,
+    "h": 338
+  },
+  "turmalina": {
+    "autor": "Robert M. Lavinsky",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tourmaline-121240.jpg",
+    "w": 600,
+    "h": 439
+  },
+  "topacio": {
+    "autor": "Parent Géry",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Topaze,_quartz_fum%C3%A9_1.jpg",
+    "w": 900,
+    "h": 598
+  },
+  "circon": {
+    "autor": "Robert M. Lavinsky",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Zircon-dtn1a.jpg",
+    "w": 581,
+    "h": 600
+  },
+  "andalucita": {
+    "autor": "Ivar Leidus",
+    "lic": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Andalusite_-_Malacheta,_Minas_Gerais,_Brazil.jpg",
+    "w": 600,
+    "h": 900
   }
 };

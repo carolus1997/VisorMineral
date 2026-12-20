@@ -13,6 +13,9 @@ const COLORES = {
   oro: 'Dorado', hielo: 'Transparente', calcita: 'Blanco o transparente', galena: 'Gris plateado', esfalerita: 'Marrón o color miel', cobre: 'Rojizo, como una moneda',
   cuprita: 'Rojo oscuro', rutilo: 'Rojizo o negro', azufre: 'Amarillo', yeso: 'Transparente o blanco', aragonito: 'Marrón rojizo', barita: 'Blanco o azulado',
   magnetita: 'Negro', hematites: 'Gris brillante o rojo', corindon: 'Rojo, azul o de colores', olivino: 'Verde', cinabrio: 'Rojo intenso', berilo: 'Verde o azul', granate: 'Rojo oscuro',
+  plata: 'Gris plateado', casiterita: 'Marrón o negro', calcopirita: 'Dorado verdoso', malaquita: 'Verde con bandas', azurita: 'Azul intenso',
+  celestina: 'Azul muy clarito', dolomita: 'Blanco o rosado', ortosa: 'Rosa o blanco', moscovita: 'Plateado y transparente', turmalina: 'Negro',
+  topacio: 'Transparente o dorado', circon: 'Marrón rojizo', andalucita: 'Rosado o marrón',
 };
 const ESPECIAL = {
   vinagre: { calcita: '¡Hace burbujas! 🫧', aragonito: '¡Hace burbujas! 🫧' },

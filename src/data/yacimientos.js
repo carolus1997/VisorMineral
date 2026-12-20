@@ -9,25 +9,25 @@ const nube = (cx, cy, rx, ry, n, c, r) => puntos(Array.from({ length: n }, (_, i
 // metales: lo que se saca. mena: mineral que lo contiene. dibujo: corte esquemático (400×240).
 export const YACIMIENTOS = [
   {
-    id: 'porfido', nombre: 'Pórfido de cobre', familia: 'Magma y agua caliente', c: '#d99a6c', metales: 'Cobre, molibdeno y oro', mena: 'Calcopirita y bornita', minerales: ['pirita', 'cuarzo'],
+    id: 'porfido', nombre: 'Pórfido de cobre', familia: 'Magma y agua caliente', c: '#d99a6c', metales: 'Cobre, molibdeno y oro', mena: 'Calcopirita y bornita', minerales: ['pirita', 'cuarzo', 'calcopirita'],
     pasos: ['Un magma se queda atascado a pocos kilómetros de la superficie.', 'Suelta agua hirviendo cargada de cobre, que revienta la roca en miles de grietitas.', 'El cobre se queda repartido en esas venitas por toda la roca.'],
     dato: 'Hay muy poco cobre en cada piedra, menos del 1 %, pero la montaña entera lo tiene.', lugar: 'Chuquicamata (Chile): un agujero de casi 1 km de hondo.',
     dibujo: cielo + f('M0 80 L120 70 L190 38 L215 38 L290 72 L400 82 V240 H0Z', '#5b5668') + f('M150 240 Q150 130 200 110 Q255 130 255 240Z', '#b0664f') + f('M120 240 Q110 100 200 80 Q295 100 285 240 H255 Q255 130 200 110 Q150 130 150 240Z', '#8a7a52', 'opacity=".8"') + `<g stroke="#e8b46a" stroke-width="2" fill="none"><path d="M140 190l30-30 18 20 25-40M220 200l20-40 22 14M165 130l20-18 28 12M200 170l16 22"/></g>` + nube(202, 150, 70, 55, 34, '#ffcf7a', 3),
   },
   {
-    id: 'filon', nombre: 'Filón hidrotermal', familia: 'Magma y agua caliente', c: '#e0c46a', metales: 'Oro, plata y plomo', mena: 'Oro nativo, galena y esfalerita', minerales: ['oro', 'galena', 'esfalerita', 'cuarzo', 'fluorita', 'barita', 'cinabrio'],
+    id: 'filon', nombre: 'Filón hidrotermal', familia: 'Magma y agua caliente', c: '#e0c46a', metales: 'Oro, plata y plomo', mena: 'Oro nativo, galena y esfalerita', minerales: ['oro', 'galena', 'esfalerita', 'cuarzo', 'fluorita', 'barita', 'cinabrio', 'plata'],
     pasos: ['El agua caliente sube por una fractura de la roca.', 'Al acercarse a la superficie se enfría y pierde presión.', 'Los minerales tapizan las paredes, capa a capa, hasta rellenar la grieta.'],
     dato: 'Los mineros seguían la veta bajo tierra como si fuera un hilo.', lugar: 'Linares-La Carolina (Jaén) para el plomo y Rodalquilar (Almería) para el oro.',
     dibujo: cielo + suelo(70, '#59607a') + f('M95 70 L130 70 L240 240 L195 240Z', '#e9e4d6') + f('M104 70 L121 70 L226 240 L209 240Z', '#9aa0ad') + f('M250 70 L266 70 L300 240 L282 240Z', '#e9e4d6') + puntos([[118, 92], [136, 122], [152, 148], [170, 176], [190, 206], [264, 110], [276, 160], [287, 206]], '#f2cf55', 5) + `<g stroke="#8fd0e0" stroke-width="3" fill="none" stroke-dasharray="7 7"><path class="flujo" d="M222 240 L112 70M292 240 L258 70"/></g>`,
   },
   {
-    id: 'vms', nombre: 'Sulfuros masivos', familia: 'Fondo del mar', c: '#7fb8c9', metales: 'Cobre, zinc, plomo y plata', mena: 'Pirita, calcopirita y esfalerita', minerales: ['pirita', 'esfalerita', 'galena'],
+    id: 'vms', nombre: 'Sulfuros masivos', familia: 'Fondo del mar', c: '#7fb8c9', metales: 'Cobre, zinc, plomo y plata', mena: 'Pirita, calcopirita y esfalerita', minerales: ['pirita', 'esfalerita', 'galena', 'calcopirita'],
     pasos: ['El agua del mar se cuela por el fondo y se calienta cerca de un magma.', 'Sale disparada por chimeneas a más de 300 °C, cargada de metales.', 'Al tocar el agua helada, los metales caen y forman un montón de sulfuros.'],
     dato: 'Esas chimeneas se llaman fumarolas negras. ¡Y a su alrededor viven animales rarísimos!', lugar: 'Riotinto (Huelva), en la Faja Pirítica Ibérica, una de las mayores del mundo.',
     dibujo: '<rect width="400" height="240" fill="#1d4a66"/>' + f('M0 130 Q110 118 170 128 T400 130 V240 H0Z', '#4c4a58') + f('M110 132 Q200 84 290 132 Q250 160 200 160 Q150 160 110 132Z', '#c9a94f') + f('M178 165 L222 165 L240 240 L160 240Z', '#8a6f3e') + f('M180 112 L186 66 L196 66 L200 108Z M206 106 L212 78 L220 78 L226 110Z', '#6f6a66') + `<g class="humo-negro" fill="#20242e"><ellipse cx="191" cy="48" rx="14" ry="20"/><ellipse cx="202" cy="24" rx="22" ry="18"/><ellipse cx="217" cy="60" rx="10" ry="16"/></g><g stroke="#8fd0e0" stroke-width="3" fill="none" stroke-dasharray="7 7"><path class="flujo" d="M40 135 Q60 220 165 222"/><path class="flujo" d="M360 135 Q340 220 235 222"/></g>`,
   },
   {
-    id: 'skarn', nombre: 'Skarn', familia: 'Magma y agua caliente', c: '#b98fc9', metales: 'Wolframio, hierro, cobre y oro', mena: 'Scheelita, magnetita y calcopirita', minerales: ['calcita', 'pirita', 'granate', 'magnetita'],
+    id: 'skarn', nombre: 'Skarn', familia: 'Magma y agua caliente', c: '#b98fc9', metales: 'Wolframio, hierro, cobre y oro', mena: 'Scheelita, magnetita y calcopirita', minerales: ['calcita', 'pirita', 'granate', 'magnetita', 'calcopirita'],
     pasos: ['Un magma choca contra una roca caliza.', 'Los fluidos calientes y la caliza intercambian elementos.', 'En la frontera crecen granates, piroxenos… y minerales con metal.'],
     dato: 'La scheelita brilla de color azul con luz ultravioleta. ¡Los geólogos la buscan de noche!', lugar: 'Los Santos (Salamanca), wolframio, y Carlés (Asturias), oro y cobre.',
     dibujo: cielo + suelo(50, '#8f99a8') + `<g stroke="#7a8494" stroke-width="2">${[80, 110, 140, 170, 200].map((y) => `<path d="M0 ${y}H400"/>`).join('')}</g>` + f('M150 240 Q140 110 250 100 Q350 96 400 130 V240Z', '#7a9a5a') + f('M180 240 Q172 136 256 126 Q345 120 400 152 V240Z', '#c98a72') + nube(168, 180, 12, 42, 12, '#f0d27a', 4) + puntos([[200, 122], [226, 112], [258, 108], [290, 107], [324, 109], [360, 120]], '#f0d27a', 5),
@@ -45,7 +45,7 @@ export const YACIMIENTOS = [
     dibujo: cielo + suelo(60, '#5a5f76') + '<rect y="120" width="400" height="60" fill="#494e64"/><rect y="180" width="400" height="60" fill="#6b4848"/>' + f('M130 60 H270 L214 240 H190Z', '#6f86b5') + f('M130 60 Q200 88 270 60 L262 46 Q200 64 138 46Z', '#8c8a80') + puntos([[170, 92], [215, 84], [235, 100], [190, 124], [214, 146], [198, 176], [206, 206]], '#e8f6ff', 5),
   },
   {
-    id: 'placer', nombre: 'Placer', familia: 'En la superficie', c: '#e6c25c', metales: 'Oro, estaño y piedras preciosas', mena: 'Oro nativo', minerales: ['oro', 'rutilo', 'diamante', 'granate', 'corindon'],
+    id: 'placer', nombre: 'Placer', familia: 'En la superficie', c: '#e6c25c', metales: 'Oro, estaño y piedras preciosas', mena: 'Oro nativo', minerales: ['oro', 'rutilo', 'diamante', 'granate', 'corindon', 'casiterita', 'circon'],
     pasos: ['La lluvia rompe un filón en la montaña.', 'El río arrastra los granitos valle abajo.', 'El oro pesa tanto que se hunde donde el agua va más despacio: en las curvas.'],
     dato: 'Por eso los buscadores de oro usan una batea: agitan, y el oro se queda en el fondo.', lugar: 'Las Médulas (León): los romanos derrumbaron montañas con agua para sacar oro.',
     dibujo: cielo + f('M0 60 L70 40 L130 90 L400 150 V240 H0Z', '#6a6f58') + f('M40 48 L60 43 L84 110 L66 112Z', '#e9e4d6') + f('M110 78 Q200 116 270 128 T400 142 V162 Q300 160 240 150 T116 96Z', '#5fa0bd') + f('M180 124 Q240 168 320 168 L400 172 V184 L300 184 Q220 180 172 130Z', '#b59a62') + puntos([[62, 62], [68, 82], [204, 142], [228, 156], [250, 166], [276, 173], [300, 176], [262, 172], [240, 163]], '#f2cf55', 5) + `<path class="flujo" d="M118 88 Q210 128 400 152" stroke="#bfe6f2" stroke-width="3" fill="none" stroke-dasharray="9 9"/>`,
@@ -63,7 +63,7 @@ export const YACIMIENTOS = [
     dibujo: cielo + suelo(50, '#7d8a78') + suelo(90, '#a9afb3') + suelo(190, '#8c7a5c') + `<g fill="#39403f"><ellipse cx="230" cy="130" rx="46" ry="20"/><ellipse cx="310" cy="150" rx="34" ry="15"/><ellipse cx="160" cy="158" rx="26" ry="12"/></g>` + nube(230, 130, 40, 15, 16, '#dba653', 4) + nube(310, 150, 28, 10, 10, '#b9c3d6', 4) + nube(160, 158, 20, 8, 7, '#dba653', 4) + `<path class="flujo" d="M10 215 H150 Q200 212 205 160" stroke="#8fd0e0" stroke-width="4" fill="none" stroke-dasharray="9 9"/>`,
   },
   {
-    id: 'evaporita', nombre: 'Sales', familia: 'En la superficie', c: '#c5d3e8', metales: 'Sal, potasa y yeso', mena: 'Halita, silvina y yeso', minerales: ['halita', 'yeso'],
+    id: 'evaporita', nombre: 'Sales', familia: 'En la superficie', c: '#c5d3e8', metales: 'Sal, potasa y yeso', mena: 'Halita, silvina y yeso', minerales: ['halita', 'yeso', 'celestina'],
     pasos: ['Un mar queda encerrado y el sol lo va secando.', 'Las sales cristalizan por turnos: primero yeso, luego halita y al final potasa.', 'Enterrada, la sal se vuelve blandita y puede subir como una burbuja lentísima.'],
     dato: 'La potasa alimenta a las plantas: es un abono.', lugar: 'Cardona (Barcelona): ¡una montaña entera de sal!',
     dibujo: cielo + suelo(70, '#8d7c5e') + suelo(110, '#7a6c56') + f('M0 190 H120 Q160 186 170 90 Q200 44 232 90 Q242 186 284 190 H400 V240 H0Z', '#e8edf4') + `<g stroke="#e0a9a0" stroke-width="5" fill="none"><path d="M0 206 H130 Q176 196 186 96 Q200 70 216 96 Q226 196 274 206 H400"/></g>` + '<circle cx="340" cy="34" r="17" fill="#f2d27a"/>',
@@ -75,7 +75,7 @@ export const YACIMIENTOS = [
     dibujo: cielo + suelo(90, '#c2603f') + suelo(140, '#dba07a') + suelo(185, '#8e8f9a') + `<g fill="#4f8a5b">${[30, 80, 135, 190, 250, 305, 360].map((x, i) => `<circle cx="${x}" cy="${72 - (i % 2) * 8}" r="22"/>`).join('')}</g><g stroke="#6b4a38" stroke-width="5">${[30, 80, 135, 190, 250, 305, 360].map((x) => `<path d="M${x} 92V78"/>`).join('')}</g>` + nube(200, 115, 180, 17, 40, '#f0c8a0', 5) + `<g class="lluvia" stroke="#9fd0ea" stroke-width="2">${[20, 60, 110, 165, 220, 280, 335, 385].map((x) => `<path d="M${x} 8l-5 18"/>`).join('')}</g>`,
   },
   {
-    id: 'pegmatita', nombre: 'Pegmatita', familia: 'Dentro del magma', c: '#c9a8d8', metales: 'Litio, estaño y tantalio', mena: 'Espodumena y lepidolita', minerales: ['cuarzo', 'berilo'],
+    id: 'pegmatita', nombre: 'Pegmatita', familia: 'Dentro del magma', c: '#c9a8d8', metales: 'Litio, estaño y tantalio', mena: 'Espodumena y lepidolita', minerales: ['cuarzo', 'berilo', 'turmalina', 'topacio', 'moscovita', 'casiterita'],
     pasos: ['Cuando el granito casi ha terminado de enfriarse, sobra un líquido con mucha agua.', 'En él se juntan los elementos que nadie quería: litio, berilio, tantalio…', 'Con tanta agua, los cristales crecen gigantes.'],
     dato: 'Se han encontrado cristales de espodumena de más de 10 metros. ¡Como un autobús!', lugar: 'Greenbushes (Australia). En España hay en La Fregeneda (Salamanca).',
     dibujo: cielo + suelo(50, '#59607a') + f('M0 190 Q120 150 210 170 T400 165 V240 H0Z', '#c99a8c') + f('M150 172 Q170 110 250 70 L330 60 L335 84 Q240 110 214 172Z', '#efe6e2') + `<g stroke="#fff" stroke-width="1.500"><path d="M190 165l14-46 14 6-14 44z" fill="#b7d6a8"/><path d="M228 130l34-36 11 11-33 34z" fill="#d7b3e3"/><path d="M282 92l34-18 6 10-34 18z" fill="#b7d6a8"/><path d="M214 152l12-22 9 7-9 19z" fill="#c8ccd4"/></g>`,

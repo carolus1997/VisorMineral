@@ -28,7 +28,7 @@ export const PERIODOS = [
       [6, 'Los antepasados de los humanos se separan de los de los chimpancés.'],
     ],
     espana: 'Se rellenan las grandes cuencas del Tajo, el Duero y el Ebro con arcillas, yesos y calizas de lago.',
-    rocas: ['Yesos', 'Arcillas', 'Calizas de lago', 'Rocas volcánicas'], minerales: ['yeso', 'halita', 'azufre'], claves: ['NEOGENO', 'MIOCENO', 'PLIOCENO'],
+    rocas: ['Yesos', 'Arcillas', 'Calizas de lago', 'Rocas volcánicas'], minerales: ['yeso', 'halita', 'azufre', 'celestina'], claves: ['NEOGENO', 'MIOCENO', 'PLIOCENO'],
   },
   {
     id: 'paleogeno', icono: '🐒', trama: 'cantos', nombre: 'Paleógeno', era: 'Cenozoico', desde: 66, c: '#fd9a52', mote: 'Nacen los Pirineos',
@@ -71,7 +71,7 @@ export const PERIODOS = [
       [215, 'Lagunas saladas dejan las arcillas de colores del Keuper, con yeso, aragonito y jacintos.'],
     ],
     espana: 'Areniscas rojas, calizas y, al final, las arcillas de colores del Keuper: la tierra del aragonito de Molina.',
-    rocas: ['Areniscas rojas', 'Arcillas de colores', 'Yesos'], minerales: ['aragonito', 'yeso', 'cuarzo', 'halita'], claves: ['TRIASICO', 'KEUPER', 'MUSCHELKALK', 'BUNTSANDSTEIN'],
+    rocas: ['Areniscas rojas', 'Arcillas de colores', 'Yesos'], minerales: ['aragonito', 'yeso', 'cuarzo', 'halita', 'dolomita', 'celestina'], claves: ['TRIASICO', 'KEUPER', 'MUSCHELKALK', 'BUNTSANDSTEIN'],
   },
   {
     id: 'permico', icono: '🦎', trama: 'puntos', nombre: 'Pérmico', era: 'Paleozoico', desde: 298.9, c: '#f04028', mote: 'La gran extinción',
@@ -92,7 +92,7 @@ export const PERIODOS = [
       [300, 'Se enfrían los granitos de Guadarrama, Gredos y Galicia. Con ellos llegan filones de cuarzo, oro y estaño.'],
     ],
     espana: 'Es la época que más se nota en el oeste de España: granitos, pizarras y las rocas metamórficas de la Sierra.',
-    rocas: ['Granitos', 'Pizarras', 'Carbón', 'Gneis'], minerales: ['cuarzo', 'granate', 'casiterita', 'galena', 'fluorita', 'berilo'], claves: ['CARBONIFERO', 'HERCINIC', 'VARISC'],
+    rocas: ['Granitos', 'Pizarras', 'Carbón', 'Gneis'], minerales: ['cuarzo', 'granate', 'casiterita', 'galena', 'fluorita', 'berilo', 'ortosa', 'moscovita', 'turmalina', 'topacio', 'calcopirita'], claves: ['CARBONIFERO', 'HERCINIC', 'VARISC'],
   },
   {
     id: 'devonico', icono: '🐟', trama: 'ladrillo', nombre: 'Devónico', era: 'Paleozoico', desde: 419.2, c: '#cb8c37', mote: 'La edad de los peces',
@@ -165,7 +165,7 @@ export const PERIODOS = [
       [4400, 'Cristalizan los minerales más antiguos que conocemos: circones de Jack Hills (Australia).'],
     ],
     espana: 'De esta época solo quedan cristalitos sueltos en otras partes del mundo.',
-    rocas: [], minerales: [], claves: [],
+    rocas: [], minerales: ['circon'], claves: [],
   },
 ];
 
