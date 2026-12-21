@@ -6,6 +6,7 @@ import { Visor } from '../three/visor.js';
 import { juegoMisterio } from './misterio.js';
 import { crearTabla } from './tabla.js';
 import { EXPLICA } from '../ui/fichaElemento.js';
+import { describir } from '../logica/nucleos.js';
 
 const JUEGOS = [
   { id: 'misterio', icono: 'gema', titulo: 'La piedra misteriosa', texto: 'Haz pruebas y descubre cuál es', c: '#e0a96a' },
@@ -85,10 +86,12 @@ function juegoAtomo(raiz) {
     }
     const e = cuenta.proton ? porZ(cuenta.proton) : null;
     const carga = cuenta.proton - cuenta.electron;
+    const nucleo = e ? describir(cuenta.proton, cuenta.neutron) : null;
+    const temblor = !nucleo || nucleo.estado === 'estable' ? 0 : nucleo.estado === 'imposible' ? 1 : 0.4;
     p.querySelector('.ahora').innerHTML = e
-      ? `Ahora es: <b style="color:${e.color}">${e.nombre} (${e.simbolo})</b>${carga ? `<br><small>⚡ Carga ${carga > 0 ? '+' : ''}${carga}: ${carga > 0 ? 'faltan' : 'sobran'} electrones</small>` : '<br><small>⚖️ ¡Carga equilibrada!</small>'}`
+      ? `Ahora es: <b style="color:${e.color}">${e.nombre} (${e.simbolo})</b>${carga ? `<br><small>⚡ Carga ${carga > 0 ? '+' : ''}${carga}: ${carga > 0 ? 'faltan' : 'sobran'} electrones</small>` : '<br><small>⚖️ ¡Carga equilibrada!</small>'}<br><small class="nucleo-${nucleo.estado}">${nucleo.estado === 'estable' ? '🧲 Núcleo bien pegado' : nucleo.estado === 'imposible' ? `💥 El núcleo se rompe: ${cuenta.neutron < cuenta.proton ? 'faltan neutrones para pegar los protones' : 'sobran neutrones'}` : `⏳ Núcleo inestable: ${cuenta.neutron < meta.neutrones ? 'le faltan neutrones' : 'le sobran neutrones'}`}</small>`
       : 'Ahora es: <b>nada todavía</b><br><small>Pon protones para crear un elemento</small>';
-    visor.mostrarAtomo({ protones: cuenta.proton, neutrones: cuenta.neutron, capas: capas(cuenta.electron) });
+    visor.mostrarAtomo({ protones: cuenta.proton, neutrones: cuenta.neutron, capas: capas(cuenta.electron), temblor });
   }
 
   p.querySelectorAll('.redondo').forEach((b) => (b.onclick = () => {
@@ -97,7 +100,9 @@ function juegoAtomo(raiz) {
     if (nuevoValor < 0 || nuevoValor > 20) return;
     cuenta[t] = nuevoValor;
     d > 0 ? sonar.pop() : sonar.quitar();
-    if (t === 'proton' && d > 0 && nuevoValor !== meta.protones) {
+    if (t === 'proton' && d > 0 && nuevoValor > 1 && cuenta.neutron === 0) {
+      chispa('¡Cuidado! Dos protones solos se empujan y se separan. Pon neutrones: son el pegamento del núcleo.', { duracion: 4500 });
+    } else if (t === 'proton' && d > 0 && nuevoValor !== meta.protones) {
       const e = porZ(nuevoValor);
       if (e) chispa(`¡Mira! Con ${nuevoValor} ${nuevoValor > 1 ? 'protones' : 'protón'} el átomo se convierte en ${e.nombre}.`, { duracion: 3500 });
     }

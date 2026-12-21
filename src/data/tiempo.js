@@ -39,7 +39,7 @@ export const PERIODOS = [
       [34, 'La Antártida se cubre de hielo y la Tierra se enfría.'],
     ],
     espana: 'Los Pirineos y la Cordillera Ibérica se pliegan. De sus montañas bajan ríos que dejan conglomerados, como los de Montserrat.',
-    rocas: ['Conglomerados', 'Areniscas'], minerales: [], claves: ['PALEOGENO', 'PALEOCENO', 'EOCENO', 'OLIGOCENO'],
+    rocas: ['Conglomerados', 'Areniscas'], minerales: ['silvina'], claves: ['PALEOGENO', 'PALEOCENO', 'EOCENO', 'OLIGOCENO'],
   },
   {
     id: 'cretacico', icono: '🦖', trama: 'ladrillo', nombre: 'Cretácico', era: 'Mesozoico', desde: 145, c: '#7fc64e', mote: 'Dinosaurios y flores',
@@ -92,7 +92,7 @@ export const PERIODOS = [
       [300, 'Se enfrían los granitos de Guadarrama, Gredos y Galicia. Con ellos llegan filones de cuarzo, oro y estaño.'],
     ],
     espana: 'Es la época que más se nota en el oeste de España: granitos, pizarras y las rocas metamórficas de la Sierra.',
-    rocas: ['Granitos', 'Pizarras', 'Carbón', 'Gneis'], minerales: ['cuarzo', 'granate', 'casiterita', 'galena', 'fluorita', 'berilo', 'ortosa', 'moscovita', 'turmalina', 'topacio', 'calcopirita'], claves: ['CARBONIFERO', 'HERCINIC', 'VARISC'],
+    rocas: ['Granitos', 'Pizarras', 'Carbón', 'Gneis'], minerales: ['cuarzo', 'granate', 'casiterita', 'galena', 'fluorita', 'berilo', 'ortosa', 'moscovita', 'scheelita', 'turmalina', 'topacio', 'calcopirita'], claves: ['CARBONIFERO', 'HERCINIC', 'VARISC'],
   },
   {
     id: 'devonico', icono: '🐟', trama: 'ladrillo', nombre: 'Devónico', era: 'Paleozoico', desde: 419.2, c: '#cb8c37', mote: 'La edad de los peces',

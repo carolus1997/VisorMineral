@@ -34,7 +34,7 @@ export const BUSCABLES = {
   casiterita: { nombre: "Casiterita", c: "#7a5a4a", app: "casiterita", pista: "Granos marrones o negros, brillantes y pesados." },
   wolframita: { nombre: "Wolframita", c: "#4f4a52", pista: "Láminas negras y pesadísimas en cuarzo blanco." },
   cinabrio: { nombre: "Cinabrio", c: "#d1433f", app: "cinabrio", pista: "Rojo intenso y muy pesado.", cuidado: "Tiene mercurio, que es venenoso. Solo se mira en el museo: no lo toques." },
-  estibina: { nombre: "Estibina", c: "#8b93a3", pista: "Agujas grises con brillo de acero.", cuidado: "Es tóxica. Mejor verla en un museo." },
+  estibina: { nombre: "Estibina", c: "#8b93a3", app: "estibina", pista: "Agujas grises con brillo de acero.", cuidado: "Es tóxica. Mejor verla en un museo." },
   azufre: { nombre: "Azufre", c: "#e8dc5a", app: "azufre", pista: "Amarillo vivo y muy ligero." },
   celestina: { nombre: "Celestina", c: "#a9cdea", app: "celestina", pista: "Cristales de color azul cielo, pesados." },
   berilo: { nombre: "Berilo", c: "#5fc39a", app: "berilo", pista: "Prismas de seis lados verdosos o azulados, metidos en granitos muy claros (pegmatitas)." },

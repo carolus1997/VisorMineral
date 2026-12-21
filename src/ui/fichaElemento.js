@@ -2,15 +2,26 @@ import { porZ, CATEGORIAS } from '../data/elementos.js';
 import { MINERALES } from '../data/minerales.js';
 import { Visor, COLOR_PROTON, COLOR_NEUTRON, COLOR_ELECTRON } from '../three/visor.js';
 import { gema } from '../three/formas.js';
+import { FUENTES, origenDe } from '../data/estrellas.js';
+import { estables } from '../logica/nucleos.js';
 import { h, plural, esconderChispa, sonar, chispa, verElemento, sumarGemas } from './ayudantes.js';
 
 const COLORES_CAPA = ['#54cfd7', '#d754c9', '#b9d754', '#d7b054', '#9276df', '#dd6e89', '#76df99'];
 
 export const EXPLICA = {
   proton: '¡Eso es un protón! Tiene carga positiva y vive en el núcleo. El número de protones dice qué elemento es.',
-  neutron: '¡Eso es un neutrón! No tiene carga. Ayuda a mantener unido el núcleo, como un pegamento.',
+  neutron: '¡Eso es un neutrón! No tiene carga. Pega el núcleo igual que un protón, pero sin empujar a nadie: por eso evita que los protones se separen.',
   electron: '¡Un electrón! Es diminuto, tiene carga negativa y da vueltas muy rápido alrededor del núcleo.',
 };
+
+/** Por qué este átomo lleva los neutrones que lleva. */
+function notaNeutrones(e) {
+  if (e.z === 1) return 'El hidrógeno normal no necesita neutrones: con un solo protón no hay nadie a quien empujar.';
+  const r = e.neutrones / e.protones;
+  if (!estables(e.z).length) return `Tiene ${e.neutrones} neutrones para ${e.protones} protones, pero ni así aguanta: ningún núcleo de ${e.nombre} es estable para siempre.`;
+  if (r < 1.15) return `Tiene ${e.neutrones} ${plural(e.neutrones, 'neutrones')} para ${e.protones} protones, casi uno por cada uno. En los átomos pequeños eso basta para pegar el núcleo.`;
+  return `Tiene ${e.neutrones} neutrones para ${e.protones} protones: ¡${r.toFixed(1).replace('.', ',')} por cada protón! Los átomos grandes necesitan muchos neutrones de más para que el pegamento gane al empuje.`;
+}
 
 export function abrirElemento(z) {
   const e = porZ(z);
@@ -44,6 +55,9 @@ export function abrirElemento(z) {
             <h3>Capas de electrones</h3>
             <div class="capas">${e.capas.map((n, i) => `<span class="chip" style="--c:${COLORES_CAPA[i % 7]}">Capa ${i + 1}: <b>${n}</b></span>`).join('')}</div>
             <p class="curiosidad">💡 ${e.curiosidad}</p>
+            <p class="neutrones-nota">⚖️ ${notaNeutrones(e)} <a class="enlace" href="#elementos-nucleo-${e.z}-${e.neutrones}">Pruébalo en el laboratorio →</a></p>
+            <h3>Se fabricó en…</h3>
+            <div class="capas">${origenDe(e.z).map((f) => FUENTES[f]).map((f) => f.estrella ? `<a class="chip enlace" style="--c:${f.c}" href="#elementos-${f.estrella}">${f.icono} ${f.nombre}</a>` : `<span class="chip" style="--c:${f.c}">${f.icono} ${f.nombre}</span>`).join('')}</div>
             <p class="nota" id="nota-nucleo"></p>
             ${minerales.length ? `<h3>Lo encuentras en…</h3><div class="capas">${minerales.map((m) => `<a class="chip enlace" style="--c:${m.color}" href="#mineral-${m.id}">${gema(m)} ${m.nombre}</a>`).join('')}</div>` : ''}
           </div>

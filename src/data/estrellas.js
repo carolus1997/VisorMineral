@@ -1,0 +1,170 @@
+// Nucleosíntesis: dónde se fabricó cada elemento.
+// El origen de cada elemento sigue la tabla de J. A. Johnson (Science, 2019) y los datos de
+// Johnson, Fields y Thompson (2020), simplificados para un niño: se nombran las fuentes que más aportan.
+
+export const FUENTES = {
+  bigbang: { nombre: 'Big Bang', c: '#7fb2e6', icono: '💥', estrella: 'bigbang' },
+  rayos: { nombre: 'Rayos cósmicos', c: '#e6c47f', icono: '☄️', estrella: 'rayos' },
+  pequenas: { nombre: 'Estrellas como el Sol al morir', c: '#7fd3a0', icono: '🌞', estrella: 'sol' },
+  masivas: { nombre: 'Estrellas gigantes que explotan', c: '#e8897a', icono: '🌟', estrella: 'masiva' },
+  enanas: { nombre: 'Enanas blancas que explotan', c: '#d9d2ec', icono: '⚪', estrella: 'enana' },
+  neutrones: { nombre: 'Choques de estrellas de neutrones', c: '#b48be6', icono: '💫', estrella: 'kilonova' },
+  roturas: { nombre: 'Uranio y torio que se rompen', c: '#d9b36a', icono: '☢️', estrella: null },
+  humanos: { nombre: 'Fabricados por personas', c: '#8a93ad', icono: '🧪', estrella: null },
+};
+
+// Fuentes de cada elemento por número atómico (la primera es la que más aporta).
+const O = {
+  1: 'bigbang', 2: 'bigbang pequenas', 3: 'bigbang rayos pequenas', 4: 'rayos', 5: 'rayos',
+  6: 'pequenas masivas', 7: 'pequenas masivas', 8: 'masivas', 9: 'masivas pequenas', 10: 'masivas',
+  11: 'masivas', 12: 'masivas', 13: 'masivas', 14: 'masivas enanas', 15: 'masivas', 16: 'masivas enanas',
+  17: 'masivas enanas', 18: 'masivas enanas', 19: 'masivas enanas', 20: 'masivas enanas', 21: 'masivas',
+  22: 'masivas enanas', 23: 'enanas masivas', 24: 'enanas masivas', 25: 'enanas masivas', 26: 'enanas masivas',
+  27: 'masivas enanas', 28: 'enanas masivas', 29: 'masivas', 30: 'masivas', 31: 'masivas pequenas',
+  32: 'masivas pequenas', 33: 'masivas', 34: 'masivas', 35: 'masivas', 36: 'masivas pequenas',
+  37: 'pequenas neutrones', 38: 'pequenas masivas', 39: 'pequenas', 40: 'pequenas', 41: 'pequenas',
+  42: 'pequenas neutrones', 43: 'humanos', 44: 'neutrones pequenas', 45: 'neutrones', 46: 'pequenas neutrones',
+  47: 'neutrones pequenas', 48: 'pequenas neutrones', 49: 'pequenas neutrones', 50: 'pequenas', 51: 'neutrones',
+  52: 'neutrones', 53: 'neutrones', 54: 'neutrones', 55: 'neutrones', 56: 'pequenas', 57: 'pequenas',
+  58: 'pequenas', 59: 'pequenas neutrones', 60: 'pequenas neutrones', 61: 'humanos', 62: 'neutrones pequenas',
+  63: 'neutrones', 64: 'neutrones', 65: 'neutrones', 66: 'neutrones', 67: 'neutrones', 68: 'neutrones',
+  69: 'neutrones', 70: 'neutrones', 71: 'neutrones', 72: 'pequenas neutrones', 73: 'neutrones',
+  74: 'pequenas neutrones', 75: 'neutrones', 76: 'neutrones', 77: 'neutrones', 78: 'neutrones', 79: 'neutrones',
+  80: 'pequenas neutrones', 81: 'pequenas', 82: 'pequenas', 83: 'pequenas neutrones',
+  84: 'roturas', 85: 'roturas', 86: 'roturas', 87: 'roturas', 88: 'roturas', 89: 'roturas',
+  90: 'neutrones', 91: 'roturas', 92: 'neutrones',
+};
+export const origenDe = (z) => (O[z] || 'humanos').split(' ');
+
+// Cada "fábrica" tiene etapas. En cada etapa: qué se junta (reacción) y qué elementos salen.
+// forma decide el dibujo: nube, estrella, cebolla, estallido, nebulosa, enana, pareja, choque, rayos, bigbang, agujero.
+export const ESTRELLAS = [
+  {
+    id: 'bigbang', nombre: 'El Big Bang', apodo: 'El principio de todo', c: '#7fb2e6',
+    vida: 'Hace 13.800 millones de años',
+    etapas: [
+      { nombre: 'Una sopa muy caliente', forma: 'bigbang', color: '#ffe9b0', tam: 1,
+        texto: 'Al principio todo estaba apretadísimo y caliente. Solo había protones, neutrones y electrones sueltos, demasiado rápidos para quedarse juntos.',
+        nuevos: [1] },
+      { nombre: 'Los tres primeros minutos', forma: 'bigbang', color: '#9fc8ff', tam: 0.8,
+        texto: 'El universo se enfría un poco y los neutrones se pegan a los protones. Así nace el helio. ¡En pocos minutos se acaba! Se hace demasiado frío para seguir.',
+        reaccion: [['p', 'n', 'p', 'n'], ['He']], nuevos: [2, 3] },
+    ],
+    resumen: 'Del Big Bang salieron casi solo hidrógeno y helio, y una pizca de litio. Todo lo demás lo fabricaron las estrellas después.',
+  },
+  {
+    id: 'marron', nombre: 'Enana marrón', apodo: 'La estrella que no llegó a encenderse', c: '#b07a5a',
+    vida: 'No muere: se enfría para siempre', masa: 'Entre 13 y 80 veces Júpiter',
+    etapas: [
+      { nombre: 'Una bola de gas que se aprieta', forma: 'nube', color: '#b07a5a', tam: 0.35,
+        texto: 'Se juntó gas, pero muy poco. Su centro se calienta, aunque no lo bastante para juntar hidrógeno normal como hace el Sol.',
+        nuevos: [] },
+      { nombre: 'Un fueguito de deuterio', forma: 'estrella', color: '#c0683e', tam: 0.33,
+        texto: 'Solo consigue quemar un poquito de hidrógeno pesado (el que lleva un neutrón). Se acaba enseguida y apenas crea nada nuevo.',
+        reaccion: [['H²', 'p'], ['He']], nuevos: [] },
+      { nombre: 'Se apaga poco a poco', forma: 'enana', color: '#6b3a2c', tam: 0.32,
+        texto: 'Brilla un poco por el calor que le queda y se va enfriando durante miles de millones de años. Es casi un planeta gigante.',
+        nuevos: [] },
+    ],
+    resumen: 'Una enana marrón casi no fabrica elementos: le falta peso para que su centro se caliente lo suficiente.',
+  },
+  {
+    id: 'roja', nombre: 'Enana roja', apodo: 'La estrella más tranquila', c: '#e0705a',
+    vida: 'Billones de años', masa: 'Menos de la mitad que el Sol',
+    etapas: [
+      { nombre: 'Quemando hidrógeno, muy despacito', forma: 'estrella', color: '#e0705a', tam: 0.45,
+        texto: 'Junta hidrógeno y lo convierte en helio, pero tan despacio que vivirá billones de años. Son las estrellas más abundantes.',
+        reaccion: [['H', 'H', 'H', 'H'], ['He']], nuevos: [2] },
+      { nombre: '¿Y cuando muera?', forma: 'enana', color: '#9fb8ff', tam: 0.3,
+        texto: 'Ninguna enana roja ha muerto todavía: ¡el universo es demasiado joven! Cuando se acabe su hidrógeno quedará una enana blanca de helio.',
+        nuevos: [] },
+    ],
+    resumen: 'Una enana roja solo fabrica helio, y lo guarda dentro durante muchísimo tiempo.',
+  },
+  {
+    id: 'sol', nombre: 'Estrella como el Sol', apodo: 'Nuestra estrella', c: '#f2c14e',
+    vida: 'Unos 10.000 millones de años', masa: '1 Sol',
+    etapas: [
+      { nombre: 'Estrella joven', forma: 'cebolla', color: '#f2c14e', tam: 0.55, capas: [['H', '#f2c14e'], ['He', '#e88a4a']],
+        texto: 'En su centro, cuatro hidrógenos se juntan y forman un helio. Eso suelta muchísima energía: ¡por eso brilla! Ahora el Sol está aquí.',
+        reaccion: [['H', 'H', 'H', 'H'], ['He']], nuevos: [2] },
+      { nombre: 'Gigante roja', forma: 'cebolla', color: '#e86a4a', tam: 0.95, capas: [['H', '#e86a4a'], ['He', '#e8a04a'], ['C O', '#9fd0ff']],
+        texto: 'Se acaba el hidrógeno del centro y la estrella se hincha muchísimo. Ahora junta tres helios y forma carbono. Si añade otro helio más, sale oxígeno.',
+        reaccion: [['He', 'He', 'He'], ['C']], nuevos: [6, 8] },
+      { nombre: 'Gigante que suelta humo', forma: 'cebolla', color: '#d9654f', tam: 1, capas: [['H', '#d9654f'], ['He', '#e8a04a'], ['C O', '#9fd0ff']], humo: true,
+        texto: 'Entre sus capas sueltan neutrones. Como no tienen carga, se cuelan en los átomos sin que nadie los empuje. El átomo engorda y, cuando un neutrón se convierte en protón, ¡salta al elemento siguiente! Así, poco a poco, nacen el estroncio, el bario o el plomo.',
+        reaccion: [['Fe', 'n', 'n', 'n'], ['Co']], nuevos: [7, 38, 39, 40, 56, 57, 58, 60, 82] },
+      { nombre: 'Nebulosa planetaria', forma: 'nebulosa', color: '#7fd3d6', tam: 1,
+        texto: 'Al final sopla sus capas al espacio como un anillo de colores. Ese gas lleva carbono y nitrógeno, que acabarán en planetas… ¡y en ti!',
+        nuevos: [] },
+      { nombre: 'Enana blanca', forma: 'enana', color: '#e8f0ff', tam: 0.25,
+        texto: 'Solo queda el centro: una bola de carbono y oxígeno del tamaño de la Tierra. Ya no fabrica nada; solo se enfría, muy despacio.',
+        nuevos: [] },
+    ],
+    resumen: 'Las estrellas como el Sol fabrican helio, carbono y nitrógeno, y casi la mitad de los elementos pesados como el bario o el plomo.',
+  },
+  {
+    id: 'masiva', nombre: 'Estrella gigante', apodo: 'Vive deprisa y explota', c: '#7fb8ff',
+    vida: 'Solo unos pocos millones de años', masa: 'Más de 8 Soles',
+    etapas: [
+      { nombre: 'Estrella azul', forma: 'cebolla', color: '#9fc8ff', tam: 0.7, capas: [['H', '#9fc8ff'], ['He', '#e88a4a']],
+        texto: 'Pesa tanto que su centro está calentísimo. Quema el hidrógeno mucho más deprisa que el Sol.',
+        reaccion: [['H', 'H', 'H', 'H'], ['He']], nuevos: [2] },
+      { nombre: 'Supergigante: una cebolla de fuego', forma: 'cebolla', color: '#e8604a', tam: 1,
+        capas: [['H', '#e8604a'], ['He', '#e8a04a'], ['C', '#9fd0ff'], ['Ne', '#d7a8ff'], ['O', '#7fd3a0'], ['Si', '#ffd27f'], ['Fe', '#c0c6d6']],
+        texto: 'Cada vez que se acaba un combustible, junta el siguiente: helio, carbono, neón, oxígeno, silicio… Queda hecha capas, como una cebolla. ¡La última, la del silicio, dura solo un día!',
+        reaccion: [['C', 'C'], ['Mg']], nuevos: [6, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 26, 28] },
+      { nombre: 'El hierro: se acabó', forma: 'cebolla', color: '#e8604a', tam: 1, colapso: true,
+        capas: [['H', '#e8604a'], ['He', '#e8a04a'], ['C', '#9fd0ff'], ['Ne', '#d7a8ff'], ['O', '#7fd3a0'], ['Si', '#ffd27f'], ['Fe', '#c0c6d6']],
+        texto: 'Juntar hierro ya no da energía: ¡la gasta! El corazón de hierro no aguanta su peso y se hunde en menos de un segundo. Los protones y los electrones se aplastan y se convierten en neutrones.',
+        nuevos: [] },
+      { nombre: '¡Supernova!', forma: 'estallido', color: '#fff2c0', tam: 1,
+        texto: 'La estrella rebota y explota. Brilla más que una galaxia entera. En la explosión se fabrican más elementos, y todos salen disparados al espacio para formar nuevas estrellas y planetas.',
+        nuevos: [7, 9, 23, 24, 25, 27, 29, 30, 31, 32, 33, 34, 35, 36] },
+      { nombre: 'Lo que queda', forma: 'agujero', color: '#b48be6', tam: 0.3,
+        texto: 'En el centro queda una estrella de neutrones (una ciudad entera de neutrones apretados) o, si pesaba muchísimo, un agujero negro.',
+        nuevos: [] },
+    ],
+    resumen: 'Las estrellas gigantes fabrican el oxígeno que respiras, el silicio de las rocas y el calcio de tus huesos, y lo reparten al explotar.',
+  },
+  {
+    id: 'enana', nombre: 'Enana blanca que explota', apodo: 'Supernova de tipo Ia', c: '#d9d2ec',
+    vida: 'Explota de golpe, entera', masa: 'Casi 1,4 Soles al explotar',
+    etapas: [
+      { nombre: 'Una pareja de estrellas', forma: 'pareja', color: '#e8f0ff', tam: 0.6,
+        texto: 'Una enana blanca baila con otra estrella. Como pesa mucho, le va robando gas poco a poco.',
+        nuevos: [] },
+      { nombre: 'Demasiado peso', forma: 'enana', color: '#ffffff', tam: 0.3, brillo: true,
+        texto: 'Cuando llega a pesar casi 1,4 Soles, su carbono se enciende de golpe por todas partes.',
+        reaccion: [['C', 'C'], ['Mg']], nuevos: [] },
+      { nombre: '¡Explota entera!', forma: 'estallido', color: '#e8f0ff', tam: 1,
+        texto: 'No queda nada: toda la estrella sale volando. Es la mayor fábrica de hierro del universo. También hace níquel, manganeso y cromo.',
+        nuevos: [14, 16, 18, 20, 23, 24, 25, 26, 27, 28] },
+    ],
+    resumen: 'Casi todo el hierro de tu sangre y del centro de la Tierra se fabricó en explosiones de enanas blancas.',
+  },
+  {
+    id: 'kilonova', nombre: 'Choque de estrellas de neutrones', apodo: 'Kilonova', c: '#b48be6',
+    vida: 'Unos segundos', masa: 'Dos estrellas de neutrones',
+    etapas: [
+      { nombre: 'Dos estrellas de neutrones bailando', forma: 'pareja', color: '#b48be6', tam: 0.5, neutrones: true,
+        texto: 'Dos restos de supernova, hechos casi solo de neutrones, giran uno alrededor del otro cada vez más deprisa.',
+        nuevos: [] },
+      { nombre: '¡Choque!', forma: 'choque', color: '#d7b8ff', tam: 1,
+        texto: 'Al chocar salpica una lluvia enorme de neutrones. Los átomos se tragan muchísimos de golpe, en menos de un segundo, y se convierten en los elementos más pesados: oro, platino, yodo, uranio…',
+        reaccion: [['Fe', 'n', 'n', 'n'], ['Au']], nuevos: [44, 45, 47, 51, 52, 53, 54, 55, 63, 64, 65, 66, 67, 68, 69, 70, 71, 73, 75, 76, 77, 78, 79, 90, 92] },
+    ],
+    resumen: 'El oro de un anillo y el yodo de la sal se fabricaron en choques de estrellas de neutrones. En 2017 los astrónomos vieron uno por primera vez.',
+  },
+  {
+    id: 'rayos', nombre: 'Rayos cósmicos', apodo: 'Balas que rompen átomos', c: '#e6c47f',
+    vida: 'Viajan por el espacio sin parar',
+    etapas: [
+      { nombre: 'Balas del espacio', forma: 'rayos', color: '#e6c47f', tam: 1,
+        texto: 'Las supernovas lanzan protones rapidísimos. Cuando chocan con un átomo de carbono u oxígeno, lo rompen en trocitos más pequeños: litio, berilio y boro.',
+        reaccion: [['O', 'p'], ['B', 'Be']], nuevos: [3, 4, 5] },
+    ],
+    resumen: 'El berilio de las esmeraldas y el boro de la turmalina no salen de ninguna estrella: son trozos de átomos rotos por rayos cósmicos.',
+  },
+];
+export const estrellaPorId = Object.fromEntries(ESTRELLAS.map((e) => [e.id, e]));

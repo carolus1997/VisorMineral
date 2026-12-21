@@ -16,13 +16,15 @@ const COLORES = {
   plata: 'Gris plateado', casiterita: 'Marrón o negro', calcopirita: 'Dorado verdoso', malaquita: 'Verde con bandas', azurita: 'Azul intenso',
   celestina: 'Azul muy clarito', dolomita: 'Blanco o rosado', ortosa: 'Rosa o blanco', moscovita: 'Plateado y transparente', turmalina: 'Negro',
   topacio: 'Transparente o dorado', circon: 'Marrón rojizo', andalucita: 'Rosado o marrón',
+  uraninita: 'Negro como la pez', platino: 'Gris blanquecino', silvina: 'Blanco, rosa o rojizo', scheelita: 'Blanco o color miel', estibina: 'Gris plomo',
+  molibdenita: 'Gris azulado', apatito: 'Verde, azul o amarillo', espodumena: 'Rosa, verde o blanco', cianita: 'Azul', espinela: 'Rojo o rosa', cromita: 'Negro',
 };
 const ESPECIAL = {
   vinagre: { calcita: '¡Hace burbujas! 🫧', aragonito: '¡Hace burbujas! 🫧' },
-  agua: { halita: '¡Se va deshaciendo poco a poco!', hielo: '¡Flota y se derrite!' },
-  luz: { fluorita: '¡Brilla en la oscuridad! 💜' },
+  agua: { halita: '¡Se va deshaciendo poco a poco!', silvina: '¡Se va deshaciendo poco a poco!', hielo: '¡Flota y se derrite!' },
+  luz: { fluorita: '¡Brilla en la oscuridad! 💜', scheelita: '¡Brilla azul celeste! 💙' },
   iman: { magnetita: '¡El imán se pega! 🧲' },
-  dedos: { grafito: 'Los dedos se quedan negros ✏️', azufre: 'Huele un poco a cerilla 🌋' },
+  dedos: { grafito: 'Los dedos se quedan negros ✏️', molibdenita: 'Los dedos se quedan grises y resbalan ✏️', azufre: 'Huele un poco a cerilla 🌋' },
 };
 
 // Cada prueba: qué grupo le toca a un mineral (para comparar) y cómo se cuenta.

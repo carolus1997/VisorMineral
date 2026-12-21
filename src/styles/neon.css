@@ -323,23 +323,7 @@ h3 { color: var(--cian); font-size: 1.1rem; }
 .puntos .actual { border-color: var(--cian); box-shadow: 0 0 3px var(--cian); animation: latido 1s infinite; }
 .estrellas { font-size: 4rem; letter-spacing: 8px; filter: drop-shadow(0 0 5px var(--amarillo)); }
 
-/* ---------- Modo cámara ---------- */
-body.modo-camara .fondo, body.modo-camara .barra .mini-logo { display: none; }
-body.modo-camara #app { padding: 0; max-width: none; }
-.camara { position: fixed; inset: 0; z-index: 5; background: #000; }
-.camara.sin-camara { background: radial-gradient(circle at 50% 40%, #1d2545, #0d1220 70%); }
-.camara.sin-camara video { display: none; }
-.camara video {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.camara video.espejo { transform: scaleX(-1); }
-.camara-capa { position: absolute; inset: 0; touch-action: none; }
-.camara-aviso {
-  position: absolute; top: 90px; left: 50%; transform: translateX(-50%); width: min(560px, 90%); z-index: 2;
-  text-align: center; padding: 14px; border-radius: 18px; background: #0d1220dd; border: 2px solid var(--amarillo);
-}
-.camara-barra {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; gap: 10px; align-items: center;
-  padding: 14px 130px max(14px, env(safe-area-inset-bottom)) 14px; background: linear-gradient(to top, #0d1220ee, transparent);
-}
+/* ---------- Selector horizontal ---------- */
 .selector { display: flex; gap: 8px; overflow-x: auto; flex: 1; padding: 6px 2px; }
 .selector .chip { flex: none; min-height: 44px; }
 
@@ -443,11 +427,9 @@ body.modo-camara #app { padding: 0; max-width: none; }
   .ahora { min-height: 0; padding: 10px 14px; }
 }
 
-/* ---------- Barras de scroll y cámara ---------- */
+/* ---------- Barras de scroll ---------- */
 :root { color-scheme: dark; scrollbar-color: #9276df #161d30; }
 .selector, .leyenda { scrollbar-width: none; }
-body.modo-camara .mascota { bottom: calc(84px + env(safe-area-inset-bottom)); }
-.camara-barra { padding-right: 14px; }
 
 /* ---------- Taller de cristales, origen y fichas ---------- */
 @media (min-width: 1000px) { .inicio .zonas { grid-template-columns: repeat(5, 1fr); } }
@@ -710,4 +692,98 @@ body.modo-camara .mascota { bottom: calc(84px + env(safe-area-inset-bottom)); }
   .periodo-cabeza { padding: 14px; gap: 12px; }
   .fosil-grande { width: 62px; height: 62px; font-size: 2.2rem; }
   .periodo-cuerpo { padding: 4px 14px 16px; }
+}
+
+/* ---------- Creación de elementos ---------- */
+.elige-estrella .fila-opciones { margin-bottom: 14px; }
+.fabrica { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.marco-dibujo { border-radius: 22px; overflow: hidden; border: 2px solid #ffffff1f; background: #070a16; }
+.dibujo-estrella { display: block; width: 100%; height: auto; }
+.pasos-etapa { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; }
+.puntos-etapa { display: flex; gap: 10px; }
+.puntos-etapa button { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #a9b8e8; background: transparent; padding: 0; }
+.puntos-etapa button.pasado { background: #a9b8e866; }
+.puntos-etapa button.activo { background: #fff; box-shadow: 0 0 6px #fff; }
+.fabrica-texto h2 { margin-top: 0; }
+.fabrica-texto .apodo { color: var(--suave); margin: -4px 0 10px; }
+.reaccion { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; border-radius: 16px; background: var(--panel); border: 1px solid #ffffff22; margin: 10px 0; }
+.reaccion i { font-style: normal; font-size: 1.3rem; color: var(--suave); }
+.part { --c: #fff; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--c); color: #0d1220; font-weight: 700; }
+.mini-baldosa { --c: var(--cian); min-width: 44px; height: 44px; padding: 0 6px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 18%, #141a2b); }
+.nuevos-texto { color: #e8f0ff; }
+.titulo-mini { margin-top: 26px; }
+.tabla.mini { min-width: 700px; gap: 3px; }
+.tabla.mini .baldosa { border-radius: 7px; border-width: 1.5px; }
+.tabla.mini .baldosa span, .tabla.mini .baldosa small { display: none; }
+.tabla.mini .baldosa b { font-size: clamp(0.8rem, 1.2vw, 1rem); }
+.tabla.mini .baldosa.apagado { opacity: 0.13; }
+.tabla.mini .baldosa.brilla { animation: brillar-suave 0.9s infinite alternate; background: color-mix(in srgb, var(--c) 45%, #141a2b); }
+@keyframes brillar-suave { to { box-shadow: 0 0 8px var(--c), 0 0 14px var(--c); } }
+.resumen-estrella { margin-top: 14px; }
+.rotulo-capa { font: 700 15px var(--fuente); fill: #0d1220; }
+.dibujo-estrella .late { animation: latir 2.6s ease-in-out infinite; transform-origin: 200px 150px; }
+.dibujo-estrella .late.fuerte { animation-duration: 0.8s; }
+@keyframes latir { 50% { transform: scale(1.04); opacity: 0.92; } }
+.dibujo-estrella .colapso { animation: hundir 1.6s ease-in infinite; transform-origin: 200px 150px; }
+@keyframes hundir { 0%, 30% { transform: scale(1); } 100% { transform: scale(0.82); } }
+.dibujo-estrella .chispas circle { animation: salir 2.4s linear infinite; }
+@keyframes salir { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+.dibujo-estrella .humo-estrella circle { animation: humo-e 3.6s ease-out infinite; transform-origin: 200px 150px; opacity: 0; }
+@keyframes humo-e { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(1.35); opacity: 0; } }
+.dibujo-estrella .onda { animation: onda 1.8s ease-out infinite; transform-origin: 200px 150px; }
+@keyframes onda { from { transform: scale(1); opacity: 1; } to { transform: scale(5); opacity: 0; } }
+.dibujo-estrella .rayos-estallido { animation: latir 0.9s ease-in-out infinite; transform-origin: 200px 150px; }
+.dibujo-estrella .gira-lento { animation: girar-e 40s linear infinite; transform-origin: 200px 150px; }
+.dibujo-estrella .orbita { animation: girar-e 6s linear infinite; transform-origin: 200px 150px; }
+@keyframes girar-e { to { transform: rotate(360deg); } }
+.dibujo-estrella .chorro { stroke-dasharray: 8 10; animation: chorro 0.8s linear infinite; }
+@keyframes chorro { to { stroke-dashoffset: -36; } }
+.dibujo-estrella .balas line { animation: bala 2s linear infinite; }
+@keyframes bala { from { transform: translate(0, 0); } to { transform: translate(470px, 90px); } }
+.dibujo-estrella .nucleo-roto circle { animation: romper 2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.dibujo-estrella .nucleo-roto circle:nth-child(odd) { --sx: 40px; --sy: -30px; }
+.dibujo-estrella .nucleo-roto circle:nth-child(even) { --sx: 50px; --sy: 34px; }
+@keyframes romper { 0%, 45% { transform: translate(0, 0); } 100% { transform: translate(var(--sx), var(--sy)); opacity: 0.2; } }
+.origen-ficha { --c: var(--cian); margin-top: 16px; padding: 16px 18px; border-radius: 20px; background: var(--panel); border: 2px solid color-mix(in srgb, var(--c) 60%, transparent); }
+.origen-ficha .ficha-cabeza { display: flex; gap: 16px; align-items: center; }
+.origen-ficha h2 { margin: 0; }
+.origen-ficha .boton { margin-top: 12px; }
+.baldosa.elegida { outline: 3px solid #fff; outline-offset: 2px; z-index: 2; }
+.cuerpo-estrellas { margin-top: 22px; padding: 16px 18px; border-radius: 20px; background: var(--panel); border: 1px solid #ffffff22; }
+.cuerpo-estrellas h3 { margin-top: 0; }
+.barra-cuerpo { display: flex; height: 46px; border-radius: 14px; overflow: hidden; margin: 8px 0 10px; }
+.barra-cuerpo span { --c: #888; background: color-mix(in srgb, var(--c) 70%, #141a2b); display: flex; align-items: center; justify-content: center; min-width: 26px; border-right: 2px solid #0d1220; }
+.barra-cuerpo b { color: #0d1220; }
+.nucleo-cuerpo { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+.nucleo-cuerpo .escenario { height: min(58vh, 520px); }
+.nucleo-panel { display: flex; flex-direction: column; gap: 12px; }
+.nombre-isotopo { margin: 0; }
+.nombre-isotopo small { color: var(--suave); font-size: 1rem; }
+.veredicto { padding: 12px 14px; border-radius: 16px; background: var(--panel); border: 2px solid #ffffff22; min-height: 92px; }
+.veredicto.estable { border-color: #70d95c; }
+.veredicto.inestable { border-color: #e8c75a; }
+.veredicto.imposible { border-color: #e0607a; animation: temblor 0.4s; }
+.fuerzas { display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem; }
+.barra-f { display: block; height: 16px; border-radius: 99px; background: #ffffff14; overflow: hidden; margin-top: 3px; }
+.barra-f b { display: block; height: 100%; border-radius: 99px; transition: width 0.4s; }
+.barra-f.pegamento b { background: #838ee2; }
+.barra-f.empuje b { background: #dc6a87; }
+.explica-nucleo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 20px 0 6px; }
+.explica-nucleo > div { padding: 14px; border-radius: 16px; background: var(--panel); border: 1px solid #ffffff1f; }
+.mapa-nucleos-marco { overflow-x: auto; border-radius: 18px; border: 2px solid #ffffff1f; }
+.mapa-nucleos { display: block; width: 100%; min-width: 560px; height: auto; cursor: crosshair; image-rendering: pixelated; }
+.leyenda-mapa .chip, .ejemplos-nucleo .chip { min-height: 40px; }
+.ejemplos-nucleo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+@media (max-width: 900px) {
+  .fabrica, .nucleo-cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .explica-nucleo { grid-template-columns: minmax(0, 1fr); }
+  .nucleo-cuerpo .escenario { height: 40vh; min-height: 260px; }
+}
+.ahora .nucleo-estable { color: #8fe07c; }
+.ahora .nucleo-inestable { color: #e8c75a; }
+.ahora .nucleo-imposible { color: #f08a9c; }
+.neutrones-nota { color: var(--suave); }
+@media (max-width: 560px) {
+  .elige-estrella .fila-opciones { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .elige-estrella .chip { flex: none; }
 }

@@ -2,11 +2,10 @@ import './styles/neon.css';
 import { icono } from './ui/iconos.js';
 import { estado, ajustar, sonar, chispa, esconderChispa } from './ui/ayudantes.js';
 import pantallaInicio from './screens/inicio.js';
-import pantallaTabla from './screens/tabla.js';
+import pantallaElementos from './screens/elementos.js';
 import { pantallaMinerales, pantallaMineral } from './screens/minerales.js';
 import { pantallaJuegos, pantallaJuego } from './screens/juegos.js';
 import pantallaColeccion from './screens/coleccion.js';
-import pantallaCamara from './screens/camara.js';
 import pantallaCristales from './screens/cristales.js';
 import pantallaYacimientos from './screens/yacimientos.js';
 import pantallaExcursiones from './screens/excursiones.js';
@@ -15,13 +14,13 @@ import pantallaOrigen from './screens/origen.js';
 
 const RUTAS = {
   '': pantallaInicio,
-  tabla: pantallaTabla,
+  elementos: pantallaElementos,
+  tabla: () => location.replace('#elementos-tabla'),
   minerales: pantallaMinerales,
   mineral: pantallaMineral,
   juegos: pantallaJuegos,
   juego: pantallaJuego,
   coleccion: pantallaColeccion,
-  camara: pantallaCamara,
   cristales: pantallaCristales,
   origen: pantallaOrigen,
   tiempo: pantallaTiempo,

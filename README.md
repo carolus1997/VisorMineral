@@ -1,13 +1,13 @@
 # 💎 VisorMineral
 
-Visor educativo con estética neón para niños: tabla periódica, átomos en 3D (modelo de Bohr) y redes cristalinas de minerales.
+Visor educativo con estética neón para niños: creación de elementos en las estrellas, tabla periódica, átomos en 3D (modelo de Bohr) y redes cristalinas de minerales.
 
 ## Arrancar
 
 ```powershell
 npm install
 npm run dev      # http://localhost:5173 en este ordenador
-npm run tablet   # https para la tablet/móvil en la misma wifi (necesario para la cámara)
+npm run tablet   # https para la tablet/móvil en la misma wifi
 ```
 
 Con `npm run tablet`, abre en la tablet la dirección `https://192.168.x.x:5173` que aparece en la consola y acepta el aviso del certificado (es local y autofirmado).
@@ -16,8 +16,8 @@ Con `npm run tablet`, abre en la tablet la dirección `https://192.168.x.x:5173`
 
 | Zona | Qué hace |
 |---|---|
-| 🧪 Tabla periódica | 118 elementos por familias de colores; al tocar uno se abre su átomo 3D, sus capas y una curiosidad |
-| 💎 Minerales 3D | 38 minerales: viaje de la piedra a su red de átomos, girar, separar átomos, ver la celda y tocar átomos |
+| ⭐ Creación de elementos | Fábricas de estrellas (Big Bang, enana marrón, enana roja, estrella como el Sol, estrella gigante y supernova, enana blanca que explota, choque de estrellas de neutrones y rayos cósmicos), etapa a etapa con los elementos que salen; de dónde viene cada elemento; tabla periódica; y el laboratorio del núcleo, donde se ve por qué hacen falta neutrones |
+| 💎 Minerales 3D | 49 minerales: viaje de la piedra a su red de átomos, girar, separar átomos, ver la celda y tocar átomos |
 | 🔷 Taller de cristales | 7 experimentos de crecimiento (incluye copos de Reiter y carrera de caras), los 7 sistemas y 13 maclas interactivas |
 | 🌋 ¿Cómo nacen? | Petrogénesis: corte de la Tierra, cámara de magma (serie de Bowen), diagrama de presión y temperatura con 9 facies, y ciclo de las rocas |
 | 🕰️ Línea del tiempo | Columna de capas de 4.567 millones de años, a escala para leer o real, con un reloj de 24 horas y la historia geológica de España |
@@ -25,7 +25,6 @@ Con `npm run tablet`, abre en la tablet la dirección `https://192.168.x.x:5173`
 | 🗺️ Excursiones | Mapa de España con inferencia geológica: qué minerales encajan en cada zona y por qué |
 | 🎮 Juegos | La piedra misteriosa · Construye el átomo · Súper quiz · Caza de elementos |
 | 🏆 Mi colección | Vitrina de minerales ganados en los retos + pegatinas de elementos |
-| 📷 Modo cámara | El cristal o átomo flota sobre la imagen de la cámara |
 
 ## Estructura
 
@@ -61,8 +60,10 @@ Cada `push` a `main` compila y publica en GitHub Pages (ver `.github/workflows/p
 ## Rigor
 
 - Núcleos: isótopo más abundante de cada elemento (o el más estable conocido), con todas sus partículas.
+- Mapa de núcleos y estabilidad: 3.386 núcleos de la Live Chart of Nuclides del OIEA (nds.iaea.org), con su vida media y su forma principal de romperse. Las barras de pegamento y empuje usan la fórmula de Weizsäcker (términos de volumen, superficie y Coulomb).
+- Origen de los elementos: tabla de J. A. Johnson (Science, 2019) y Johnson, Fields y Thompson (2020), simplificada a las fuentes que más aportan. Las etapas de las estrellas son un resumen didáctico.
 - Cuarzo, calcita, hielo Ih y pirita usan posiciones atómicas reales. El azufre está simplificado.
-- Los 23 minerales de `src/data/redes.js` (yeso, aragonito, barita, magnetita, hematites, corindón, olivino, cinabrio, berilo, granate, plata, casiterita, calcopirita, malaquita, azurita, celestina, dolomita, ortosa, moscovita, turmalina, topacio, circón y andalucita) se generan por simetría desde estructuras publicadas (Crystallography Open Database y bibliografía) y se comprobaron midiendo sus distancias de enlace. En la ortosa, el aluminio y el silicio comparten huecos y se dibujan todos como silicio.
+- Los 34 minerales de `src/data/redes.js` (yeso, aragonito, barita, magnetita, hematites, corindón, olivino, cinabrio, berilo, granate, plata, casiterita, calcopirita, malaquita, azurita, celestina, dolomita, ortosa, moscovita, turmalina, topacio, circón, andalucita, uraninita, platino, silvina, scheelita, estibina, molibdenita, apatito, espodumena, cianita, espinela y cromita) se generan por simetría desde estructuras publicadas (Crystallography Open Database y bibliografía) y se comprobaron midiendo sus distancias de enlace. En la ortosa, el aluminio y el silicio comparten huecos y se dibujan todos como silicio.
 - Las maclas de contacto salen de la celda real y su plano de macla (Japón 84,5°, rutilo 114,4°). La inclinación de la albita está exagerada y las estaurolitas usan ángulos redondos.
 - El copo usa el autómata de Reiter; los demás crecimientos son modelos didácticos.
 - Las facies metamórficas, las temperaturas de cristalización y las leyes de mina son valores típicos redondeados.

@@ -182,7 +182,8 @@ export class Visor {
   }
 
   // ---------- ÁTOMO (modelo de Bohr) ----------
-  mostrarAtomo({ protones, neutrones, capas }) {
+  // temblor (0…1): un núcleo inestable tiembla, como si estuviera a punto de romperse.
+  mostrarAtomo({ protones, neutrones, capas, temblor = 0 }) {
     this.limpiar();
     const total = protones + neutrones;
     const nucleo = new THREE.Group();
@@ -208,6 +209,7 @@ export class Visor {
     this.actualizadores.push((dt, t) => {
       nucleo.rotation.y += dt * 0.4;
       nucleo.scale.setScalar(1 + Math.sin(t * 3) * 0.02);
+      if (temblor) nucleo.position.set(...[0, 1, 2].map(() => (Math.random() - 0.5) * temblor * rN * 0.12));
     });
 
     const matE = brillo(COLOR_ELECTRON, 0.9);

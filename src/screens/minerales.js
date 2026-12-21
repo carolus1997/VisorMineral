@@ -44,7 +44,6 @@ export function pantallaMineral(raiz, id) {
           <button class="boton peq destacado" data-accion="piedra">🪨 Ver por fuera</button>
           <button class="boton peq" data-accion="girar">⏸️ Parar giro</button>
           <button class="boton peq" data-accion="celda">🧊 Ver celda</button>
-          <a class="boton peq" href="#camara-${m.id}">📷 En mi mesa</a>
         </div>
       </div>
       <div class="mineral-info">

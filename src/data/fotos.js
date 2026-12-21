@@ -623,5 +623,97 @@ export const FOTOS = {
     "url": "https://commons.wikimedia.org/wiki/File:Andalusite_-_Malacheta,_Minas_Gerais,_Brazil.jpg",
     "w": 600,
     "h": 900
+  },
+  "uraninita": {
+    "autor": "Geomartin",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Pitchblende_schlema-alberoda.JPG",
+    "w": 900,
+    "h": 669,
+    "pie": "Uraninita en forma de racimos (pechblenda), de Sajonia (Alemania). Es radiactiva: solo se mira en el museo."
+  },
+  "platino": {
+    "autor": "Periodictableru",
+    "lic": "CC BY 3.0",
+    "lu": "https://creativecommons.org/licenses/by/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Platinum_crystals.jpg",
+    "w": 900,
+    "h": 631,
+    "pie": "Cristales de platino puro hechos en un laboratorio. En la naturaleza sale en granitos y pepitas grises."
+  },
+  "silvina": {
+    "autor": "Luis Miguel Bugallo Sánchez",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Mineral_Silvina_GDFL105.jpg",
+    "w": 900,
+    "h": 675
+  },
+  "scheelita": {
+    "autor": "Robert M. Lavinsky",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Scheelite-224167.jpg",
+    "w": 600,
+    "h": 422
+  },
+  "estibina": {
+    "autor": "H. Zell",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Antimonit_02.jpg",
+    "w": 705,
+    "h": 900
+  },
+  "molibdenita": {
+    "autor": "Didier Descouens",
+    "lic": "CC BY 3.0",
+    "lu": "https://creativecommons.org/licenses/by/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Molybdenite_quebec2.jpg",
+    "w": 900,
+    "h": 632
+  },
+  "apatito": {
+    "autor": "Thomas Spann",
+    "lic": "CC BY 2.0",
+    "lu": "https://creativecommons.org/licenses/by/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Apatite_on_Siderite_(13156440584).jpg",
+    "w": 900,
+    "h": 645,
+    "pie": "Apatito violeta sobre siderita, de Panasqueira (Portugal)"
+  },
+  "espodumena": {
+    "autor": "Robert M. Lavinsky",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Spodumene-usa59abg.jpg",
+    "w": 524,
+    "h": 800
+  },
+  "cianita": {
+    "autor": "Aelwyn",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Kyanite_crystals.jpg",
+    "w": 900,
+    "h": 675
+  },
+  "espinela": {
+    "autor": "Robert M. Lavinsky",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Calcite-Spinel-dtn37a.jpg",
+    "w": 288,
+    "h": 449,
+    "pie": "Espinela roja sobre mármol, de Mogok (Birmania)"
+  },
+  "cromita": {
+    "autor": "Robert M. Lavinsky",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Chromite-201529.jpg",
+    "w": 366,
+    "h": 350
   }
 };

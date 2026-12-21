@@ -10,7 +10,7 @@ const TRAZOS = {
   reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',
   mando: '<path d="M7 7h10a5 5 0 0 1 4.8 6.2l-.7 3A2.5 2.5 0 0 1 17 17.500L15.500 15h-7L7 17.500a2.500 2.500 0 0 1-4.100-1.300l-.7-3A5 5 0 0 1 7 7zM8 9.500v3M6.500 11h3"/><circle cx="15" cy="12" r=".6"/><circle cx="17.500" cy="10" r=".6"/>',
   trofeo: '<path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.500c0 3 1.500 5 4 5M17 6h3.500c0 3-1.500 5-4 5M12 15v4M8 20h8"/>',
-  camara: '<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/>',
+  estrella: '<path d="M12 3.500l2.500 5.200 5.700.800-4.100 4 1 5.700L12 16.500l-5.100 2.700 1-5.700-4.100-4 5.700-.800z"/><path d="M19 2.500v3M17.500 4h3"/>',
   atomo: '<circle cx="12" cy="12" r="1.600" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.500" ry="3.800"/><ellipse cx="12" cy="12" rx="9.500" ry="3.800" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.500" ry="3.800" transform="rotate(120 12 12)"/>',
   pregunta: '<circle cx="12" cy="12" r="9"/><path d="M9.300 9.500a2.800 2.800 0 1 1 4 2.500c-.9.500-1.300 1-1.300 2M12 17v.1"/>',
   lupa: '<circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/>',
