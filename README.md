@@ -18,7 +18,7 @@ Con `npm run tablet`, abre en la tablet la dirección `https://192.168.x.x:5173`
 |---|---|
 | ⭐ Creación de elementos | Fábricas de estrellas (Big Bang, enana marrón, enana roja, estrella como el Sol, estrella gigante y supernova, enana blanca que explota, choque de estrellas de neutrones y rayos cósmicos), etapa a etapa con los elementos que salen; de dónde viene cada elemento; tabla periódica; y el laboratorio del núcleo, donde se ve por qué hacen falta neutrones |
 | 💎 Minerales 3D | 49 minerales: viaje de la piedra a su red de átomos, girar, separar átomos, ver la celda y tocar átomos |
-| 🔷 Taller de cristales | 7 experimentos de crecimiento (incluye copos de Reiter y carrera de caras), los 7 sistemas y 13 maclas interactivas |
+| 🔷 Taller de cristales | 7 experimentos de crecimiento (incluye copos de Reiter y carrera de caras); cristalizador libre (sustancia, velocidad, concentración, semilla, colorante y días) con vitrina; formas y caras con índices de Miller y 17 hábitos reales; juego de ejes de simetría y espejos, calculados por la propia forma; los 7 sistemas; 13 maclas; y 5 experimentos para hacer en casa con diario de días |
 | 🌋 ¿Cómo nacen? | Petrogénesis: corte de la Tierra, cámara de magma (serie de Bowen), diagrama de presión y temperatura con 9 facies, y ciclo de las rocas |
 | 🕰️ Línea del tiempo | Columna de capas de 4.567 millones de años, a escala para leer o real, con un reloj de 24 horas y la historia geológica de España |
 | ⛏️ Yacimientos | 12 tipos de yacimiento, juego de prospección con sondeos y usos de cada metal |
@@ -65,7 +65,7 @@ Cada `push` a `main` compila y publica en GitHub Pages (ver `.github/workflows/p
 - Cuarzo, calcita, hielo Ih y pirita usan posiciones atómicas reales. El azufre está simplificado.
 - Los 34 minerales de `src/data/redes.js` (yeso, aragonito, barita, magnetita, hematites, corindón, olivino, cinabrio, berilo, granate, plata, casiterita, calcopirita, malaquita, azurita, celestina, dolomita, ortosa, moscovita, turmalina, topacio, circón, andalucita, uraninita, platino, silvina, scheelita, estibina, molibdenita, apatito, espodumena, cianita, espinela y cromita) se generan por simetría desde estructuras publicadas (Crystallography Open Database y bibliografía) y se comprobaron midiendo sus distancias de enlace. En la ortosa, el aluminio y el silicio comparten huecos y se dibujan todos como silicio.
 - Las maclas de contacto salen de la celda real y su plano de macla (Japón 84,5°, rutilo 114,4°). La inclinación de la albita está exagerada y las estaurolitas usan ángulos redondos.
-- El copo usa el autómata de Reiter; los demás crecimientos son modelos didácticos.
+- El copo usa el autómata de Reiter; los demás crecimientos son modelos didácticos. El cristalizador sigue las reglas cualitativas reales (más prisa y más sobresaturación = más cristales y más pequeños; la semilla concentra el crecimiento), no cantidades medidas.
 - Las facies metamórficas, las temperaturas de cristalización y las leyes de mina son valores típicos redondeados.
 
 ## Buscador de excursiones

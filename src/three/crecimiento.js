@@ -2,11 +2,12 @@
 import * as THREE from 'three';
 import { V, caras, poliedro } from './poliedro.js';
 
-/** Material que brilla un poco con el color de cada pieza. */
+/** Material de cristal pulido que brilla un poco con el color de cada pieza. */
 export function materialBloque(opciones = {}) {
-  const mat = new THREE.MeshStandardMaterial({ roughness: 0.75, ...opciones });
+  // Cristal pulido: barniz brillante que refleja la habitación (ver ambiente() en cristal3d.js).
+  const mat = new THREE.MeshPhysicalMaterial({ roughness: 0.16, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06, ior: 1.55, specularIntensity: 1, ...opciones, ...(opciones.roughness !== undefined ? { roughness: Math.min(opciones.roughness, 0.2) } : {}) });
   mat.onBeforeCompile = (s) => {
-    s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * 0.4;');
+    s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * 0.2;');
   };
   return mat;
 }

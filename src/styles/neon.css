@@ -765,3 +765,28 @@ h3 { color: var(--cian); font-size: 1.1rem; }
 .leyenda-cebolla { align-items: center; margin: 8px 0; }
 .leyenda-cebolla .chip { font-size: 0.9rem; min-height: 34px; }
 .leyenda-cebolla .chip i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; }
+/* ---------- Taller: pestañas nuevas ---------- */
+.familias { display: grid; gap: 8px; width: 100%; }
+.deslizador.familia span { display: inline-flex; align-items: center; gap: 6px; min-width: 210px; }
+.deslizador.familia small { color: var(--suave); }
+.punto-color { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; flex: none; }
+.cuenta-caras h3 { margin: 4px 0 6px; }
+.habitos { row-gap: 8px; }
+.habitos .chip { min-height: 40px; font-size: 0.92rem; }
+.pregunta-eje { width: 100%; padding: 12px 14px; border-radius: 16px; background: var(--panel); border: 1px solid #ffffff22; }
+.pregunta-eje p { margin: 0 0 8px; }
+.pregunta-eje .boton { min-width: 56px; font-size: 1.3rem; }
+.svg-cinco { width: 100%; max-width: 420px; display: block; margin: 8px 0; }
+.receta-cristal, .materiales, .lo-que-veras { padding-left: 1.1em; }
+.materiales { list-style: none; padding-left: 0; }
+.materiales label { display: flex; gap: 8px; align-items: center; min-height: 36px; }
+.materiales input { width: 22px; height: 22px; accent-color: var(--lima); }
+.resultado-cristal { padding: 12px 16px; border-radius: 18px; background: var(--panel); border: 2px solid #e1ce81; margin-bottom: 12px; }
+.resultado-cristal h3 { margin-top: 0; color: #e1ce81; }
+.vitrina-cristales { width: 100%; }
+.aviso-cuidado { padding: 10px 14px; border-radius: 14px; background: #e0607a1f; border: 1px solid #e0607a88; }
+.diario { width: 100%; padding: 12px 16px; border-radius: 18px; background: var(--panel); border: 1px solid #ffffff22; }
+.diario h3 { margin-top: 0; }
+.lo-que-veras li.hecho { color: #8fe07c; }
+.lo-que-veras li.hecho::marker { content: '✅ '; }
+@media (max-width: 560px) { .deslizador.familia span { min-width: 0; } }

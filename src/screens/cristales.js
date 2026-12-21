@@ -9,11 +9,17 @@ import { gema } from '../three/formas.js';
 import { foto } from '../ui/fotos.js';
 import { selector } from '../ui/piezas.js';
 import { h, sonar, chispa, confeti, logro, estado } from '../ui/ayudantes.js';
+import { verFormas, verSimetria, verCristalizador, verCasa } from './taller.js';
+import { ambiente } from '../three/cristal3d.js';
 
 const PESTANAS = [
   { id: 'crecer', texto: '🌱 Haz crecer un cristal' },
+  { id: 'cristalizador', texto: '🧪 Cristalizador' },
+  { id: 'formas', texto: '💎 Formas y caras' },
+  { id: 'simetria', texto: '🔄 Simetría' },
   { id: 'sistemas', texto: '📦 Las 7 cajas' },
   { id: 'maclas', texto: '👯 Maclas: cristales gemelos' },
+  { id: 'casa', texto: '🏠 Experimentos en casa' },
 ];
 
 const MODOS = {
@@ -86,8 +92,9 @@ export default function pantallaCristales(raiz, parametro = 'crecer') {
     </section>`);
   raiz.appendChild(p);
   const visor = new Visor(p.querySelector('.escenario'));
+  ambiente(visor);
   const mandos = p.querySelector('.mandos'), info = p.querySelector('.taller-info');
-  ({ crecer: verCrecer, sistemas: verSistemas, maclas: verMaclas })[actual](visor, mandos, info, cual);
+  ({ crecer: verCrecer, sistemas: verSistemas, maclas: verMaclas, formas: verFormas, simetria: verSimetria, cristalizador: verCristalizador, casa: verCasa })[actual](visor, mandos, info, cual);
   return () => visor.destruir();
 }
 
