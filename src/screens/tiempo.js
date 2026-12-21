@@ -6,7 +6,7 @@ import { gema } from '../three/formas.js';
 import { h, sonar, chispaLuego, logro } from '../ui/ayudantes.js';
 import { pestanas } from '../ui/piezas.js';
 import { SERES } from '../data/vida.js';
-import { verVida, verJuego, TABS_TIEMPO } from './tiempoVida.js';
+import { verVida, verJuego, TABS_TIEMPO, imgSer } from './tiempoVida.js';
 
 const hasta = (i) => (i === 0 ? 0 : PERIODOS[i - 1].desde);
 const duracion = (i) => PERIODOS[i].desde - hasta(i);
@@ -157,7 +157,7 @@ function verCapas(raiz, inicial) {
         </div>
         <ol class="hitos">${hitos.map(([ma, t], k) => `<li><i>${k + 1}</i><div><b>Hace ${edadTexto(ma)}</b> <small>🕐 ${hora(ma)}</small><span>${t}</span></div></li>`).join('')}</ol>
         <p class="curiosidad">📍 <b>En España:</b> ${x.espana}</p>
-        ${SERES.some((s) => s.periodo === x.id) ? `<h3>🦴 Quién vivía entonces</h3><div class="capas">${SERES.filter((s) => s.periodo === x.id).map((s) => `<a class="chip enlace" style="--c:${x.c}" href="#tiempo-vida-${s.id}">${s.emoji} ${s.nombre}</a>`).join('')}</div>` : ''}
+        ${SERES.some((s) => s.periodo === x.id) ? `<h3>🦴 Quién vivía entonces</h3><div class="capas">${SERES.filter((s) => s.periodo === x.id).map((s) => `<a class="chip enlace" style="--c:${x.c}" href="#tiempo-vida-${s.id}">${imgSer(s, 'img-ser-chip')} ${s.nombre}</a>`).join('')}</div>` : ''}
         ${x.rocas.length ? `<h3>Rocas de esta época</h3><div class="capas">${x.rocas.map((r) => `<span class="chip" style="--c:${x.c}">${r}</span>`).join('')}</div>` : ''}
         ${x.minerales.length ? `<h3>Minerales que nacieron entonces</h3><div class="capas">${x.minerales.map((m) => porId[m]).filter(Boolean).map((m) => `<a class="chip enlace" style="--c:${m.color}" href="#mineral-${m.id}">${gema(m)} ${m.nombre}</a>`).join('')}</div>` : ''}
         <div class="capas navegar">

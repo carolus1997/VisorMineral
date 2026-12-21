@@ -1,6 +1,7 @@
 // Línea del tiempo: seres vivos de cada época y juegos de ordenar la historia.
 import { PERIODOS, edadTexto } from '../data/tiempo.js';
 import { SERES, serPorId, MOMENTOS, PUZLES } from '../data/vida.js';
+import { IMAGENES_VIDA } from '../data/imagenesVida.js';
 import { pestanas, selector } from '../ui/piezas.js';
 import { h, sonar, chispa, chispaLuego, confeti, logro, sumarGemas, barajar } from '../ui/ayudantes.js';
 
@@ -19,6 +20,20 @@ function cabecera(actual) {
     ${pestanas(TABS_TIEMPO, actual, 'tiempo')}`;
 }
 
+const rutaSer = (id) => `${import.meta.env.BASE_URL}vida/${id}.jpg`;
+/** Reconstrucción del ser (imagen de Wikimedia Commons). */
+export function imgSer(s, clase = 'img-ser') {
+  const im = IMAGENES_VIDA[s.id];
+  return `<img class="${clase}" src="${rutaSer(s.id)}" alt="Reconstrucción de ${s.nombre}" loading="lazy" width="${im?.w || 400}" height="${im?.h || 300}">`;
+}
+/** Imagen grande con su crédito. */
+function figuraSer(s) {
+  const im = IMAGENES_VIDA[s.id];
+  const esFosil = s.id === 'graptolito' || s.id === 'montsechia';
+  return `<figure class="foto foto-ser">${imgSer(s, 'img-ser-grande')}
+    <figcaption>${esFosil ? 'Fósil real' : s.tipo === 'microbio' ? 'Estromatolitos vivos de hoy, en Australia' : 'Reconstrucción'} · ${im.autor} · <a href="${im.fuente}" target="_blank" rel="noopener">${im.licencia}</a></figcaption></figure>`;
+}
+
 /** Dibujo comparando el tamaño de un ser con un niño de 1,2 m. */
 export function comparaTamano(s) {
   const nino = 1.2, alto = 150, mayor = Math.max(nino, s.tam);
@@ -29,7 +44,7 @@ export function comparaTamano(s) {
     <line x1="10" y1="180" x2="330" y2="180" stroke="#ffffff55" stroke-width="2"/>
     <text x="80" y="${180 - tNino * 0.12}" font-size="${tNino}" text-anchor="middle">🧒</text>
     <text x="80" y="196" text-anchor="middle" class="txt">Tú: 1,2 m</text>
-    <text x="235" y="${180 - tSer * 0.12}" font-size="${tSer}" text-anchor="middle">${s.emoji}</text>
+    ${tSer > 12 ? `<image href="${rutaSer(s.id)}" x="${235 - Math.min(150, tSer * ((IMAGENES_VIDA[s.id]?.w || 4) / (IMAGENES_VIDA[s.id]?.h || 3))) / 2}" y="${180 - tSer}" width="${Math.min(150, tSer * ((IMAGENES_VIDA[s.id]?.w || 4) / (IMAGENES_VIDA[s.id]?.h || 3)))}" height="${tSer}" preserveAspectRatio="xMidYMax meet"/>` : `<rect x="231" y="${180 - tSer}" width="8" height="${tSer}" rx="2" fill="#e0c46a"/>`}
     <text x="235" y="196" text-anchor="middle" class="txt">${s.nombre}: ${metros(s.tam)}${diminuto ? ' (¡diminuto!)' : ''}</text>
   </svg>`;
 }
@@ -59,15 +74,16 @@ export function verVida(raiz, cual) {
   let era = null;
   const pintarGaleria = () => {
     const lista = SERES.filter((s) => !era || periodoPorId[s.periodo].era === era).sort((a, b) => b.ma - a.ma);
-    galeria.innerHTML = lista.map((s) => `<button class="tarjeta-ser" data-id="${s.id}" style="--c:${periodoPorId[s.periodo].c}"><span class="emoji">${s.emoji}</span><b>${s.nombre}</b><small>${periodoPorId[s.periodo].nombre}</small>${s.espana ? '<i title="Encontrado en España">📍</i>' : ''}</button>`).join('');
+    galeria.innerHTML = lista.map((s) => `<button class="tarjeta-ser" data-id="${s.id}" style="--c:${periodoPorId[s.periodo].c}">${imgSer(s)}<b>${s.nombre}</b><small>${periodoPorId[s.periodo].nombre}</small>${s.espana ? '<i title="Encontrado en España">📍</i>' : ''}</button>`).join('');
     galeria.querySelectorAll('[data-id]').forEach((b) => (b.onclick = () => { sonar.pop(); mostrar(b.dataset.id, true); }));
   };
   function mostrar(id, bajar = false) {
     const s = serPorId[id], per = periodoPorId[s.periodo];
     galeria.querySelectorAll('[data-id]').forEach((b) => b.classList.toggle('activo', b.dataset.id === id));
     ficha.style.setProperty('--c', per.c);
-    ficha.innerHTML = `<div class="ser-cabeza"><span class="emoji-grande">${s.emoji}</span><div><h2>${s.nombre}</h2>
+    ficha.innerHTML = `<div class="ser-cabeza"><div><h2>${s.nombre}</h2>
         <a class="chip enlace" style="--c:${per.c}" href="#tiempo-${per.id}">${per.icono} ${per.nombre} · hace ${edadTexto(s.ma)}</a></div></div>
+      ${figuraSer(s)}
       <p>${s.texto}</p>
       ${comparaTamano(s)}
       ${s.espana ? `<p class="curiosidad">📍 <b>En España:</b> ${s.espana}</p>` : ''}
@@ -111,7 +127,7 @@ export function verJuego(raiz, cual) {
 
 // Fichas para ordenar: seres y momentos, con su edad.
 const FICHAS = [
-  ...SERES.map((s) => ({ emoji: s.emoji, texto: s.nombre, ma: s.ma })),
+  ...SERES.map((s) => ({ ser: s, emoji: s.emoji, texto: s.nombre, ma: s.ma })),
   ...MOMENTOS.filter((m) => !m.extincion).map((m) => ({ emoji: m.emoji, texto: m.titulo, ma: m.ma })),
 ];
 const NIVELES = [
@@ -148,7 +164,7 @@ function juegoApila(zona) {
     puestas = [];
     res.innerHTML = '';
     pila.innerHTML = '';
-    mesa.innerHTML = fichas.map((f, i) => `<button class="ficha-tiempo" data-i="${i}"><span>${f.emoji}</span>${f.texto}</button>`).join('');
+    mesa.innerHTML = fichas.map((f, i) => `<button class="ficha-tiempo" data-i="${i}">${f.ser ? imgSer(f.ser) : `<span>${f.emoji}</span>`}${f.texto}</button>`).join('');
     mesa.querySelectorAll('[data-i]').forEach((b) => (b.onclick = () => poner(+b.dataset.i, b)));
   }
   function poner(i, b) {
@@ -157,7 +173,7 @@ function juegoApila(zona) {
     puestas.push(i);
     b.disabled = true;
     const f = fichas[i];
-    pila.insertAdjacentHTML('afterbegin', `<div class="capa-pila" data-i="${i}"><span>${f.emoji}</span>${f.texto}</div>`);
+    pila.insertAdjacentHTML('afterbegin', `<div class="capa-pila" data-i="${i}">${f.ser ? imgSer(f.ser) : `<span>${f.emoji}</span>`}${f.texto}</div>`);
     if (puestas.length === fichas.length) comprobar();
   }
   function comprobar() {
@@ -206,7 +222,7 @@ function juegoEpoca(zona) {
     const todas = dificil ? PERIODOS.map((x) => x.nombre) : ERAS;
     const opciones = barajar([correcta, ...barajar(todas.filter((x) => x !== correcta)).slice(0, dificil ? 3 : 2)]);
     marcador.textContent = `Pregunta ${ronda + 1} de ${preguntas.length} · ✅ ${aciertos}`;
-    caja.innerHTML = `<div class="ser-pregunta"><span class="emoji-grande">${s.emoji}</span><div><h2>${s.nombre}</h2><p>${s.texto}</p></div></div>
+    caja.innerHTML = `<div class="ser-pregunta">${imgSer(s, 'img-ser-media')}<div><h2>${s.nombre}</h2><p>${s.texto}</p></div></div>
       <p><b>¿En qué ${dificil ? 'periodo' : 'era'} vivió?</b></p>
       <div class="capas">${opciones.map((o) => `<button class="boton" data-o="${o}">${o}</button>`).join('')}</div>`;
     caja.querySelectorAll('[data-o]').forEach((b) => (b.onclick = () => {

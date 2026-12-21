@@ -809,7 +809,8 @@ h3 { color: var(--cian); font-size: 1.1rem; }
 .vida-cuerpo { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px; align-items: start; }
 .galeria-seres { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin-top: 12px; }
 .tarjeta-ser { --c: #a9b8e8; position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border-radius: 16px; background: color-mix(in srgb, var(--c) 12%, #141a2b); border: 2px solid color-mix(in srgb, var(--c) 55%, transparent); min-height: 112px; }
-.tarjeta-ser .emoji { font-size: 2.2rem; }
+.img-ser { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 10px; background: #0d1220; }
+.tarjeta-ser { padding: 6px 6px 8px; }
 .tarjeta-ser b { font-size: 0.9rem; text-align: center; line-height: 1.15; }
 .tarjeta-ser small { color: var(--suave); font-size: 0.75rem; }
 .tarjeta-ser i { position: absolute; top: 4px; right: 6px; font-style: normal; font-size: 0.8rem; }
@@ -818,6 +819,13 @@ h3 { color: var(--cian); font-size: 1.1rem; }
 .ser-cabeza, .ser-pregunta { display: flex; gap: 14px; align-items: center; }
 .ser-cabeza h2, .ser-pregunta h2 { margin: 0 0 6px; }
 .emoji-grande { font-size: 4rem; line-height: 1; }
+.foto-ser { margin: 8px 0; }
+.img-ser-grande { width: 100%; height: auto; max-height: 340px; object-fit: contain; display: block; background: #0d1220; }
+.img-ser-media { width: 160px; height: 120px; object-fit: cover; border-radius: 12px; flex: none; }
+.img-ser-chip { width: 30px; height: 22px; object-fit: cover; border-radius: 5px; vertical-align: middle; }
+.ficha-tiempo .img-ser { width: 110px; }
+.capa-pila .img-ser { width: 56px; flex: none; }
+@media (max-width: 520px) { .ser-pregunta { flex-direction: column; align-items: flex-start; } .img-ser-media { width: 100%; height: auto; aspect-ratio: 4 / 3; } }
 .compara { width: 100%; max-width: 420px; display: block; margin: 6px 0; }
 .compara .txt { fill: var(--suave); font: 500 12px var(--fuente); }
 .momentos { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; border-left: 4px solid #ffffff22; }

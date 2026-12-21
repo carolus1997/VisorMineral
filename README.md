@@ -37,6 +37,7 @@ src/
   data/tiempo.js        periodos geológicos, hitos y rocas de España
   data/yacimientos.js   tipos de yacimiento, objetos y leyes
   data/fotos.js         autor y licencia de cada foto
+  data/imagenesVida.js  autor y licencia de cada reconstrucción de seres vivos
   three/nucleo.js       empaquetado de protones y neutrones
   three/escenas.js      crecimiento por bloques y sistemas
   three/crecimiento.js  espiral, copo de nieve y carrera de caras
@@ -84,3 +85,5 @@ Fuentes: © IGME-CSIC, © Instituto Geográfico Nacional (CC BY 4.0) y Agencia E
 ## Fotos
 
 Proceden de Wikimedia Commons y se han reducido de tamaño. Cada una conserva su propia licencia; autor y enlace en `src/data/fotos.js` y bajo cada foto en la web.
+
+Las reconstrucciones de los seres vivos de la línea del tiempo (`public/vida/`) también son de Wikimedia Commons, con licencias libres (CC BY, CC BY-SA, CC0 o dominio público). Autor y enlace en `src/data/imagenesVida.js` y bajo cada imagen en la web. Los graptolitos y Montsechia se muestran como fósil real porque no hay reconstrucciones libres.
