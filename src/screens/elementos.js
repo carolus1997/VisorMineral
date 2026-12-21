@@ -8,6 +8,8 @@ import { crearTabla } from './tabla.js';
 import { abrirElemento, EXPLICA } from '../ui/fichaElemento.js';
 import { pestanas, selector } from '../ui/piezas.js';
 import { Visor, COLOR_PROTON, COLOR_NEUTRON } from '../three/visor.js';
+import { mostrarEtapa, nombreCapa } from '../three/estrellas.js';
+import * as THREE from 'three';
 import { h, sonar, chispa, chispaLuego, logro, plural } from '../ui/ayudantes.js';
 
 const PESTANAS = [
@@ -33,84 +35,6 @@ export default function pantallaElementos(raiz, param = '') {
   return { '': () => verEstrellas(zona, estrella || 'sol'), origen: () => verOrigen(zona), tabla: () => verTabla(zona), nucleo: () => verNucleo(zona, resto) }[actual]();
 }
 
-// ------------------------------------------------------------------
-// Dibujo de cada etapa (SVG)
-// ------------------------------------------------------------------
-const FONDO = Array.from({ length: 46 }, (_, i) => `<circle cx="${(i * 173) % 400}" cy="${(i * 89) % 300}" r="${0.6 + (i % 3) * 0.45}" opacity=".${3 + (i % 6)}"/>`).join('');
-
-function dibujo(e) {
-  const R = 26 + e.tam * 104, c = e.color;
-  const brillo = (r, color, id) => `<radialGradient id="${id}"><stop stop-color="#fff"/><stop offset=".35" stop-color="${color}"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient><circle cx="200" cy="150" r="${r}" fill="url(#${id})"/>`;
-  let d = '';
-  switch (e.forma) {
-    case 'bigbang':
-      d = `${brillo(R * 1.1, c, 'g1')}<g class="chispas">${Array.from({ length: 36 }, (_, i) => {
-        const a = (i * 137.5 * Math.PI) / 180;
-        return `<circle cx="200" cy="150" r="${2 + (i % 3)}" fill="${['#dc6a87', '#838ee2', '#54cfd7'][i % 3]}" style="--dx:${(Math.cos(a) * (80 + (i % 5) * 22)).toFixed(0)}px;--dy:${(Math.sin(a) * (60 + (i % 5) * 16)).toFixed(0)}px;animation-delay:${(-i * 0.09).toFixed(2)}s"/>`;
-      }).join('')}</g>`;
-      break;
-    case 'nube':
-      d = `<filter id="difu"><feGaussianBlur stdDeviation="9"/></filter><g filter="url(#difu)" class="late">${[[0, 0, 1], [-22, 10, 0.7], [20, -8, 0.75], [8, 18, 0.6]].map(([x, y, s]) => `<circle cx="${200 + x}" cy="${150 + y}" r="${R * s}" fill="${c}" opacity=".55"/>`).join('')}</g>`;
-      break;
-    case 'estrella':
-      d = `${brillo(R * 1.7, c, 'g1')}<circle class="late" cx="200" cy="150" r="${R}" fill="${c}"/>`;
-      break;
-    case 'cebolla': {
-      const capas = e.capas, paso = R / capas.length;
-      d = `${brillo(R * 1.45, capas[0][1], 'g1')}<g class="${e.colapso ? 'colapso' : 'late'}">${capas.map(([s, col], i) => {
-        const r = R - i * paso;
-        return `<circle cx="200" cy="150" r="${r}" fill="${col}" stroke="#0d1220" stroke-opacity=".35" stroke-width="2"/>`;
-      }).join('')}</g>${capas.map(([s], i) => {
-        const r = R - (i + 0.5) * paso;
-        return `<text x="200" y="${150 - r + 5}" text-anchor="middle" class="rotulo-capa">${s}</text>`;
-      }).join('')}`;
-      if (e.humo) d += `<g class="humo-estrella">${[0, 1, 2, 3, 4, 5].map((i) => `<circle cx="${200 + Math.cos(i) * R}" cy="${150 + Math.sin(i) * R}" r="14" fill="${c}" style="animation-delay:${-i * 0.6}s"/>`).join('')}</g>`;
-      if (e.colapso) d += `<g class="flechas-dentro" stroke="#fff" stroke-width="3" fill="none">${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
-        const a = (i * Math.PI) / 4, x = 200 + Math.cos(a) * 48, y = 150 + Math.sin(a) * 48, x2 = 200 + Math.cos(a) * 26, y2 = 150 + Math.sin(a) * 26;
-        return `<path d="M${x.toFixed(1)} ${y.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}" marker-end="url(#punta)"/>`;
-      }).join('')}</g><defs><marker id="punta" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>`;
-      break;
-    }
-    case 'estallido':
-      d = `${brillo(150, c, 'g1')}<g class="rayos-estallido" stroke="${c}" stroke-width="3">${Array.from({ length: 24 }, (_, i) => {
-        const a = (i * 15 * Math.PI) / 180, r1 = 40, r2 = 120 + (i % 3) * 25;
-        return `<line x1="${(200 + Math.cos(a) * r1).toFixed(1)}" y1="${(150 + Math.sin(a) * r1).toFixed(1)}" x2="${(200 + Math.cos(a) * r2).toFixed(1)}" y2="${(150 + Math.sin(a) * r2).toFixed(1)}"/>`;
-      }).join('')}</g><circle class="onda" cx="200" cy="150" r="30" fill="none" stroke="#fff" stroke-width="4"/><circle cx="200" cy="150" r="22" fill="#fff"/>`;
-      break;
-    case 'nebulosa':
-      d = `<filter id="difu"><feGaussianBlur stdDeviation="4"/></filter><g filter="url(#difu)" class="gira-lento">
-        <ellipse cx="200" cy="150" rx="120" ry="84" fill="none" stroke="#e8897a" stroke-width="22" opacity=".55"/>
-        <ellipse cx="200" cy="150" rx="92" ry="64" fill="none" stroke="${c}" stroke-width="20" opacity=".65"/>
-        <ellipse cx="200" cy="150" rx="58" ry="40" fill="#54cfd7" opacity=".18"/></g>${brillo(16, '#e8f0ff', 'g1')}<circle cx="200" cy="150" r="5" fill="#fff"/>`;
-      break;
-    case 'enana':
-      d = `${brillo(R * (e.brillo ? 3.2 : 2.2), c, 'g1')}<circle class="${e.brillo ? 'late fuerte' : ''}" cx="200" cy="150" r="${R * 0.6}" fill="${c}"/>`;
-      break;
-    case 'pareja':
-      d = e.neutrones
-        ? `<g class="orbita">${brillo(26, c, 'g1').replace('cx="200"', 'cx="150"')}<circle cx="150" cy="150" r="9" fill="#fff"/>${brillo(26, c, 'g2').replace('cx="200"', 'cx="250"')}<circle cx="250" cy="150" r="9" fill="#fff"/></g>
-           <g fill="none" stroke="${c}" stroke-opacity=".5" stroke-width="2">${[60, 80, 100].map((r) => `<circle cx="200" cy="150" r="${r}" stroke-dasharray="4 8"/>`).join('')}</g>`
-        : `<g class="orbita"><circle cx="130" cy="150" r="70" fill="#e8604a" opacity=".85"/>${brillo(30, '#e8f0ff', 'g1').replace('cx="200"', 'cx="285"')}<circle cx="285" cy="150" r="8" fill="#fff"/>
-           <path d="M196 140 Q250 120 280 146" fill="none" stroke="#e8a04a" stroke-width="6" stroke-linecap="round" class="chorro"/></g>`;
-      break;
-    case 'choque':
-      d = `${brillo(130, c, 'g1')}<g class="chispas">${Array.from({ length: 40 }, (_, i) => {
-        const a = (i * 137.5 * Math.PI) / 180;
-        return `<circle cx="200" cy="150" r="3" fill="${COLOR_NEUTRON}" style="--dx:${(Math.cos(a) * (90 + (i % 5) * 20)).toFixed(0)}px;--dy:${(Math.sin(a) * (70 + (i % 5) * 14)).toFixed(0)}px;animation-delay:${(-i * 0.07).toFixed(2)}s"/>`;
-      }).join('')}</g><circle cx="200" cy="150" r="16" fill="#fff"/>`;
-      break;
-    case 'rayos':
-      d = `<g class="balas" stroke="${c}" stroke-width="3" stroke-linecap="round">${[0, 1, 2, 3].map((i) => `<line x1="${-60 + i * 10}" y1="${60 + i * 50}" x2="${-10 + i * 10}" y2="${80 + i * 50}" style="animation-delay:${-i * 0.5}s"/>`).join('')}</g>
-        <g class="nucleo-roto">${[[0, 0, 1], [12, 4, 0], [-8, 10, 1], [6, -12, 0], [-10, -6, 0], [14, 14, 1]].map(([x, y, pr], i) => `<circle cx="${250 + x}" cy="${150 + y}" r="8" fill="${pr ? COLOR_PROTON : COLOR_NEUTRON}" style="--i:${i}"/>`).join('')}</g>`;
-      break;
-    case 'agujero':
-      d = `<ellipse cx="200" cy="150" rx="90" ry="22" fill="none" stroke="${c}" stroke-width="10" opacity=".7" class="late"/>${brillo(50, c, 'g1')}<circle cx="200" cy="150" r="20" fill="#05030d" stroke="${c}" stroke-width="2"/>
-        <path d="M200 30 L200 120 M200 180 L200 270" stroke="#9fd0ff" stroke-width="4" opacity=".6" class="late"/>`;
-      break;
-  }
-  return `<svg viewBox="0 0 400 300" class="dibujo-estrella" role="img" aria-label="${e.nombre}"><rect width="400" height="300" fill="#070a16"/><g fill="#dbe8ff">${FONDO}</g>${d}</svg>`;
-}
-
 // Fichita de una partícula o de un elemento en una reacción.
 const ficha = (s) => {
   if (s === 'p') return `<span class="part" style="--c:${COLOR_PROTON}" title="protón">p</span>`;
@@ -128,7 +52,7 @@ function verEstrellas(zona, inicial) {
       <div class="elige-estrella"></div>
       <div class="fabrica">
         <div class="fabrica-dibujo">
-          <div class="marco-dibujo"></div>
+          <div class="escenario escena-estrella" id="escena-estrella"><div class="pista">🤏 Gira y acerca · 👆 Toca las capas</div></div>
           <div class="pasos-etapa"></div>
         </div>
         <div class="fabrica-texto"></div>
@@ -143,11 +67,16 @@ function verEstrellas(zona, inicial) {
   tabla.classList.add('mini');
   p.querySelector('.tabla-marco').append(tabla);
   const baldosas = [...tabla.querySelectorAll('.baldosa')];
+  const visor = new Visor(p.querySelector('#escena-estrella'), {
+    alTocar: (d) => { if (d.tipo === 'capa') { sonar.pop(); chispa(`Esta capa es de ${nombreCapa(d.capa)}. ${d.capa === 'H' ? 'Es la de fuera: el combustible que aún no se ha quemado.' : d.capa === 'Fe' ? 'El hierro es el final: juntarlo ya no da energía.' : 'Aquí se fabrican elementos nuevos.'}`); } },
+  });
+  visor.escena.background = new THREE.Color('#03040b');
+  visor.bloom.strength = 0.6; visor.bloom.radius = 0.5; visor.bloom.threshold = 0.72;
 
   let est = null, etapa = 0;
   function pintar() {
     const e = est.etapas[etapa];
-    p.querySelector('.marco-dibujo').innerHTML = dibujo(e);
+    mostrarEtapa(visor, e, est.id);
     p.querySelector('.pasos-etapa').innerHTML = `
       <button class="boton redondo" data-d="-1" aria-label="Etapa anterior" ${etapa ? '' : 'disabled'}>◀</button>
       <div class="puntos-etapa">${est.etapas.map((x, i) => `<button class="${i === etapa ? 'activo' : ''} ${i < etapa ? 'pasado' : ''}" data-i="${i}" aria-label="${x.nombre}"></button>`).join('')}</div>
@@ -159,6 +88,7 @@ function verEstrellas(zona, inicial) {
       <div class="capas">${est.masa ? `<span class="chip" style="--c:#8ba1e4">⚖️ ${est.masa}</span>` : ''}<span class="chip" style="--c:#daa660">⏳ ${est.vida}</span></div>
       <h3>Etapa ${etapa + 1} de ${est.etapas.length}: ${e.nombre}</h3>
       <p>${e.texto}</p>
+      ${e.capas ? `<div class="capas leyenda-cebolla"><span class="rotulo">Capas, de fuera a dentro:</span>${e.capas.map(([sim, col]) => `<span class="chip" style="--c:${col}"><i style="background:${col}"></i>${nombreCapa(sim)}</span>`).join('')}</div>` : ''}
       ${e.reaccion ? `<div class="reaccion" aria-label="Reacción">${e.reaccion[0].map(ficha).join('<i>+</i>')}<i>→</i>${e.reaccion[1].map(ficha).join('<i>+</i>')}</div>` : ''}
       ${nuevos.length ? `<p class="nuevos-texto">✨ ${nuevos.length === 1 ? 'Sale un elemento nuevo' : `Salen ${nuevos.length} elementos`}: ${nuevos.slice(0, 8).map((z) => porZ(z).nombre).join(', ')}${nuevos.length > 8 ? '…' : '.'}</p>` : '<p class="nuevos-texto">En esta etapa no sale ningún elemento nuevo.</p>'}`;
     const antes = new Set(est.etapas.slice(0, etapa).flatMap((x) => x.nuevos));
@@ -187,6 +117,7 @@ function verEstrellas(zona, inicial) {
   p.querySelector('.elige-estrella').append(sel);
   sel.empezar();
   chispaLuego(500, 'Elige una estrella y pulsa ▶ para ver su vida. ¡Mira qué elementos se encienden en la tabla!');
+  return () => visor.destruir();
 }
 
 // ------------------------------------------------------------------

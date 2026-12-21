@@ -697,8 +697,7 @@ h3 { color: var(--cian); font-size: 1.1rem; }
 /* ---------- Creación de elementos ---------- */
 .elige-estrella .fila-opciones { margin-bottom: 14px; }
 .fabrica { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
-.marco-dibujo { border-radius: 22px; overflow: hidden; border: 2px solid #ffffff1f; background: #070a16; }
-.dibujo-estrella { display: block; width: 100%; height: auto; }
+.escena-estrella { height: min(56vh, 480px); min-height: 300px; }
 .pasos-etapa { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; }
 .puntos-etapa { display: flex; gap: 10px; }
 .puntos-etapa button { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #a9b8e8; background: transparent; padding: 0; }
@@ -720,30 +719,6 @@ h3 { color: var(--cian); font-size: 1.1rem; }
 .tabla.mini .baldosa.brilla { animation: brillar-suave 0.9s infinite alternate; background: color-mix(in srgb, var(--c) 45%, #141a2b); }
 @keyframes brillar-suave { to { box-shadow: 0 0 8px var(--c), 0 0 14px var(--c); } }
 .resumen-estrella { margin-top: 14px; }
-.rotulo-capa { font: 700 15px var(--fuente); fill: #0d1220; }
-.dibujo-estrella .late { animation: latir 2.6s ease-in-out infinite; transform-origin: 200px 150px; }
-.dibujo-estrella .late.fuerte { animation-duration: 0.8s; }
-@keyframes latir { 50% { transform: scale(1.04); opacity: 0.92; } }
-.dibujo-estrella .colapso { animation: hundir 1.6s ease-in infinite; transform-origin: 200px 150px; }
-@keyframes hundir { 0%, 30% { transform: scale(1); } 100% { transform: scale(0.82); } }
-.dibujo-estrella .chispas circle { animation: salir 2.4s linear infinite; }
-@keyframes salir { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
-.dibujo-estrella .humo-estrella circle { animation: humo-e 3.6s ease-out infinite; transform-origin: 200px 150px; opacity: 0; }
-@keyframes humo-e { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(1.35); opacity: 0; } }
-.dibujo-estrella .onda { animation: onda 1.8s ease-out infinite; transform-origin: 200px 150px; }
-@keyframes onda { from { transform: scale(1); opacity: 1; } to { transform: scale(5); opacity: 0; } }
-.dibujo-estrella .rayos-estallido { animation: latir 0.9s ease-in-out infinite; transform-origin: 200px 150px; }
-.dibujo-estrella .gira-lento { animation: girar-e 40s linear infinite; transform-origin: 200px 150px; }
-.dibujo-estrella .orbita { animation: girar-e 6s linear infinite; transform-origin: 200px 150px; }
-@keyframes girar-e { to { transform: rotate(360deg); } }
-.dibujo-estrella .chorro { stroke-dasharray: 8 10; animation: chorro 0.8s linear infinite; }
-@keyframes chorro { to { stroke-dashoffset: -36; } }
-.dibujo-estrella .balas line { animation: bala 2s linear infinite; }
-@keyframes bala { from { transform: translate(0, 0); } to { transform: translate(470px, 90px); } }
-.dibujo-estrella .nucleo-roto circle { animation: romper 2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-.dibujo-estrella .nucleo-roto circle:nth-child(odd) { --sx: 40px; --sy: -30px; }
-.dibujo-estrella .nucleo-roto circle:nth-child(even) { --sx: 50px; --sy: 34px; }
-@keyframes romper { 0%, 45% { transform: translate(0, 0); } 100% { transform: translate(var(--sx), var(--sy)); opacity: 0.2; } }
 .origen-ficha { --c: var(--cian); margin-top: 16px; padding: 16px 18px; border-radius: 20px; background: var(--panel); border: 2px solid color-mix(in srgb, var(--c) 60%, transparent); }
 .origen-ficha .ficha-cabeza { display: flex; gap: 16px; align-items: center; }
 .origen-ficha h2 { margin: 0; }
@@ -787,3 +762,6 @@ h3 { color: var(--cian); font-size: 1.1rem; }
   .elige-estrella .fila-opciones { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
   .elige-estrella .chip { flex: none; }
 }
+.leyenda-cebolla { align-items: center; margin: 8px 0; }
+.leyenda-cebolla .chip { font-size: 0.9rem; min-height: 34px; }
+.leyenda-cebolla .chip i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; }
