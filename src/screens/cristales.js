@@ -76,7 +76,8 @@ const MODOS = {
 const COPO_NOMBRES = { placa: '🔷 Placa', estrella: '⭐ Estrella', helecho: '🌿 Helecho' };
 
 export default function pantallaCristales(raiz, parametro = 'crecer') {
-  const [pest, cual] = parametro.split('-');
+  const [pest, ...resto] = parametro.split('-');
+  const cual = resto.join('-') || undefined;
   const actual = PESTANAS.some((x) => x.id === pest) ? pest : 'crecer';
   const p = h(`
     <section class="pantalla">
