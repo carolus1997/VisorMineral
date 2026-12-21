@@ -634,13 +634,13 @@ export const FOTOS = {
     "pie": "Uraninita en forma de racimos (pechblenda), de Sajonia (Alemania). Es radiactiva: solo se mira en el museo."
   },
   "platino": {
-    "autor": "Periodictableru",
-    "lic": "CC BY 3.0",
-    "lu": "https://creativecommons.org/licenses/by/3.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Platinum_crystals.jpg",
-    "w": 900,
-    "h": 631,
-    "pie": "Cristales de platino puro hechos en un laboratorio. En la naturaleza sale en granitos y pepitas grises."
+    "autor": "Robert M. Lavinsky",
+    "lic": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Platinum-t06-92a.jpg",
+    "w": 600,
+    "h": 590,
+    "pie": "Cristal natural de platino con forma de cubo, del macizo de Kondyor (Rusia)"
   },
   "silvina": {
     "autor": "Luis Miguel Bugallo Sánchez",
