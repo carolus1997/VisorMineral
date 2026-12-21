@@ -805,3 +805,55 @@ h3 { color: var(--cian); font-size: 1.1rem; }
 .herramienta[disabled] { opacity: 0.45; }
 .decidir { margin: 10px 0; }
 .decidir p { margin: 0 0 8px; }
+/* ---------- Línea del tiempo: seres vivos y juegos ---------- */
+.vida-cuerpo { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.galeria-seres { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin-top: 12px; }
+.tarjeta-ser { --c: #a9b8e8; position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border-radius: 16px; background: color-mix(in srgb, var(--c) 12%, #141a2b); border: 2px solid color-mix(in srgb, var(--c) 55%, transparent); min-height: 112px; }
+.tarjeta-ser .emoji { font-size: 2.2rem; }
+.tarjeta-ser b { font-size: 0.9rem; text-align: center; line-height: 1.15; }
+.tarjeta-ser small { color: var(--suave); font-size: 0.75rem; }
+.tarjeta-ser i { position: absolute; top: 4px; right: 6px; font-style: normal; font-size: 0.8rem; }
+.tarjeta-ser.activo { border-color: #fff; box-shadow: 0 0 8px var(--c); }
+.ser-ficha { position: sticky; top: 84px; }
+.ser-cabeza, .ser-pregunta { display: flex; gap: 14px; align-items: center; }
+.ser-cabeza h2, .ser-pregunta h2 { margin: 0 0 6px; }
+.emoji-grande { font-size: 4rem; line-height: 1; }
+.compara { width: 100%; max-width: 420px; display: block; margin: 6px 0; }
+.compara .txt { fill: var(--suave); font: 500 12px var(--fuente); }
+.momentos { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; border-left: 4px solid #ffffff22; }
+.momentos li { --c: #a9b8e8; display: flex; gap: 12px; align-items: flex-start; padding: 10px 14px; margin-left: 12px; border-radius: 14px; background: var(--panel); border-left: 6px solid var(--c); }
+.momentos li .emoji { font-size: 1.8rem; }
+.momentos li small { color: var(--suave); display: block; }
+.momentos li p { margin: 2px 0 0; color: var(--suave); }
+.momentos li.extincion { background: #e0607a1c; border: 1px solid #e0607a66; border-left: 6px solid #e0607a; }
+.modos-juego { margin-bottom: 14px; }
+.apila-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 12px; }
+.mesa-fichas { display: flex; flex-wrap: wrap; gap: 10px; }
+.ficha-tiempo { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px; min-width: 120px; border-radius: 16px; background: var(--panel); border: 2px solid #e0c46a88; font-size: 0.95rem; }
+.ficha-tiempo span { font-size: 2rem; }
+.ficha-tiempo[disabled] { opacity: 0.3; }
+.pila-capas { border-radius: 18px; overflow: hidden; border: 2px solid #ffffff22; }
+.pila-hoy, .pila-fondo { padding: 6px 12px; font-size: 0.85rem; color: var(--suave); background: #1a2440; }
+.pila { display: flex; flex-direction: column; min-height: 180px; background: repeating-linear-gradient(0deg, #2a3350 0 36px, #26304a 36px 72px); }
+.capa-pila { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 2px solid #0d1220; background: #3a4566; animation: aparecer 0.3s; }
+.capa-pila span { font-size: 1.6rem; }
+.capa-pila small { margin-left: auto; color: var(--suave); }
+.capa-pila.bien { background: #3e6a46; }
+.capa-pila.mal { background: #7a3a48; }
+.resultado-apila { margin-top: 12px; }
+.pregunta-epoca .boton.acierto { --c: #70d95c; background: #70d95c33; }
+.pregunta-epoca .boton.fallo { --c: #e0607a; background: #e0607a33; }
+.detective-cuerpo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; margin-top: 12px; }
+.corte-puzle { width: 100%; display: block; border-radius: 16px; border: 2px solid #ffffff22; }
+.corte-puzle .letra { cursor: pointer; }
+.corte-puzle .letra circle { fill: #0d1220dd; stroke: #fff; stroke-width: 2; }
+.corte-puzle .letra text { fill: #fff; font: 700 17px var(--fuente); }
+.corte-puzle .letra.tocada circle { fill: #e0c46a; }
+.corte-puzle .letra.tocada text { fill: #0d1220; }
+.corte-puzle .letra .num { fill: #e0c46a; font-size: 12px; }
+.orden-letras { font-size: 1.4rem; font-weight: 700; letter-spacing: 2px; }
+.reglas-rocas { padding-left: 1.1em; }
+@media (max-width: 900px) {
+  .vida-cuerpo, .apila-cuerpo, .detective-cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .ser-ficha { position: static; }
+}

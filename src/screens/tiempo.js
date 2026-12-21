@@ -4,6 +4,9 @@ import { PERIODOS, EDAD_TIERRA, hora, edadTexto } from '../data/tiempo.js';
 import { porId } from '../data/minerales.js';
 import { gema } from '../three/formas.js';
 import { h, sonar, chispaLuego, logro } from '../ui/ayudantes.js';
+import { pestanas } from '../ui/piezas.js';
+import { SERES } from '../data/vida.js';
+import { verVida, verJuego, TABS_TIEMPO } from './tiempoVida.js';
 
 const hasta = (i) => (i === 0 ? 0 : PERIODOS[i - 1].desde);
 const duracion = (i) => PERIODOS[i].desde - hasta(i);
@@ -23,13 +26,21 @@ const sector = (de, a, r1, r2, inicio, fin) => {
   return `M${x1} ${y1}A${r2} ${r2} 0 ${g} 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 ${g} 0 ${x4} ${y4}Z`;
 };
 
-export default function pantallaTiempo(raiz, inicial) {
+export default function pantallaTiempo(raiz, param = '') {
+  const [a, ...r] = param.split('-');
+  if (a === 'vida') return verVida(raiz, r.join('-'));
+  if (a === 'juego') return verJuego(raiz, r.join('-'));
+  return verCapas(raiz, param);
+}
+
+function verCapas(raiz, inicial) {
   let real = false, actual = PERIODOS.findIndex((p) => p.id === inicial);
   if (actual < 0) actual = 0;
   const p = h(`
     <section class="pantalla tiempo">
       <h1 class="titulo-neon">La línea del tiempo de las rocas</h1>
       <p class="subtitulo">Las rocas se apilan como las hojas de un libro: las de abajo son las más antiguas. ¡Excava y lee la historia de la Tierra!</p>
+      ${pestanas(TABS_TIEMPO, '', 'tiempo')}
       <div class="tiempo-cuerpo">
         <div class="columna-marco">
           <div class="capas escalas"><button class="chip activo" data-escala="dibujo" aria-pressed="true">📚 Para leer</button><button class="chip" data-escala="real" aria-pressed="false">📏 A escala real</button></div>
@@ -146,6 +157,7 @@ export default function pantallaTiempo(raiz, inicial) {
         </div>
         <ol class="hitos">${hitos.map(([ma, t], k) => `<li><i>${k + 1}</i><div><b>Hace ${edadTexto(ma)}</b> <small>🕐 ${hora(ma)}</small><span>${t}</span></div></li>`).join('')}</ol>
         <p class="curiosidad">📍 <b>En España:</b> ${x.espana}</p>
+        ${SERES.some((s) => s.periodo === x.id) ? `<h3>🦴 Quién vivía entonces</h3><div class="capas">${SERES.filter((s) => s.periodo === x.id).map((s) => `<a class="chip enlace" style="--c:${x.c}" href="#tiempo-vida-${s.id}">${s.emoji} ${s.nombre}</a>`).join('')}</div>` : ''}
         ${x.rocas.length ? `<h3>Rocas de esta época</h3><div class="capas">${x.rocas.map((r) => `<span class="chip" style="--c:${x.c}">${r}</span>`).join('')}</div>` : ''}
         ${x.minerales.length ? `<h3>Minerales que nacieron entonces</h3><div class="capas">${x.minerales.map((m) => porId[m]).filter(Boolean).map((m) => `<a class="chip enlace" style="--c:${m.color}" href="#mineral-${m.id}">${gema(m)} ${m.nombre}</a>`).join('')}</div>` : ''}
         <div class="capas navegar">
