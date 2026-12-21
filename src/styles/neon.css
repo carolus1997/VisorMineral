@@ -790,3 +790,18 @@ h3 { color: var(--cian); font-size: 1.1rem; }
 .lo-que-veras li.hecho { color: #8fe07c; }
 .lo-que-veras li.hecho::marker { content: '✅ '; }
 @media (max-width: 560px) { .deslizador.familia span { min-width: 0; } }
+/* ---------- Yacimientos 3D y juego ---------- */
+.bloque-col { display: grid; gap: 10px; align-content: start; }
+.bloque-escena { height: min(52vh, 480px); min-height: 300px; }
+.leyenda-bloque .chip { font-size: 0.85rem; min-height: 32px; }
+.entorno-caja { padding: 12px 16px; border-radius: 16px; background: #5f8a4a22; border: 1px solid #7fc98f88; margin: 10px 0; }
+.entorno-caja h3 { margin-top: 0; color: #8fe07c; }
+.casos-minas { margin-top: 28px; }
+.casos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.caso { padding: 14px 16px; border-radius: 18px; background: var(--panel); border: 1px solid #ffffff22; }
+.caso p { margin: 6px 0 0; color: var(--suave); }
+.niveles { margin-bottom: 10px; }
+.herramientas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.herramienta[disabled] { opacity: 0.45; }
+.decidir { margin: 10px 0; }
+.decidir p { margin: 0 0 8px; }

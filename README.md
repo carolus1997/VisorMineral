@@ -21,7 +21,7 @@ Con `npm run tablet`, abre en la tablet la dirección `https://192.168.x.x:5173`
 | 🔷 Taller de cristales | 7 experimentos de crecimiento (incluye copos de Reiter y carrera de caras); cristalizador libre (sustancia, velocidad, concentración, semilla, colorante y días) con vitrina; formas y caras con índices de Miller y 17 hábitos reales; juego de ejes de simetría y espejos, calculados por la propia forma; los 7 sistemas; 13 maclas; y 5 experimentos para hacer en casa con diario de días |
 | 🌋 ¿Cómo nacen? | Petrogénesis: corte de la Tierra, cámara de magma (serie de Bowen), diagrama de presión y temperatura con 9 facies, y ciclo de las rocas |
 | 🕰️ Línea del tiempo | Columna de capas de 4.567 millones de años, a escala para leer o real, con un reloj de 24 horas y la historia geológica de España |
-| ⛏️ Yacimientos | 12 tipos de yacimiento, juego de prospección con sondeos y usos de cada metal |
+| ⛏️ Yacimientos | 12 tipos de yacimiento en bloques 3D que se cortan, en tres momentos (antes, con la mina y restaurada), con lo que hace cada mina para cuidar el entorno y casos reales (Río Tinto, Aznalcóllar, Almadén, Las Médulas); juego de exploración con 3 niveles, 6 tipos de yacimiento, 4 herramientas (suelo, magnetómetro, gravímetro y mapa), presupuesto y la decisión de abrir o no la mina; y usos de cada metal |
 | 🗺️ Excursiones | Mapa de España con inferencia geológica: qué minerales encajan en cada zona y por qué |
 | 🎮 Juegos | La piedra misteriosa · Construye el átomo · Súper quiz · Caza de elementos |
 | 🏆 Mi colección | Vitrina de minerales ganados en los retos + pegatinas de elementos |

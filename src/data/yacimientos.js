@@ -99,3 +99,27 @@ export const LEYES = [
   { id: 'cable', texto: '🔌 Un kilo de cable de cobre', gramos: 1000, ley: 5000, metal: 'cobre' },
   { id: 'sarten', texto: '🍳 Una sartén de hierro', gramos: 2000, ley: 600000, metal: 'hierro' },
 ];
+
+// Cómo se cuida el entorno en cada tipo de mina (contado para niños).
+export const ENTORNO = {
+  porfido: 'Deja una corta enorme y mucha roca molida. Los lodos se guardan en balsas con presa. Al cerrar, la corta se llena de agua y las escombreras se cubren de tierra y plantas.',
+  filon: 'Ocupa poco sitio fuera, pero el agua que sale de las galerías puede llevar metales. Se limpia antes de que llegue al río, y las galerías se rellenan.',
+  vms: 'La pirita, con la lluvia y el aire, hace agua ácida y roja. Hay que tapar la pirita para que no se moje y limpiar el agua que sale.',
+  skarn: 'Es una mina bajo tierra: se ve poco desde fuera. La roca sobrante vuelve a rellenar los huecos de dentro.',
+  cromita: 'Bajo tierra. Se riegan los caminos para que no haya polvo, y la roca sobrante rellena las galerías.',
+  kimberlita: 'Queda un embudo muy hondo. Al acabar se llena de agua y se vigila que sus paredes no se caigan.',
+  placer: 'Se remueve el río. Antes se usaba mercurio para juntar el oro, y es venenoso: hoy está prohibido. Al acabar se devuelve la grava y se replantan las orillas.',
+  bif: 'Cortas gigantes y montañas de escombro. El paisaje del final se planea desde el primer día.',
+  mvt: 'Bajo tierra. Al cerrar hay que evitar que el agua se lleve el zinc y el plomo. En Reocín (Cantabria) la corta se convirtió en un lago.',
+  evaporita: 'La sal que sobra forma montañas blancas. Si la lluvia la disuelve, los ríos se vuelven salados: hay que taparlas y recoger el agua salada.',
+  laterita: 'Se quita la capa de suelo para sacar la bauxita. Esa tierra se guarda aparte y, al terminar, se vuelve a poner y se planta el bosque.',
+  pegmatita: 'Son minas pequeñas. Al terminar se rellenan los huecos y se devuelve el paisaje.',
+};
+
+// Casos reales de España.
+export const CASOS = [
+  { icono: '🔴', nombre: 'Río Tinto (Huelva)', texto: 'Su agua es roja y ácida porque atraviesa montañas de pirita, y se ha minado durante 5.000 años. Es tan raro que científicos de la NASA lo estudian porque se parece a Marte.' },
+  { icono: '💧', nombre: 'Aznalcóllar (Sevilla), 1998', texto: 'Se rompió la presa de una balsa de lodos y el lodo con metales llegó al río Guadiamar, junto a Doñana. Se limpió durante años y hoy sus orillas son un corredor verde protegido. Por eso las balsas se vigilan siempre.' },
+  { icono: '⚗️', nombre: 'Almadén (Ciudad Real)', texto: 'Fue la mayor mina de mercurio del mundo durante más de 2.000 años. Cerró en 2003 y hoy es un parque minero que es Patrimonio de la Humanidad.' },
+  { icono: '🏔️', nombre: 'Las Médulas (León)', texto: 'Los romanos deshicieron montañas con chorros de agua para sacar oro. Lo que dejaron es hoy un paisaje precioso y Patrimonio de la Humanidad.' },
+];

@@ -115,7 +115,7 @@ export class Visor {
       const hit = ray.intersectObjects(this.grupo.children, true).find((h) => h.object.userData.tocable);
       if (hit) {
         this._latido(hit.object, hit.instanceId);
-        this.alTocar?.(hit.object.userData);
+        this.alTocar?.(hit.object.userData, hit);
       }
     });
   }
